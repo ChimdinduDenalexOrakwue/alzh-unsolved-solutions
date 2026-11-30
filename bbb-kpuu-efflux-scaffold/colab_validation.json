@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "2026-11-30T10:40:42Z",
+  "phase": "phase_1_colab_validation_live",
+  "colab_cli_path": "~/.local/bin/colab",
+  "colab_cli_version": "0.8.0",
+  "auth_strategy_working": "adc (--auth=adc, non-interactive; --auth=oauth2 requires browser code)",
+  "subscription_tier": "Pro+ (subTier=2)",
+  "compute_units_balance": 7500.0,
+  "headless_consumer_colab_gpu_available": true,
+  "gpu_smoke_test_executed_live": true,
+  "live_smoke_test_result": {
+    "accelerator_flag": "--gpu T4",
+    "command": "colab --auth=adc --config <scratch_cfg> run --gpu T4 -s bbb-smoke-t4 src/colab_gpu_smoke.py",
+    "python_version": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "nvidia_smi_rc": 0,
+    "nvidia_smi_csv": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 580.82.07",
+    "gpu_name": "Tesla T4",
+    "vram_mib": 15360,
+    "vram_gb_torch": 14.56,
+    "driver_version": "580.82.07",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_matmul_ok": 1.093252,
+    "session_teardown_http_status": 204,
+    "post_run_active_sessions": 0
+  },
+  "other_gpu_probes": {
+    "G4": "HTTP 503 Service Unavailable during probe (transient backend capacity)",
+    "A100": "HTTP 503 Service Unavailable during probe (transient backend capacity)",
+    "H100": "HTTP 503 Service Unavailable during probe (transient backend capacity)",
+    "L4": "HTTP 503 Service Unavailable during probe (transient backend capacity)"
+  },
+  "gdrive_cli_staging": {
+    "available": true,
+    "authenticated": true,
+    "roundtrip_sha256_match": true,
+    "temp_drive_file_trashed": true
+  },
+  "local_compute_verified": {
+    "cpu": "Apple M4 Max",
+    "cores": 16,
+    "memory_gb": 128,
+    "free_disk_gib": 55
+  }
+}

@@ -1,0 +1,85 @@
+molecule_chembl_id,assay_chembl_id,document_chembl_id,standard_value,exclusion_reason,assay_description
+CHEMBL2180070,CHEMBL2184732,CHEMBL2176956,1.4,fu_ratio_not_kpuu,Ratio of fraction unbound in brain to fraction unbound in plasma in rat
+CHEMBL2180068,CHEMBL2184732,CHEMBL2176956,0.05,fu_ratio_not_kpuu,Ratio of fraction unbound in brain to fraction unbound in plasma in rat
+CHEMBL2180073,CHEMBL2184730,CHEMBL2176956,0.6,fu_ratio_not_kpuu,Ratio of fraction unbound in brain to fraction unbound in plasma in mouse
+CHEMBL2178613,CHEMBL2186326,CHEMBL2177093,0.8,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 15 mg/kg, po at 6 hrs"
+CHEMBL2178613,CHEMBL2186325,CHEMBL2177093,0.7,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 15 mg/kg, po at 1 hr"
+CHEMBL2178608,CHEMBL2186324,CHEMBL2177093,0.4,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 50 mg/kg, po at 6 hrs"
+CHEMBL2178608,CHEMBL2186323,CHEMBL2177093,0.4,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 50 mg/kg, po at 1 hr"
+CHEMBL2178614,CHEMBL2186322,CHEMBL2177093,0.3,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 25 mg/kg, po at 6 hrs"
+CHEMBL2178606,CHEMBL2186322,CHEMBL2177093,0.4,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 25 mg/kg, po at 6 hrs"
+CHEMBL2178614,CHEMBL2186321,CHEMBL2177093,0.3,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 25 mg/kg, po at 1 hr"
+CHEMBL2178606,CHEMBL2186321,CHEMBL2177093,0.5,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 25 mg/kg, po at 1 hr"
+CHEMBL1084926,CHEMBL2186319,CHEMBL2177093,0.04,fu_ratio_not_kpuu,"Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1 mouse at 15 mg/kg, po at 0.5 hr"
+CHEMBL1084926,CHEMBL2186302,CHEMBL2177093,0.04,fu_ratio_not_kpuu,Ratio of fraction unbound in brain to fraction unbound in plasma in CD-1mouse
+CHEMBL1201066,CHEMBL3536597,CHEMBL3525946,0.86,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant at 12 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1112,CHEMBL3538817,CHEMBL3525946,0.64,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse at 3 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL3542429,CHEMBL3538816,CHEMBL3525946,1.1,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse treated with risperidone at 4 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL85,CHEMBL3538815,CHEMBL3525946,0.81,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse at 4 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1119,CHEMBL3537532,CHEMBL3525946,1.4,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse treated with venlafaxine at 12 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1118,CHEMBL3537532,CHEMBL3525946,2.4,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse treated with venlafaxine at 12 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1201066,CHEMBL3537531,CHEMBL3525946,1.4,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse at 12 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1200781,CHEMBL3538818,CHEMBL3525946,4.8,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient mouse at 6 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1112,CHEMBL3536601,CHEMBL3525946,0.25,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant at 3 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL3542429,CHEMBL3536600,CHEMBL3525946,0.1,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant treated with risperidone at 4 mg/kg/day administered through continuous minipump treat
+CHEMBL85,CHEMBL3536599,CHEMBL3525946,0.11,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant at 4 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1119,CHEMBL3536598,CHEMBL3525946,0.29,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant treated with venlafaxine at 12 mg/kg/day administered through continuous minipump trea
+CHEMBL1118,CHEMBL3536598,CHEMBL3525946,0.8,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant treated with venlafaxine at 12 mg/kg/day administered through continuous minipump trea
+CHEMBL1200781,CHEMBL3536596,CHEMBL3525946,2.4,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in wild type Crl:CF1 mouse expressing Abcb1a mutant at 6 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1112,CHEMBL3536594,CHEMBL3525946,0.64,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient rat at 6 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL3542429,CHEMBL3536593,CHEMBL3525946,1.1,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient rat treated with risperidone at 5 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL85,CHEMBL3536592,CHEMBL3525946,1.4,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient rat at 5 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1119,CHEMBL3536591,CHEMBL3525946,2.0,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient Sprague-Dawley rat treated with venlafaxine at 9 mg/kg/day administered through continuous minipump treatment for 3 day
+CHEMBL1118,CHEMBL3536591,CHEMBL3525946,1.2,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient Sprague-Dawley rat treated with venlafaxine at 9 mg/kg/day administered through continuous minipump treatment for 3 day
+CHEMBL1201066,CHEMBL3536590,CHEMBL3525946,0.89,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient rat at 9 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL1200781,CHEMBL3536590,CHEMBL3525946,2.1,transporter_knockout,Unbound brain to plasma partition coefficient of the compound in mdr1a-deficient rat at 9 mg/kg/day administered through continuous minipump treatment for 3 days
+CHEMBL3933538,CHEMBL3874690,CHEMBL3872258,2.98,fu_ratio_not_kpuu,Ratio of unbound fraction in brain to plasma (unknown origin)
+CHEMBL1978713,CHEMBL3874690,CHEMBL3872258,1.1,fu_ratio_not_kpuu,Ratio of unbound fraction in brain to plasma (unknown origin)
+CHEMBL2381968,CHEMBL4149495,CHEMBL4145572,0.4,transporter_knockout,Ratio of unbound drug level in Mdr1a/1b/Bcrp knock-out mouse brain to plasma
+CHEMBL4545456,CHEMBL4387148,CHEMBL4385643,0.59,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 1.0 mg/kg, iv measured at 1 hr post dose by LC/MS/MS analysis"
+CHEMBL4545456,CHEMBL4387150,CHEMBL4385643,0.2,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 25 mg/kg, po measured at 6 hrs post dose by LC/MS/MS analysis"
+CHEMBL4440980,CHEMBL4387148,CHEMBL4385643,0.89,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 1.0 mg/kg, iv measured at 1 hr post dose by LC/MS/MS analysis"
+CHEMBL4440980,CHEMBL4387149,CHEMBL4385643,0.61,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 25 mg/kg, po measured at 1 hr post dose by LC/MS/MS analysis"
+CHEMBL4440980,CHEMBL4387150,CHEMBL4385643,0.71,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 25 mg/kg, po measured at 6 hrs post dose by LC/MS/MS analysis"
+CHEMBL4545456,CHEMBL4387163,CHEMBL4385643,0.28,inverted_plasma_to_brain,"Plasma to brain permeability coefficient, Kp of the unbound compound in CD-1 mouse at 1.0 mg/kg, iv measured at 6 hrs post dose by LC/MS/MS analysis"
+CHEMBL4635883,CHEMBL4629971,CHEMBL4627396,0.001,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in Crl:CD Sprague-Dawley rat at 10 mg/kg, po measured after 24 hrs"
+CHEMBL1527295,CHEMBL4671070,CHEMBL4665820,0.96,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in rat"
+CHEMBL4761695,CHEMBL4671149,CHEMBL4665820,0.96,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in Sprague-Dawley rat at 0.2 mg/kg, iv measured after 0.25 hrs by LC-MS/MS analysis"
+CHEMBL4753189,CHEMBL4671149,CHEMBL4665820,1.0,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in Sprague-Dawley rat at 0.2 mg/kg, iv measured after 0.25 hrs by LC-MS/MS analysis"
+CHEMBL4744634,CHEMBL4671149,CHEMBL4665820,0.79,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in Sprague-Dawley rat at 0.2 mg/kg, iv measured after 0.25 hrs by LC-MS/MS analysis"
+CHEMBL4745777,CHEMBL4671149,CHEMBL4665820,1.24,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in Sprague-Dawley rat at 0.2 mg/kg, iv measured after 0.25 hrs by LC-MS/MS analysis"
+CHEMBL4761695,CHEMBL4671151,CHEMBL4665820,0.23,inverted_plasma_to_brain,"Unbound plasma to brain permeability coefficient, Kp of the compound in CD-1 mouse at 10 mg/kg, ip measured after 0.5 hrs by LC-MS/MS analysis"
+CHEMBL1185,CHEMBL4823491,CHEMBL4823245,0.035,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL6966,CHEMBL4823491,CHEMBL4823245,1.86,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL535,CHEMBL4823491,CHEMBL4823245,0.414,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL14762,CHEMBL4823491,CHEMBL4823245,0.205,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL114,CHEMBL4823491,CHEMBL4823245,0.014,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL85,CHEMBL4823491,CHEMBL4823245,1.378,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL1294,CHEMBL4823491,CHEMBL4823245,0.065,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL2,CHEMBL4823491,CHEMBL4823245,0.164,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL1621,CHEMBL4823491,CHEMBL4823245,0.443,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL584,CHEMBL4823491,CHEMBL4823245,0.007,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL86,CHEMBL4823491,CHEMBL4823245,2.454,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL429,CHEMBL4823491,CHEMBL4823245,0.054,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL941,CHEMBL4823491,CHEMBL4823245,0.041,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL6,CHEMBL4823491,CHEMBL4823245,0.074,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL44657,CHEMBL4823491,CHEMBL4823245,0.024,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL219916,CHEMBL4823491,CHEMBL4823245,0.022,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL517,CHEMBL4823491,CHEMBL4823245,0.036,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL1751,CHEMBL4823491,CHEMBL4823245,0.018,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL384467,CHEMBL4823491,CHEMBL4823245,0.081,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL1172,CHEMBL4823491,CHEMBL4823245,0.061,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL5416410,CHEMBL4823491,CHEMBL4823245,0.016,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL601719,CHEMBL4823491,CHEMBL4823245,0.017,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL1741,CHEMBL4823491,CHEMBL4823245,0.014,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL4877190,CHEMBL4823491,CHEMBL4823245,0.018,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL296419,CHEMBL4823491,CHEMBL4823245,0.577,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL428690,CHEMBL4823491,CHEMBL4823245,0.234,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL24,CHEMBL4823491,CHEMBL4823245,0.025,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL116,CHEMBL4823491,CHEMBL4823245,0.02,transporter_knockout,Unbound brain-to-plasma concentration ratio in P-gp knock out Sprague-Dawley rat
+CHEMBL5285864,CHEMBL5228648,CHEMBL5226339,0.13,prodrug_or_metabolite_release,"Prodrug release in mouse assessed as unbound brain to plasma concentration of ketoprofen at 30 mg/kg, po"
+CHEMBL5285892,CHEMBL5228648,CHEMBL5226339,0.35,prodrug_or_metabolite_release,"Prodrug release in mouse assessed as unbound brain to plasma concentration of ketoprofen at 30 mg/kg, po"
+CHEMBL5417514,CHEMBL5335124,CHEMBL5331133,1.0,efflux_inhibitor_codose,"Unbound brain-to-plasma concentration ratio in Wistar Han rat at 2.3 microM/Kg, iv and measured after 1 hrs in presence of pretreatment with elacridar for 0.5 hrs"
+CHEMBL5095777,CHEMBL5338608,CHEMBL5335866,0.23,fu_ratio_not_kpuu,"Ratio of unbound fraction in brain to plasma of C57BL/6 mouse at 30 mg/kg, sc measured for 6 hrs by LC/MS-MS analysis"
+CHEMBL5081774,CHEMBL5338608,CHEMBL5335866,0.13,fu_ratio_not_kpuu,"Ratio of unbound fraction in brain to plasma of C57BL/6 mouse at 30 mg/kg, sc measured for 6 hrs by LC/MS-MS analysis"
+CHEMBL6134431,CHEMBL6101409,CHEMBL6096733,0.13,prodrug_or_metabolite_release,"Prodrug conversion in mouse assessed as ratio of unbound 2-(2,6-dichlorophenyl)thiazole-4-carboxylic acid concentration in brain to plasma at 10 mg/kg, po measured after 0.5 hrs by LC-MS/MS analysis"

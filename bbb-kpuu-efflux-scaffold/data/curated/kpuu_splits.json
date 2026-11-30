@@ -1,0 +1,61 @@
+{
+  "threshold": 0.4,
+  "fingerprint": "ECFP4 (RDKit Morgan radius=2, 2048 bits)",
+  "method": "Exact connected components of similarity graph (Tanimoto > 0.40) -> balanced 5-fold group CV",
+  "n_molecules": 932,
+  "n_components": 359,
+  "max_component_size": 70,
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 745,
+      "n_test": 187,
+      "y_test_mean": -0.5971,
+      "y_test_std": 0.6069,
+      "max_train_test_tanimoto": 0.39726,
+      "p95_nn_tanimoto": 0.3763,
+      "median_nn_tanimoto": 0.2727
+    },
+    {
+      "fold": 1,
+      "n_train": 746,
+      "n_test": 186,
+      "y_test_mean": -0.5451,
+      "y_test_std": 0.6747,
+      "max_train_test_tanimoto": 0.384615,
+      "p95_nn_tanimoto": 0.3641,
+      "median_nn_tanimoto": 0.2628
+    },
+    {
+      "fold": 2,
+      "n_train": 746,
+      "n_test": 186,
+      "y_test_mean": -0.6081,
+      "y_test_std": 0.7349,
+      "max_train_test_tanimoto": 0.394366,
+      "p95_nn_tanimoto": 0.3648,
+      "median_nn_tanimoto": 0.28
+    },
+    {
+      "fold": 3,
+      "n_train": 746,
+      "n_test": 186,
+      "y_test_mean": -0.6044,
+      "y_test_std": 0.6674,
+      "max_train_test_tanimoto": 0.397059,
+      "p95_nn_tanimoto": 0.3582,
+      "median_nn_tanimoto": 0.268
+    },
+    {
+      "fold": 4,
+      "n_train": 745,
+      "n_test": 187,
+      "y_test_mean": -0.5907,
+      "y_test_std": 0.6202,
+      "max_train_test_tanimoto": 0.39726,
+      "p95_nn_tanimoto": 0.3578,
+      "median_nn_tanimoto": 0.2577
+    }
+  ],
+  "global_max_cross_fold_tanimoto": 0.39726
+}

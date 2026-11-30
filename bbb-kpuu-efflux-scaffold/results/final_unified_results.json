@@ -1,0 +1,1860 @@
+{
+  "runtime_sec": 723.0,
+  "tiers": {
+    "y_wt_rat": {
+      "Pruned_PhysQuantum_RF": {
+        "n": 663,
+        "r2": 0.4371,
+        "r2_ci95": [
+          0.3762,
+          0.4942
+        ],
+        "rmse": 0.5079,
+        "rmse_ci95": [
+          0.4753,
+          0.5384
+        ],
+        "mae": 0.3958,
+        "pearson_r": 0.6618,
+        "spearman_rho": 0.6144,
+        "spearman_ci95": [
+          0.5609,
+          0.6641
+        ],
+        "within_2fold_pct": 47.36,
+        "within_3fold_pct": 69.53
+      },
+      "Pruned_PhysQuantum_ET": {
+        "n": 663,
+        "r2": 0.428,
+        "r2_ci95": [
+          0.3619,
+          0.4865
+        ],
+        "rmse": 0.512,
+        "rmse_ci95": [
+          0.4794,
+          0.5426
+        ],
+        "mae": 0.3983,
+        "pearson_r": 0.6546,
+        "spearman_rho": 0.6101,
+        "spearman_ci95": [
+          0.5557,
+          0.6618
+        ],
+        "within_2fold_pct": 47.51,
+        "within_3fold_pct": 68.93
+      },
+      "Pruned_PhysQuantum_CatBoost": {
+        "n": 663,
+        "r2": 0.4254,
+        "r2_ci95": [
+          0.3593,
+          0.4838
+        ],
+        "rmse": 0.5131,
+        "rmse_ci95": [
+          0.4821,
+          0.5445
+        ],
+        "mae": 0.3994,
+        "pearson_r": 0.6545,
+        "spearman_rho": 0.6298,
+        "spearman_ci95": [
+          0.5782,
+          0.6776
+        ],
+        "within_2fold_pct": 45.55,
+        "within_3fold_pct": 69.68
+      },
+      "Pruned_PhysQuantum_LGB": {
+        "n": 663,
+        "r2": 0.4121,
+        "r2_ci95": [
+          0.3424,
+          0.4753
+        ],
+        "rmse": 0.519,
+        "rmse_ci95": [
+          0.4851,
+          0.55
+        ],
+        "mae": 0.4057,
+        "pearson_r": 0.648,
+        "spearman_rho": 0.6108,
+        "spearman_ci95": [
+          0.5587,
+          0.6607
+        ],
+        "within_2fold_pct": 46.15,
+        "within_3fold_pct": 69.08
+      },
+      "Pruned_PhysQuantum_XGB": {
+        "n": 663,
+        "r2": 0.4015,
+        "r2_ci95": [
+          0.3305,
+          0.4666
+        ],
+        "rmse": 0.5237,
+        "rmse_ci95": [
+          0.4903,
+          0.5557
+        ],
+        "mae": 0.4072,
+        "pearson_r": 0.6398,
+        "spearman_rho": 0.6025,
+        "spearman_ci95": [
+          0.5494,
+          0.6529
+        ],
+        "within_2fold_pct": 45.55,
+        "within_3fold_pct": 68.33
+      },
+      "Full_PhysQuantum_RF": {
+        "n": 663,
+        "r2": 0.4395,
+        "r2_ci95": [
+          0.3792,
+          0.4948
+        ],
+        "rmse": 0.5068,
+        "rmse_ci95": [
+          0.4741,
+          0.5367
+        ],
+        "mae": 0.3948,
+        "pearson_r": 0.6637,
+        "spearman_rho": 0.6154,
+        "spearman_ci95": [
+          0.5612,
+          0.6659
+        ],
+        "within_2fold_pct": 47.21,
+        "within_3fold_pct": 69.08
+      },
+      "Multimodal_CatBoost": {
+        "n": 663,
+        "r2": 0.4315,
+        "r2_ci95": [
+          0.3708,
+          0.4859
+        ],
+        "rmse": 0.5104,
+        "rmse_ci95": [
+          0.4789,
+          0.5407
+        ],
+        "mae": 0.3983,
+        "pearson_r": 0.6581,
+        "spearman_rho": 0.6299,
+        "spearman_ci95": [
+          0.5799,
+          0.6777
+        ],
+        "within_2fold_pct": 46.3,
+        "within_3fold_pct": 69.08
+      },
+      "Multimodal_ET": {
+        "n": 663,
+        "r2": 0.4329,
+        "r2_ci95": [
+          0.3688,
+          0.4888
+        ],
+        "rmse": 0.5098,
+        "rmse_ci95": [
+          0.4766,
+          0.5403
+        ],
+        "mae": 0.3948,
+        "pearson_r": 0.6584,
+        "spearman_rho": 0.6126,
+        "spearman_ci95": [
+          0.5599,
+          0.6627
+        ],
+        "within_2fold_pct": 47.96,
+        "within_3fold_pct": 68.48
+      },
+      "Multimodal_SVR_Quantile": {
+        "n": 663,
+        "r2": 0.3959,
+        "r2_ci95": [
+          0.3311,
+          0.4554
+        ],
+        "rmse": 0.5261,
+        "rmse_ci95": [
+          0.4951,
+          0.5557
+        ],
+        "mae": 0.4111,
+        "pearson_r": 0.6331,
+        "spearman_rho": 0.5973,
+        "spearman_ci95": [
+          0.5427,
+          0.6472
+        ],
+        "within_2fold_pct": 45.1,
+        "within_3fold_pct": 64.25
+      },
+      "Multimodal_GP_Matern": {
+        "n": 663,
+        "r2": 0.3984,
+        "r2_ci95": [
+          0.3298,
+          0.459
+        ],
+        "rmse": 0.525,
+        "rmse_ci95": [
+          0.4944,
+          0.5537
+        ],
+        "mae": 0.4119,
+        "pearson_r": 0.6383,
+        "spearman_rho": 0.5998,
+        "spearman_ci95": [
+          0.5464,
+          0.65
+        ],
+        "within_2fold_pct": 45.7,
+        "within_3fold_pct": 64.86
+      },
+      "FINAL_NestedCV_Multimodal_Ensemble": {
+        "n": 663,
+        "r2": 0.4272,
+        "r2_ci95": [
+          0.3634,
+          0.4837
+        ],
+        "rmse": 0.5123,
+        "rmse_ci95": [
+          0.4805,
+          0.5435
+        ],
+        "mae": 0.3993,
+        "pearson_r": 0.6544,
+        "spearman_rho": 0.6149,
+        "spearman_ci95": [
+          0.5615,
+          0.665
+        ],
+        "within_2fold_pct": 46.0,
+        "within_3fold_pct": 68.48,
+        "fold_r2_mean": 0.4187,
+        "fold_r2_std": 0.0657,
+        "fold_rmse_mean": 0.5115,
+        "fold_rmse_std": 0.0307,
+        "per_fold_r2": [
+          0.3505,
+          0.5184,
+          0.4477,
+          0.4346,
+          0.3421
+        ],
+        "per_fold_rmse": [
+          0.5088,
+          0.4633,
+          0.5413,
+          0.5472,
+          0.4968
+        ],
+        "nested_weights_per_fold": [
+          {
+            "Pruned_PhysQuantum_RF": 0.0047,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.1527,
+            "Full_PhysQuantum_RF": 0.0312,
+            "Multimodal_CatBoost": 0.285,
+            "Multimodal_ET": 0.3425,
+            "Multimodal_SVR_Quantile": 0.1839,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.1877,
+            "Multimodal_CatBoost": 0.4168,
+            "Multimodal_ET": 0.3955,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.9125,
+            "Multimodal_CatBoost": 0.0846,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0029
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.7843,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.1333,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0823
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.3974,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.2507,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0618,
+            "Multimodal_GP_Matern": 0.2901
+          }
+        ]
+      },
+      "ZeroParam_5Family_Multimodal_Consensus": {
+        "n": 663,
+        "r2": 0.4429,
+        "r2_ci95": [
+          0.382,
+          0.4967
+        ],
+        "rmse": 0.5053,
+        "rmse_ci95": [
+          0.4738,
+          0.5361
+        ],
+        "mae": 0.3934,
+        "pearson_r": 0.6664,
+        "spearman_rho": 0.6246,
+        "spearman_ci95": [
+          0.5706,
+          0.6745
+        ],
+        "within_2fold_pct": 47.81,
+        "within_3fold_pct": 68.78,
+        "per_fold_r2": [
+          0.3588,
+          0.5227,
+          0.4727,
+          0.4478,
+          0.3698
+        ],
+        "per_fold_rmse": [
+          0.5055,
+          0.4613,
+          0.5289,
+          0.5408,
+          0.4862
+        ],
+        "fold_r2_mean": 0.4344,
+        "fold_r2_std": 0.0622,
+        "fold_rmse_mean": 0.5045,
+        "fold_rmse_std": 0.0287
+      }
+    },
+    "y_lit_rat": {
+      "Pruned_PhysQuantum_RF": {
+        "n": 210,
+        "r2": 0.4319,
+        "r2_ci95": [
+          0.3092,
+          0.5241
+        ],
+        "rmse": 0.5708,
+        "rmse_ci95": [
+          0.5108,
+          0.6283
+        ],
+        "mae": 0.4495,
+        "pearson_r": 0.6628,
+        "spearman_rho": 0.684,
+        "spearman_ci95": [
+          0.6021,
+          0.7478
+        ],
+        "within_2fold_pct": 42.38,
+        "within_3fold_pct": 63.33
+      },
+      "Pruned_PhysQuantum_ET": {
+        "n": 210,
+        "r2": 0.4257,
+        "r2_ci95": [
+          0.2927,
+          0.5244
+        ],
+        "rmse": 0.5739,
+        "rmse_ci95": [
+          0.5107,
+          0.6337
+        ],
+        "mae": 0.45,
+        "pearson_r": 0.6594,
+        "spearman_rho": 0.681,
+        "spearman_ci95": [
+          0.5959,
+          0.751
+        ],
+        "within_2fold_pct": 42.38,
+        "within_3fold_pct": 64.29
+      },
+      "Pruned_PhysQuantum_CatBoost": {
+        "n": 210,
+        "r2": 0.4367,
+        "r2_ci95": [
+          0.3105,
+          0.53
+        ],
+        "rmse": 0.5684,
+        "rmse_ci95": [
+          0.5055,
+          0.6277
+        ],
+        "mae": 0.4449,
+        "pearson_r": 0.6683,
+        "spearman_rho": 0.6911,
+        "spearman_ci95": [
+          0.612,
+          0.755
+        ],
+        "within_2fold_pct": 40.48,
+        "within_3fold_pct": 60.48
+      },
+      "Pruned_PhysQuantum_LGB": {
+        "n": 210,
+        "r2": 0.4385,
+        "r2_ci95": [
+          0.31,
+          0.5316
+        ],
+        "rmse": 0.5675,
+        "rmse_ci95": [
+          0.5058,
+          0.6276
+        ],
+        "mae": 0.4527,
+        "pearson_r": 0.6743,
+        "spearman_rho": 0.7043,
+        "spearman_ci95": [
+          0.6254,
+          0.7636
+        ],
+        "within_2fold_pct": 38.57,
+        "within_3fold_pct": 60.95
+      },
+      "Pruned_PhysQuantum_XGB": {
+        "n": 210,
+        "r2": 0.4353,
+        "r2_ci95": [
+          0.3067,
+          0.5341
+        ],
+        "rmse": 0.5691,
+        "rmse_ci95": [
+          0.5096,
+          0.6295
+        ],
+        "mae": 0.4492,
+        "pearson_r": 0.6722,
+        "spearman_rho": 0.6974,
+        "spearman_ci95": [
+          0.6146,
+          0.7589
+        ],
+        "within_2fold_pct": 39.52,
+        "within_3fold_pct": 60.95
+      },
+      "Full_PhysQuantum_RF": {
+        "n": 210,
+        "r2": 0.4278,
+        "r2_ci95": [
+          0.3037,
+          0.5198
+        ],
+        "rmse": 0.5728,
+        "rmse_ci95": [
+          0.5147,
+          0.6296
+        ],
+        "mae": 0.4527,
+        "pearson_r": 0.6614,
+        "spearman_rho": 0.6831,
+        "spearman_ci95": [
+          0.5979,
+          0.7484
+        ],
+        "within_2fold_pct": 40.95,
+        "within_3fold_pct": 62.86
+      },
+      "Multimodal_CatBoost": {
+        "n": 210,
+        "r2": 0.4481,
+        "r2_ci95": [
+          0.3329,
+          0.5372
+        ],
+        "rmse": 0.5626,
+        "rmse_ci95": [
+          0.503,
+          0.6208
+        ],
+        "mae": 0.4436,
+        "pearson_r": 0.6752,
+        "spearman_rho": 0.7,
+        "spearman_ci95": [
+          0.6159,
+          0.7653
+        ],
+        "within_2fold_pct": 42.38,
+        "within_3fold_pct": 63.81
+      },
+      "Multimodal_ET": {
+        "n": 210,
+        "r2": 0.435,
+        "r2_ci95": [
+          0.3092,
+          0.5312
+        ],
+        "rmse": 0.5692,
+        "rmse_ci95": [
+          0.5077,
+          0.6257
+        ],
+        "mae": 0.4461,
+        "pearson_r": 0.6657,
+        "spearman_rho": 0.687,
+        "spearman_ci95": [
+          0.6032,
+          0.7555
+        ],
+        "within_2fold_pct": 43.81,
+        "within_3fold_pct": 63.33
+      },
+      "Multimodal_SVR_Quantile": {
+        "n": 210,
+        "r2": 0.3748,
+        "r2_ci95": [
+          0.2504,
+          0.4679
+        ],
+        "rmse": 0.5988,
+        "rmse_ci95": [
+          0.5452,
+          0.6581
+        ],
+        "mae": 0.4772,
+        "pearson_r": 0.6231,
+        "spearman_rho": 0.652,
+        "spearman_ci95": [
+          0.5695,
+          0.7202
+        ],
+        "within_2fold_pct": 38.1,
+        "within_3fold_pct": 58.1
+      },
+      "Multimodal_GP_Matern": {
+        "n": 210,
+        "r2": 0.3965,
+        "r2_ci95": [
+          0.2783,
+          0.4883
+        ],
+        "rmse": 0.5883,
+        "rmse_ci95": [
+          0.5301,
+          0.6476
+        ],
+        "mae": 0.4654,
+        "pearson_r": 0.6385,
+        "spearman_rho": 0.6674,
+        "spearman_ci95": [
+          0.5829,
+          0.7351
+        ],
+        "within_2fold_pct": 39.52,
+        "within_3fold_pct": 60.48
+      },
+      "FINAL_NestedCV_Multimodal_Ensemble": {
+        "n": 210,
+        "r2": 0.4165,
+        "r2_ci95": [
+          0.287,
+          0.5174
+        ],
+        "rmse": 0.5785,
+        "rmse_ci95": [
+          0.5157,
+          0.6374
+        ],
+        "mae": 0.4566,
+        "pearson_r": 0.6563,
+        "spearman_rho": 0.6849,
+        "spearman_ci95": [
+          0.6003,
+          0.7547
+        ],
+        "within_2fold_pct": 40.0,
+        "within_3fold_pct": 60.48,
+        "fold_r2_mean": 0.3796,
+        "fold_r2_std": 0.1563,
+        "fold_rmse_mean": 0.5756,
+        "fold_rmse_std": 0.0623,
+        "per_fold_r2": [
+          0.4579,
+          0.4979,
+          0.5166,
+          0.0953,
+          0.3305
+        ],
+        "per_fold_rmse": [
+          0.5648,
+          0.5505,
+          0.5579,
+          0.6942,
+          0.5104
+        ],
+        "nested_weights_per_fold": [
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.3237,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.6763,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.1612,
+            "Multimodal_ET": 0.8388,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.5264,
+            "Pruned_PhysQuantum_CatBoost": 0.2881,
+            "Pruned_PhysQuantum_LGB": 0.0133,
+            "Pruned_PhysQuantum_XGB": 0.1723,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0463,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.027,
+            "Pruned_PhysQuantum_XGB": 0.8731,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.0536
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.1806,
+            "Pruned_PhysQuantum_XGB": 0.1641,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.2388,
+            "Multimodal_GP_Matern": 0.4165
+          }
+        ]
+      },
+      "ZeroParam_5Family_Multimodal_Consensus": {
+        "n": 210,
+        "r2": 0.4402,
+        "r2_ci95": [
+          0.3238,
+          0.5346
+        ],
+        "rmse": 0.5666,
+        "rmse_ci95": [
+          0.5066,
+          0.6232
+        ],
+        "mae": 0.4468,
+        "pearson_r": 0.6687,
+        "spearman_rho": 0.6925,
+        "spearman_ci95": [
+          0.6115,
+          0.7628
+        ],
+        "within_2fold_pct": 43.81,
+        "within_3fold_pct": 61.43,
+        "per_fold_r2": [
+          0.4563,
+          0.5005,
+          0.5199,
+          0.1329,
+          0.4198
+        ],
+        "per_fold_rmse": [
+          0.5656,
+          0.5491,
+          0.556,
+          0.6796,
+          0.4751
+        ],
+        "fold_r2_mean": 0.4059,
+        "fold_r2_std": 0.1409,
+        "fold_rmse_mean": 0.5651,
+        "fold_rmse_std": 0.0656
+      }
+    },
+    "y_wt_all": {
+      "Pruned_PhysQuantum_RF": {
+        "n": 899,
+        "r2": 0.3525,
+        "r2_ci95": [
+          0.2916,
+          0.4072
+        ],
+        "rmse": 0.5277,
+        "rmse_ci95": [
+          0.4987,
+          0.5584
+        ],
+        "mae": 0.4099,
+        "pearson_r": 0.5944,
+        "spearman_rho": 0.5356,
+        "spearman_ci95": [
+          0.4859,
+          0.5857
+        ],
+        "within_2fold_pct": 44.72,
+        "within_3fold_pct": 66.63
+      },
+      "Pruned_PhysQuantum_ET": {
+        "n": 899,
+        "r2": 0.3549,
+        "r2_ci95": [
+          0.2968,
+          0.4092
+        ],
+        "rmse": 0.5267,
+        "rmse_ci95": [
+          0.4976,
+          0.5563
+        ],
+        "mae": 0.4099,
+        "pearson_r": 0.596,
+        "spearman_rho": 0.5411,
+        "spearman_ci95": [
+          0.4919,
+          0.5909
+        ],
+        "within_2fold_pct": 45.49,
+        "within_3fold_pct": 67.07
+      },
+      "Pruned_PhysQuantum_CatBoost": {
+        "n": 899,
+        "r2": 0.3376,
+        "r2_ci95": [
+          0.2741,
+          0.3938
+        ],
+        "rmse": 0.5337,
+        "rmse_ci95": [
+          0.505,
+          0.5628
+        ],
+        "mae": 0.4166,
+        "pearson_r": 0.585,
+        "spearman_rho": 0.5248,
+        "spearman_ci95": [
+          0.4741,
+          0.575
+        ],
+        "within_2fold_pct": 44.27,
+        "within_3fold_pct": 65.41
+      },
+      "Pruned_PhysQuantum_LGB": {
+        "n": 899,
+        "r2": 0.3271,
+        "r2_ci95": [
+          0.2579,
+          0.3901
+        ],
+        "rmse": 0.5379,
+        "rmse_ci95": [
+          0.5094,
+          0.5683
+        ],
+        "mae": 0.4197,
+        "pearson_r": 0.5806,
+        "spearman_rho": 0.5245,
+        "spearman_ci95": [
+          0.476,
+          0.575
+        ],
+        "within_2fold_pct": 43.72,
+        "within_3fold_pct": 66.3
+      },
+      "Pruned_PhysQuantum_XGB": {
+        "n": 899,
+        "r2": 0.333,
+        "r2_ci95": [
+          0.2625,
+          0.3938
+        ],
+        "rmse": 0.5356,
+        "rmse_ci95": [
+          0.5057,
+          0.5662
+        ],
+        "mae": 0.4174,
+        "pearson_r": 0.5848,
+        "spearman_rho": 0.5326,
+        "spearman_ci95": [
+          0.4827,
+          0.5825
+        ],
+        "within_2fold_pct": 44.38,
+        "within_3fold_pct": 65.41
+      },
+      "Full_PhysQuantum_RF": {
+        "n": 899,
+        "r2": 0.3602,
+        "r2_ci95": [
+          0.3013,
+          0.4133
+        ],
+        "rmse": 0.5245,
+        "rmse_ci95": [
+          0.4946,
+          0.5552
+        ],
+        "mae": 0.4079,
+        "pearson_r": 0.6008,
+        "spearman_rho": 0.5468,
+        "spearman_ci95": [
+          0.4974,
+          0.5961
+        ],
+        "within_2fold_pct": 44.61,
+        "within_3fold_pct": 66.96
+      },
+      "Multimodal_CatBoost": {
+        "n": 899,
+        "r2": 0.3441,
+        "r2_ci95": [
+          0.2841,
+          0.4005
+        ],
+        "rmse": 0.5311,
+        "rmse_ci95": [
+          0.5019,
+          0.5602
+        ],
+        "mae": 0.4108,
+        "pearson_r": 0.5901,
+        "spearman_rho": 0.5376,
+        "spearman_ci95": [
+          0.4889,
+          0.5873
+        ],
+        "within_2fold_pct": 44.38,
+        "within_3fold_pct": 66.07
+      },
+      "Multimodal_ET": {
+        "n": 899,
+        "r2": 0.3548,
+        "r2_ci95": [
+          0.3003,
+          0.4076
+        ],
+        "rmse": 0.5268,
+        "rmse_ci95": [
+          0.4972,
+          0.5565
+        ],
+        "mae": 0.409,
+        "pearson_r": 0.5957,
+        "spearman_rho": 0.5397,
+        "spearman_ci95": [
+          0.4904,
+          0.5901
+        ],
+        "within_2fold_pct": 45.49,
+        "within_3fold_pct": 66.85
+      },
+      "Multimodal_SVR_Quantile": {
+        "n": 899,
+        "r2": 0.3572,
+        "r2_ci95": [
+          0.2957,
+          0.4117
+        ],
+        "rmse": 0.5258,
+        "rmse_ci95": [
+          0.4967,
+          0.5555
+        ],
+        "mae": 0.4075,
+        "pearson_r": 0.6012,
+        "spearman_rho": 0.565,
+        "spearman_ci95": [
+          0.5187,
+          0.6116
+        ],
+        "within_2fold_pct": 46.5,
+        "within_3fold_pct": 65.74
+      },
+      "Multimodal_GP_Matern": {
+        "n": 899,
+        "r2": 0.3453,
+        "r2_ci95": [
+          0.2827,
+          0.4034
+        ],
+        "rmse": 0.5306,
+        "rmse_ci95": [
+          0.5022,
+          0.5598
+        ],
+        "mae": 0.4146,
+        "pearson_r": 0.5929,
+        "spearman_rho": 0.5462,
+        "spearman_ci95": [
+          0.499,
+          0.5956
+        ],
+        "within_2fold_pct": 44.61,
+        "within_3fold_pct": 65.41
+      },
+      "FINAL_NestedCV_Multimodal_Ensemble": {
+        "n": 899,
+        "r2": 0.3661,
+        "r2_ci95": [
+          0.3051,
+          0.4192
+        ],
+        "rmse": 0.5221,
+        "rmse_ci95": [
+          0.4945,
+          0.5537
+        ],
+        "mae": 0.4058,
+        "pearson_r": 0.6053,
+        "spearman_rho": 0.5581,
+        "spearman_ci95": [
+          0.5077,
+          0.6054
+        ],
+        "within_2fold_pct": 45.49,
+        "within_3fold_pct": 66.63,
+        "fold_r2_mean": 0.3545,
+        "fold_r2_std": 0.0949,
+        "fold_rmse_mean": 0.522,
+        "fold_rmse_std": 0.0124,
+        "per_fold_r2": [
+          0.2577,
+          0.4389,
+          0.4629,
+          0.3845,
+          0.2284
+        ],
+        "per_fold_rmse": [
+          0.5197,
+          0.5029,
+          0.5196,
+          0.5263,
+          0.5414
+        ],
+        "nested_weights_per_fold": [
+          {
+            "Pruned_PhysQuantum_RF": 0.0583,
+            "Pruned_PhysQuantum_ET": 0.073,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.1146,
+            "Pruned_PhysQuantum_XGB": 0.1003,
+            "Full_PhysQuantum_RF": 0.0,
+            "Multimodal_CatBoost": 0.1613,
+            "Multimodal_ET": 0.1393,
+            "Multimodal_SVR_Quantile": 0.3532,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0993,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.1241,
+            "Multimodal_CatBoost": 0.1807,
+            "Multimodal_ET": 0.3647,
+            "Multimodal_SVR_Quantile": 0.2313,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.5533,
+            "Multimodal_CatBoost": 0.1078,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.1999,
+            "Multimodal_GP_Matern": 0.139
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.5796,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.4204,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.0632,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.4486,
+            "Multimodal_SVR_Quantile": 0.0,
+            "Multimodal_GP_Matern": 0.4882
+          }
+        ]
+      },
+      "ZeroParam_5Family_Multimodal_Consensus": {
+        "n": 899,
+        "r2": 0.368,
+        "r2_ci95": [
+          0.3083,
+          0.4213
+        ],
+        "rmse": 0.5213,
+        "rmse_ci95": [
+          0.4933,
+          0.5531
+        ],
+        "mae": 0.4053,
+        "pearson_r": 0.6069,
+        "spearman_rho": 0.5504,
+        "spearman_ci95": [
+          0.4992,
+          0.5982
+        ],
+        "within_2fold_pct": 45.27,
+        "within_3fold_pct": 67.74,
+        "per_fold_r2": [
+          0.2555,
+          0.4385,
+          0.4636,
+          0.3787,
+          0.2477
+        ],
+        "per_fold_rmse": [
+          0.5205,
+          0.5031,
+          0.5193,
+          0.5288,
+          0.5346
+        ],
+        "fold_r2_mean": 0.3568,
+        "fold_r2_std": 0.0902,
+        "fold_rmse_mean": 0.5213,
+        "fold_rmse_std": 0.0107
+      }
+    },
+    "y_all932": {
+      "Pruned_PhysQuantum_RF": {
+        "n": 932,
+        "r2": 0.3535,
+        "r2_ci95": [
+          0.2934,
+          0.4078
+        ],
+        "rmse": 0.5328,
+        "rmse_ci95": [
+          0.5047,
+          0.5628
+        ],
+        "mae": 0.4151,
+        "pearson_r": 0.5958,
+        "spearman_rho": 0.5449,
+        "spearman_ci95": [
+          0.4944,
+          0.5935
+        ],
+        "within_2fold_pct": 44.42,
+        "within_3fold_pct": 65.34
+      },
+      "Pruned_PhysQuantum_ET": {
+        "n": 932,
+        "r2": 0.3525,
+        "r2_ci95": [
+          0.2951,
+          0.406
+        ],
+        "rmse": 0.5332,
+        "rmse_ci95": [
+          0.5049,
+          0.5638
+        ],
+        "mae": 0.4151,
+        "pearson_r": 0.5943,
+        "spearman_rho": 0.5467,
+        "spearman_ci95": [
+          0.4962,
+          0.595
+        ],
+        "within_2fold_pct": 44.74,
+        "within_3fold_pct": 66.2
+      },
+      "Pruned_PhysQuantum_CatBoost": {
+        "n": 932,
+        "r2": 0.3423,
+        "r2_ci95": [
+          0.281,
+          0.3994
+        ],
+        "rmse": 0.5374,
+        "rmse_ci95": [
+          0.5098,
+          0.5685
+        ],
+        "mae": 0.4198,
+        "pearson_r": 0.5891,
+        "spearman_rho": 0.5392,
+        "spearman_ci95": [
+          0.4906,
+          0.5876
+        ],
+        "within_2fold_pct": 43.88,
+        "within_3fold_pct": 65.67
+      },
+      "Pruned_PhysQuantum_LGB": {
+        "n": 932,
+        "r2": 0.3328,
+        "r2_ci95": [
+          0.2648,
+          0.3951
+        ],
+        "rmse": 0.5413,
+        "rmse_ci95": [
+          0.5141,
+          0.5726
+        ],
+        "mae": 0.4215,
+        "pearson_r": 0.5873,
+        "spearman_rho": 0.5403,
+        "spearman_ci95": [
+          0.4895,
+          0.5898
+        ],
+        "within_2fold_pct": 43.67,
+        "within_3fold_pct": 64.7
+      },
+      "Pruned_PhysQuantum_XGB": {
+        "n": 932,
+        "r2": 0.3379,
+        "r2_ci95": [
+          0.2705,
+          0.3994
+        ],
+        "rmse": 0.5392,
+        "rmse_ci95": [
+          0.5118,
+          0.5699
+        ],
+        "mae": 0.4207,
+        "pearson_r": 0.5899,
+        "spearman_rho": 0.5451,
+        "spearman_ci95": [
+          0.4931,
+          0.5924
+        ],
+        "within_2fold_pct": 43.88,
+        "within_3fold_pct": 65.67
+      },
+      "Full_PhysQuantum_RF": {
+        "n": 932,
+        "r2": 0.3587,
+        "r2_ci95": [
+          0.2995,
+          0.4134
+        ],
+        "rmse": 0.5307,
+        "rmse_ci95": [
+          0.5027,
+          0.561
+        ],
+        "mae": 0.4134,
+        "pearson_r": 0.5999,
+        "spearman_rho": 0.5504,
+        "spearman_ci95": [
+          0.4991,
+          0.5995
+        ],
+        "within_2fold_pct": 44.64,
+        "within_3fold_pct": 66.31
+      },
+      "Multimodal_CatBoost": {
+        "n": 932,
+        "r2": 0.349,
+        "r2_ci95": [
+          0.2897,
+          0.4052
+        ],
+        "rmse": 0.5346,
+        "rmse_ci95": [
+          0.5057,
+          0.5651
+        ],
+        "mae": 0.4136,
+        "pearson_r": 0.594,
+        "spearman_rho": 0.5515,
+        "spearman_ci95": [
+          0.5018,
+          0.6017
+        ],
+        "within_2fold_pct": 46.24,
+        "within_3fold_pct": 65.99
+      },
+      "Multimodal_ET": {
+        "n": 932,
+        "r2": 0.3541,
+        "r2_ci95": [
+          0.2971,
+          0.4088
+        ],
+        "rmse": 0.5325,
+        "rmse_ci95": [
+          0.5039,
+          0.5636
+        ],
+        "mae": 0.4137,
+        "pearson_r": 0.5955,
+        "spearman_rho": 0.5498,
+        "spearman_ci95": [
+          0.5003,
+          0.5977
+        ],
+        "within_2fold_pct": 45.06,
+        "within_3fold_pct": 66.74
+      },
+      "Multimodal_SVR_Quantile": {
+        "n": 932,
+        "r2": 0.3538,
+        "r2_ci95": [
+          0.2909,
+          0.4081
+        ],
+        "rmse": 0.5327,
+        "rmse_ci95": [
+          0.5042,
+          0.5627
+        ],
+        "mae": 0.4154,
+        "pearson_r": 0.5991,
+        "spearman_rho": 0.5747,
+        "spearman_ci95": [
+          0.5316,
+          0.6193
+        ],
+        "within_2fold_pct": 45.82,
+        "within_3fold_pct": 65.13
+      },
+      "Multimodal_GP_Matern": {
+        "n": 932,
+        "r2": 0.3471,
+        "r2_ci95": [
+          0.2827,
+          0.4032
+        ],
+        "rmse": 0.5355,
+        "rmse_ci95": [
+          0.509,
+          0.5657
+        ],
+        "mae": 0.4212,
+        "pearson_r": 0.5955,
+        "spearman_rho": 0.5611,
+        "spearman_ci95": [
+          0.5151,
+          0.6088
+        ],
+        "within_2fold_pct": 43.88,
+        "within_3fold_pct": 63.84
+      },
+      "FINAL_NestedCV_Multimodal_Ensemble": {
+        "n": 932,
+        "r2": 0.3642,
+        "r2_ci95": [
+          0.3047,
+          0.418
+        ],
+        "rmse": 0.5284,
+        "rmse_ci95": [
+          0.4997,
+          0.5592
+        ],
+        "mae": 0.413,
+        "pearson_r": 0.6047,
+        "spearman_rho": 0.5658,
+        "spearman_ci95": [
+          0.5161,
+          0.6127
+        ],
+        "within_2fold_pct": 44.74,
+        "within_3fold_pct": 65.56,
+        "fold_r2_mean": 0.3513,
+        "fold_r2_std": 0.1035,
+        "fold_rmse_mean": 0.528,
+        "fold_rmse_std": 0.0181,
+        "per_fold_r2": [
+          0.2599,
+          0.4415,
+          0.4576,
+          0.3994,
+          0.1981
+        ],
+        "per_fold_rmse": [
+          0.5221,
+          0.5042,
+          0.5413,
+          0.5172,
+          0.5554
+        ],
+        "nested_weights_per_fold": [
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0082,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.3433,
+            "Full_PhysQuantum_RF": 0.0584,
+            "Multimodal_CatBoost": 0.2514,
+            "Multimodal_ET": 0.0702,
+            "Multimodal_SVR_Quantile": 0.141,
+            "Multimodal_GP_Matern": 0.1274
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0315,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.1436,
+            "Multimodal_CatBoost": 0.5963,
+            "Multimodal_ET": 0.0262,
+            "Multimodal_SVR_Quantile": 0.2025,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.3171,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.2798,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.1785,
+            "Multimodal_GP_Matern": 0.2246
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.3163,
+            "Pruned_PhysQuantum_ET": 0.0,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.2736,
+            "Multimodal_CatBoost": 0.0,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.4102,
+            "Multimodal_GP_Matern": 0.0
+          },
+          {
+            "Pruned_PhysQuantum_RF": 0.0,
+            "Pruned_PhysQuantum_ET": 0.3101,
+            "Pruned_PhysQuantum_CatBoost": 0.0,
+            "Pruned_PhysQuantum_LGB": 0.0,
+            "Pruned_PhysQuantum_XGB": 0.0,
+            "Full_PhysQuantum_RF": 0.0116,
+            "Multimodal_CatBoost": 0.1687,
+            "Multimodal_ET": 0.0,
+            "Multimodal_SVR_Quantile": 0.0218,
+            "Multimodal_GP_Matern": 0.4878
+          }
+        ]
+      },
+      "ZeroParam_5Family_Multimodal_Consensus": {
+        "n": 932,
+        "r2": 0.3696,
+        "r2_ci95": [
+          0.3123,
+          0.4214
+        ],
+        "rmse": 0.5261,
+        "rmse_ci95": [
+          0.4983,
+          0.5565
+        ],
+        "mae": 0.41,
+        "pearson_r": 0.6086,
+        "spearman_rho": 0.5623,
+        "spearman_ci95": [
+          0.5117,
+          0.6091
+        ],
+        "within_2fold_pct": 45.39,
+        "within_3fold_pct": 67.49,
+        "per_fold_r2": [
+          0.2653,
+          0.4404,
+          0.4605,
+          0.3972,
+          0.223
+        ],
+        "per_fold_rmse": [
+          0.5202,
+          0.5047,
+          0.5398,
+          0.5182,
+          0.5467
+        ],
+        "fold_r2_mean": 0.3573,
+        "fold_r2_std": 0.0955,
+        "fold_rmse_mean": 0.5259,
+        "fold_rmse_std": 0.0153
+      }
+    }
+  },
+  "wt_rat_subcohorts": {
+    "Primary WT Rat All (N=663)": {
+      "n": 663,
+      "r2": 0.4272,
+      "r2_ci95": [
+        0.3634,
+        0.4837
+      ],
+      "rmse": 0.5123,
+      "rmse_ci95": [
+        0.4805,
+        0.5435
+      ],
+      "mae": 0.3993,
+      "pearson_r": 0.6544,
+      "spearman_rho": 0.6149,
+      "spearman_ci95": [
+        0.5615,
+        0.665
+      ],
+      "within_2fold_pct": 46.0,
+      "within_3fold_pct": 68.48
+    },
+    "Friden Rat Benchmark Subset": {
+      "n": 84,
+      "r2": 0.4427,
+      "r2_ci95": [
+        0.2531,
+        0.5678
+      ],
+      "rmse": 0.5223,
+      "rmse_ci95": [
+        0.4439,
+        0.6039
+      ],
+      "mae": 0.4209,
+      "pearson_r": 0.6772,
+      "spearman_rho": 0.7115,
+      "spearman_ci95": [
+        0.597,
+        0.7864
+      ],
+      "within_2fold_pct": 36.9,
+      "within_3fold_pct": 61.9
+    },
+    "Lawrenz/Schrodinger Rat Subset": {
+      "n": 82,
+      "r2": 0.5144,
+      "r2_ci95": [
+        0.3878,
+        0.623
+      ],
+      "rmse": 0.57,
+      "rmse_ci95": [
+        0.458,
+        0.671
+      ],
+      "mae": 0.4361,
+      "pearson_r": 0.7388,
+      "spearman_rho": 0.7561,
+      "spearman_ci95": [
+        0.6312,
+        0.8445
+      ],
+      "within_2fold_pct": 48.78,
+      "within_3fold_pct": 67.07
+    },
+    "Morales 2024 Rat Subset": {
+      "n": 142,
+      "r2": 0.4231,
+      "r2_ci95": [
+        0.2571,
+        0.5495
+      ],
+      "rmse": 0.5381,
+      "rmse_ci95": [
+        0.4659,
+        0.6095
+      ],
+      "mae": 0.4208,
+      "pearson_r": 0.6663,
+      "spearman_rho": 0.7016,
+      "spearman_ci95": [
+        0.607,
+        0.775
+      ],
+      "within_2fold_pct": 42.25,
+      "within_3fold_pct": 66.2
+    },
+    "Published Lit Union (Friden U Lawrenz U Morales)": {
+      "n": 210,
+      "r2": 0.4347,
+      "r2_ci95": [
+        0.324,
+        0.5285
+      ],
+      "rmse": 0.5698,
+      "rmse_ci95": [
+        0.5072,
+        0.6305
+      ],
+      "mae": 0.4438,
+      "pearson_r": 0.6649,
+      "spearman_rho": 0.7048,
+      "spearman_ci95": [
+        0.6317,
+        0.7693
+      ],
+      "within_2fold_pct": 42.38,
+      "within_3fold_pct": 64.29
+    },
+    "ChEMBL WT Rat Only (excluding Lit)": {
+      "n": 453,
+      "r2": 0.416,
+      "r2_ci95": [
+        0.3315,
+        0.4845
+      ],
+      "rmse": 0.4833,
+      "rmse_ci95": [
+        0.4492,
+        0.5165
+      ],
+      "mae": 0.3786,
+      "pearson_r": 0.6494,
+      "spearman_rho": 0.5365,
+      "spearman_ci95": [
+        0.4606,
+        0.6077
+      ],
+      "within_2fold_pct": 47.68,
+      "within_3fold_pct": 70.42
+    }
+  },
+  "wt_rat_subcohorts_consensus5": {
+    "Primary WT Rat All (N=663)": {
+      "n": 663,
+      "r2": 0.4429,
+      "r2_ci95": [
+        0.382,
+        0.4967
+      ],
+      "rmse": 0.5053,
+      "rmse_ci95": [
+        0.4738,
+        0.5361
+      ],
+      "mae": 0.3934,
+      "pearson_r": 0.6664,
+      "spearman_rho": 0.6246,
+      "spearman_ci95": [
+        0.5706,
+        0.6745
+      ],
+      "within_2fold_pct": 47.81,
+      "within_3fold_pct": 68.78
+    },
+    "Friden Rat Benchmark Subset": {
+      "n": 84,
+      "r2": 0.474,
+      "r2_ci95": [
+        0.2861,
+        0.5956
+      ],
+      "rmse": 0.5074,
+      "rmse_ci95": [
+        0.4296,
+        0.5886
+      ],
+      "mae": 0.4052,
+      "pearson_r": 0.6948,
+      "spearman_rho": 0.7294,
+      "spearman_ci95": [
+        0.6168,
+        0.7997
+      ],
+      "within_2fold_pct": 39.29,
+      "within_3fold_pct": 67.86
+    },
+    "Lawrenz/Schrodinger Rat Subset": {
+      "n": 82,
+      "r2": 0.5292,
+      "r2_ci95": [
+        0.4124,
+        0.6305
+      ],
+      "rmse": 0.5613,
+      "rmse_ci95": [
+        0.4528,
+        0.657
+      ],
+      "mae": 0.4294,
+      "pearson_r": 0.7527,
+      "spearman_rho": 0.7687,
+      "spearman_ci95": [
+        0.6455,
+        0.8516
+      ],
+      "within_2fold_pct": 45.12,
+      "within_3fold_pct": 65.85
+    },
+    "Morales 2024 Rat Subset": {
+      "n": 142,
+      "r2": 0.4511,
+      "r2_ci95": [
+        0.2929,
+        0.5699
+      ],
+      "rmse": 0.5248,
+      "rmse_ci95": [
+        0.454,
+        0.5926
+      ],
+      "mae": 0.4111,
+      "pearson_r": 0.6813,
+      "spearman_rho": 0.7231,
+      "spearman_ci95": [
+        0.6304,
+        0.7899
+      ],
+      "within_2fold_pct": 44.37,
+      "within_3fold_pct": 69.01
+    },
+    "Published Lit Union (Friden U Lawrenz U Morales)": {
+      "n": 210,
+      "r2": 0.4616,
+      "r2_ci95": [
+        0.3602,
+        0.5484
+      ],
+      "rmse": 0.5561,
+      "rmse_ci95": [
+        0.4932,
+        0.6146
+      ],
+      "mae": 0.4313,
+      "pearson_r": 0.6819,
+      "spearman_rho": 0.7235,
+      "spearman_ci95": [
+        0.6521,
+        0.7833
+      ],
+      "within_2fold_pct": 43.81,
+      "within_3fold_pct": 65.71
+    },
+    "ChEMBL WT Rat Only (excluding Lit)": {
+      "n": 453,
+      "r2": 0.4243,
+      "r2_ci95": [
+        0.3405,
+        0.4931
+      ],
+      "rmse": 0.4799,
+      "rmse_ci95": [
+        0.446,
+        0.5124
+      ],
+      "mae": 0.3758,
+      "pearson_r": 0.6567,
+      "spearman_rho": 0.5373,
+      "spearman_ci95": [
+        0.4601,
+        0.609
+      ],
+      "within_2fold_pct": 49.67,
+      "within_3fold_pct": 70.2
+    }
+  },
+  "experimental_noise_ceiling": {
+    "n_multi_measurement_wt_rat_compounds": 178,
+    "median_within_compound_sd_log10": 0.0018,
+    "rms_within_compound_sd_log10": 0.169,
+    "chembl_vs_lit_shared_99_rmse": 0.2745,
+    "chembl_vs_lit_shared_99_pearson_r": 0.938,
+    "wt_rat_total_sd_log10": 0.6774,
+    "estimated_interlab_r2_ceiling": 0.8358
+  },
+  "top_interpretable_features": [
+    {
+      "feature": "mech_free_hbd_x_xtb_ghb",
+      "importance_pct": 2.958
+    },
+    {
+      "feature": "cons_quantum_freesolv_gsolv",
+      "importance_pct": 2.513
+    },
+    {
+      "feature": "effective_free_hbd_mem",
+      "importance_pct": 2.063
+    },
+    {
+      "feature": "mech_dghyd_x_imhb_shield",
+      "importance_pct": 1.835
+    },
+    {
+      "feature": "cs_area_min_mem",
+      "importance_pct": 1.729
+    },
+    {
+      "feature": "kappa3",
+      "importance_pct": 1.689
+    },
+    {
+      "feature": "kappa2",
+      "importance_pct": 1.669
+    },
+    {
+      "feature": "xtb_ddg_sasa_wat_hex",
+      "importance_pct": 1.53
+    },
+    {
+      "feature": "qed",
+      "importance_pct": 1.501
+    },
+    {
+      "feature": "xtb_gsolv_water",
+      "importance_pct": 1.479
+    },
+    {
+      "feature": "xtb_ghb_water",
+      "importance_pct": 1.35
+    },
+    {
+      "feature": "mech_pampa_x_no_efflux",
+      "importance_pct": 1.313
+    },
+    {
+      "feature": "seelig_type2_mem",
+      "importance_pct": 1.146
+    },
+    {
+      "feature": "xtb_cham_conf_gain_wat",
+      "importance_pct": 1.116
+    },
+    {
+      "feature": "xtb_gsolv_water_per_heavy",
+      "importance_pct": 1.071
+    },
+    {
+      "feature": "cons_freesolv",
+      "importance_pct": 1.042
+    },
+    {
+      "feature": "cons_bcrp_er",
+      "importance_pct": 1.031
+    },
+    {
+      "feature": "mech_transport_index",
+      "importance_pct": 1.013
+    },
+    {
+      "feature": "rg_std",
+      "importance_pct": 0.993
+    },
+    {
+      "feature": "aux_tdc_freesolv",
+      "importance_pct": 0.888
+    },
+    {
+      "feature": "xtb_aniso_es_water",
+      "importance_pct": 0.872
+    },
+    {
+      "feature": "kappa1",
+      "importance_pct": 0.858
+    },
+    {
+      "feature": "mech_log10_kpuu_dual_efflux",
+      "importance_pct": 0.849
+    },
+    {
+      "feature": "cs_area_best_conf",
+      "importance_pct": 0.828
+    },
+    {
+      "feature": "aux_tdc_caco2",
+      "importance_pct": 0.826
+    },
+    {
+      "feature": "bbox_l2_mem",
+      "importance_pct": 0.814
+    },
+    {
+      "feature": "q_max",
+      "importance_pct": 0.814
+    },
+    {
+      "feature": "hall_kier_alpha",
+      "importance_pct": 0.786
+    },
+    {
+      "feature": "xtb_gelec_chcl3",
+      "importance_pct": 0.776
+    },
+    {
+      "feature": "xtb_q_solv_shift_l2",
+      "importance_pct": 0.762
+    }
+  ]
+}

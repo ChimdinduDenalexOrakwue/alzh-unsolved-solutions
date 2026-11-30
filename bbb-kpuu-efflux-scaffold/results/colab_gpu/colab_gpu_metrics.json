@@ -1,0 +1,219 @@
+{
+  "device": "cuda",
+  "foundation_models": {
+    "chemberta_mlm": {
+      "ok": true,
+      "dim": 384
+    },
+    "chemberta_zinc": {
+      "ok": true,
+      "dim": 768
+    },
+    "molformer_xl": {
+      "ok": true,
+      "dim": 768
+    }
+  },
+  "tiers": {
+    "y_wt_rat": {
+      "2D_DMPNN_Baseline": {
+        "n": 663,
+        "r2": 0.2507,
+        "rmse": 0.586,
+        "mae": 0.4468,
+        "pearson_r": 0.5298,
+        "spearman_rho": 0.504
+      },
+      "CatBoost_Quantum_3D_Efflux": {
+        "n": 663,
+        "r2": 0.427,
+        "rmse": 0.5124,
+        "mae": 0.3953,
+        "pearson_r": 0.655,
+        "spearman_rho": 0.6225
+      },
+      "CatBoost_Full_Multimodal_GPU": {
+        "n": 663,
+        "r2": 0.4363,
+        "rmse": 0.5083,
+        "mae": 0.3926,
+        "pearson_r": 0.6621,
+        "spearman_rho": 0.6218
+      },
+      "PhysChemResNet_Multimodal_CUDA": {
+        "n": 663,
+        "r2": 0.3091,
+        "rmse": 0.5627,
+        "mae": 0.4344,
+        "pearson_r": 0.6003,
+        "spearman_rho": 0.5592
+      },
+      "MT_PhysGNN_FineTuned_CUDA": {
+        "n": 663,
+        "r2": 0.1915,
+        "rmse": 0.6087,
+        "mae": 0.4662,
+        "pearson_r": 0.549,
+        "spearman_rho": 0.5181
+      },
+      "GPU_Blend_CB_ResNet_PhysGNN": {
+        "n": 663,
+        "r2": 0.3821,
+        "rmse": 0.5321,
+        "mae": 0.4085,
+        "pearson_r": 0.63,
+        "spearman_rho": 0.589
+      }
+    },
+    "y_wt_all": {
+      "2D_DMPNN_Baseline": {
+        "n": 899,
+        "r2": 0.1507,
+        "rmse": 0.6044,
+        "mae": 0.4622,
+        "pearson_r": 0.4479,
+        "spearman_rho": 0.424
+      },
+      "CatBoost_Quantum_3D_Efflux": {
+        "n": 899,
+        "r2": 0.3562,
+        "rmse": 0.5262,
+        "mae": 0.4081,
+        "pearson_r": 0.5994,
+        "spearman_rho": 0.5414
+      },
+      "CatBoost_Full_Multimodal_GPU": {
+        "n": 899,
+        "r2": 0.3725,
+        "rmse": 0.5195,
+        "mae": 0.403,
+        "pearson_r": 0.6112,
+        "spearman_rho": 0.5636
+      },
+      "PhysChemResNet_Multimodal_CUDA": {
+        "n": 899,
+        "r2": 0.2695,
+        "rmse": 0.5605,
+        "mae": 0.4322,
+        "pearson_r": 0.5617,
+        "spearman_rho": 0.5189
+      },
+      "MT_PhysGNN_FineTuned_CUDA": {
+        "n": 899,
+        "r2": 0.1253,
+        "rmse": 0.6133,
+        "mae": 0.4698,
+        "pearson_r": 0.4971,
+        "spearman_rho": 0.4649
+      },
+      "GPU_Blend_CB_ResNet_PhysGNN": {
+        "n": 899,
+        "r2": 0.326,
+        "rmse": 0.5384,
+        "mae": 0.4147,
+        "pearson_r": 0.5837,
+        "spearman_rho": 0.5415
+      }
+    },
+    "y_lit_rat": {
+      "2D_DMPNN_Baseline": {
+        "n": 210,
+        "r2": 0.1782,
+        "rmse": 0.6865,
+        "mae": 0.5466,
+        "pearson_r": 0.4947,
+        "spearman_rho": 0.5127
+      },
+      "CatBoost_Quantum_3D_Efflux": {
+        "n": 210,
+        "r2": 0.4225,
+        "rmse": 0.5755,
+        "mae": 0.4482,
+        "pearson_r": 0.6586,
+        "spearman_rho": 0.6841
+      },
+      "CatBoost_Full_Multimodal_GPU": {
+        "n": 210,
+        "r2": 0.4584,
+        "rmse": 0.5573,
+        "mae": 0.4417,
+        "pearson_r": 0.6806,
+        "spearman_rho": 0.6927
+      },
+      "PhysChemResNet_Multimodal_CUDA": {
+        "n": 210,
+        "r2": 0.3474,
+        "rmse": 0.6118,
+        "mae": 0.477,
+        "pearson_r": 0.6361,
+        "spearman_rho": 0.6508
+      },
+      "MT_PhysGNN_FineTuned_CUDA": {
+        "n": 210,
+        "r2": 0.362,
+        "rmse": 0.6049,
+        "mae": 0.4642,
+        "pearson_r": 0.638,
+        "spearman_rho": 0.6471
+      },
+      "GPU_Blend_CB_ResNet_PhysGNN": {
+        "n": 210,
+        "r2": 0.4328,
+        "rmse": 0.5704,
+        "mae": 0.4405,
+        "pearson_r": 0.6692,
+        "spearman_rho": 0.6836
+      }
+    },
+    "y_all932": {
+      "2D_DMPNN_Baseline": {
+        "n": 932,
+        "r2": 0.1453,
+        "rmse": 0.6126,
+        "mae": 0.4706,
+        "pearson_r": 0.4438,
+        "spearman_rho": 0.4242
+      },
+      "CatBoost_Quantum_3D_Efflux": {
+        "n": 932,
+        "r2": 0.3546,
+        "rmse": 0.5324,
+        "mae": 0.4164,
+        "pearson_r": 0.5997,
+        "spearman_rho": 0.5564
+      },
+      "CatBoost_Full_Multimodal_GPU": {
+        "n": 932,
+        "r2": 0.3728,
+        "rmse": 0.5248,
+        "mae": 0.4117,
+        "pearson_r": 0.6126,
+        "spearman_rho": 0.5796
+      },
+      "PhysChemResNet_Multimodal_CUDA": {
+        "n": 932,
+        "r2": 0.257,
+        "rmse": 0.5712,
+        "mae": 0.4434,
+        "pearson_r": 0.5569,
+        "spearman_rho": 0.5286
+      },
+      "MT_PhysGNN_FineTuned_CUDA": {
+        "n": 932,
+        "r2": 0.1317,
+        "rmse": 0.6175,
+        "mae": 0.4752,
+        "pearson_r": 0.5049,
+        "spearman_rho": 0.4901
+      },
+      "GPU_Blend_CB_ResNet_PhysGNN": {
+        "n": 932,
+        "r2": 0.3257,
+        "rmse": 0.5442,
+        "mae": 0.4217,
+        "pearson_r": 0.5855,
+        "spearman_rho": 0.5607
+      }
+    }
+  }
+}

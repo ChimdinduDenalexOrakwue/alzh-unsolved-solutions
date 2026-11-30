@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.lake/
+*.o
+*.so
+*.dylib
+*.a
+catboost_info/
+scratch/
+*.npy
+verify.py

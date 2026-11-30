@@ -1,0 +1,71 @@
+# `alzh.ai/unsolved` — Independently Verified Solutions, Formal Proofs & Zero-Leakage Benchmarks
+
+This repository publishes five self-contained, independently audited research artifacts addressing open problems from [`alzh.ai/unsolved`](https://alzh.ai/unsolved). Every formal proof, semidefinite dual certificate, rational Farkas bound, constructive witness, and zero-leakage benchmark below has been independently verified from scratch.
+
+## Summary of Solutions
+
+| Problem | Status | Headline Verified Results | Key Artifacts & Entry Points |
+| :--- | :---: | :--- | :--- |
+| **[`huntington-somatic-cag-kinetics`](./huntington-somatic-cag-kinetics/)** | **Complete** | **5,360-line Lean 4 + Mathlib (`v4.33.1`) formalization** (`0 sorry`, `0` custom axioms, `[propext, Classical.choice, Quot.sound]` only) of **36 axiom-checked theorems** resolving global non-parametric CTMC identifiability, universal single-snapshot aliasing, single-survival-count global injectivity (confluent $\gamma_i=\gamma_j$ & $\mu_k=0$), the Huntington's Cohort Paradox ($\forall r \ge 1$, all $T_0>\dots>T_{r-1}>0$), exact necessary & sufficient 2-snapshot classification (Corollary 3.1 `↔`), and exact $2\times 2$ residence-time log-Jacobian conditioning — plus analytical monograph & 100-digit `mpmath` verifier. | [`lean/HuntingtonCAG.lean`](./huntington-somatic-cag-kinetics/lean/HuntingtonCAG.lean), [`lean/README.md`](./huntington-somatic-cag-kinetics/lean/README.md), [`analytical/PROOF.md`](./huntington-somatic-cag-kinetics/analytical/PROOF.md), [`analytical/verify_proof.py`](./huntington-somatic-cag-kinetics/analytical/verify_proof.py) |
+| **[`dna-two-deletion-codes`](./dna-two-deletion-codes/)** | **Complete** | **Two Cholesky+Gershgorin-certified SDP upper-bound proofs**: **$D_4(6,2) \le 30$** (narrowing `[28, 31] -> [28, 30]` via exhaustive $2^{12}=4{,}096$ $O_{a^3b^3}$-branching: 10-block $S_4\times C_2$ SDP + 2,806 4-mer cuts for $m\le 3$ and 129 canonical residual Schrijver $\vartheta'$ certificates for $m\ge 4$, worst bound `30.9602 < 31`) and **$D_4(7,2) \le 86$** (`86.6018 < 87`, tightening `<= 87`). **New verified constructive records**: **$D_4(8,2) \ge 162$** (strictly beating prior `160`), **$D_4(9,2) \ge 436$**, and **$D_4(10,2) \ge 1{,}148$**, plus `n=5..7` (`12, 28, 64`). | [`RESULTS.md`](./dna-two-deletion-codes/RESULTS.md), [`verify_n6_le30.py`](./dna-two-deletion-codes/verify_n6_le30.py), [`verify_n7_le86.py`](./dna-two-deletion-codes/verify_n7_le86.py), [`prove_n6_le30.cpp`](./dna-two-deletion-codes/prove_n6_le30.cpp), [`witness_n5.json`](./dna-two-deletion-codes/witness_n5.json)–[`witness_n10.json`](./dna-two-deletion-codes/witness_n10.json) |
+| **[`uhs-universal-hitting-sets`](./uhs-universal-hitting-sets/)** | **Complete** | **First certified exact global optima** (8 non-Mykkeltveit MILP proofs including `\|U*(2,8,2)\| = 143`, `\|U*(2,8,3)\| = 104`, zero-gap `\|U*(4,4,3)\| = 130`, and complete `B(2,7)` small-$w$ spectrum `74, 56, 45, 39, 38`; plus **4 infinite exact Mykkeltveit families** `B(2,8) w>=32`, `B(2,9) w>=44`, `B(4,5) w>=37`, `B(4,6) w>=52`), **25 exact `fractions.Fraction` Farkas dual lower-bound certificates** (e.g., `(2,8,10) >= 46`, `(2,9,12) >= 70`, `(4,5,8) >= 214`, `(4,5,10) >= 214`), and **strict new records on ALL 5 prior DNA benchmarks (-62 k-mers total)**: `(4,5,8)=294`, `(4,5,10)=272`, `(4,5,12)=252`, `(4,5,20)=216`, **`(4,6,12)=938`** (`-29` vs prior `967`), plus 4 larger open benchmarks (`863, 801, 3288, 142`). | [`RESULTS.md`](./uhs-universal-hitting-sets/RESULTS.md), [`audit_all.py`](./uhs-universal-hitting-sets/audit_all.py), [`witnesses/`](./uhs-universal-hitting-sets/witnesses/) (27 JSONs), [`certs/`](./uhs-universal-hitting-sets/certs/) (25 rational duals) |
+| **[`idp-ensemble-nucleation`](./idp-ensemble-nucleation/)** | **Complete** | **Zero-leakage statistical-mechanical + C++20 CALVADOS-2 coarse-grained biophysical framework**: **Mean $\|\rho\| = 0.5706$** (`ZS_3Macro_CG`, 0 DMS-trained parameters; `A4` $+0.4747$, `TADBP` $-0.7241$, `SYUA` $+0.5131$ — highest mean $\|\rho\|$ across all 97 ProteinGym v1.3 models, beating `#1 ProSST K=2048` `0.5247` by `+0.0459`), switching-free robustness anchor `ZS_Additive` $= 0.5333$ (`> 0.52` across all 14 structural perturbations), strict bitwise-verified LOPO $= 0.5638\text{–}0.5646$, 12-variant fAD AUROC $= 0.7193$, and C++20 CALVADOS-2 reproducing Tesei (2023) 67-IDP $R_g$ at **RMSE $= 0.2227\text{ nm}$** ($r=0.9849$). | [`RESULTS.md`](./idp-ensemble-nucleation/RESULTS.md), [`src/`](./idp-ensemble-nucleation/src/), [`tests/verify_all.py`](./idp-ensemble-nucleation/tests/verify_all.py), [`results/benchmark_summary.json`](./idp-ensemble-nucleation/results/benchmark_summary.json) |
+| **[`bbb-kpuu-efflux-scaffold`](./bbb-kpuu-efflux-scaffold/)** | **Partial** *(honest report)* | **Zero-leakage unbound $K_{p,uu,\text{brain}}$ framework** (0 `logBB` contamination; exact connected-component cross-fold max ECFP4 Tanimoto $= 0.3973 \le 0.40$ across `N=663` clean WT rat scaffolds and `19,464` double-excluded ChEMBL efflux/ADME molecules; GFN2-xTB ALPB quantum solvation + 3D IMHB chameleonicity + cryo-EM ABCB1 `7A69`/ABCG2 `6ETI` + Colab `Tesla T4` foundation models/MT D-MPNN). Achieves **$R^2 = 0.4429$**, **RMSE $= 0.5053$**, $\rho = 0.6246$ (**`+0.1922` $R^2$ over 2D D-MPNN `0.2507`**, **`+0.1323` over 2D RDKit `0.3106`**; Lawrenz rat subset $R^2 = 0.5292$, $\rho = 0.7687$). Honestly reported as **partial** relative to the `R^2 >= 0.52, RMSE <= 0.42` target, with quantitative inter-lab noise ceiling ($R^2_{\text{ceil}} \approx 0.836$) and 231-drug AD audit. | [`RESULTS.md`](./bbb-kpuu-efflux-scaffold/RESULTS.md), [`src/`](./bbb-kpuu-efflux-scaffold/src/), [`tests/verify_bbb.py`](./bbb-kpuu-efflux-scaffold/tests/verify_bbb.py), [`notebooks/`](./bbb-kpuu-efflux-scaffold/notebooks/), [`colab_validation.json`](./bbb-kpuu-efflux-scaffold/colab_validation.json) |
+
+---
+
+## Quick Verification & Reproduction Commands
+
+### 1. Huntington's Somatic CAG Kinetics (Lean 4 + Analytical)
+```bash
+# Lean 4 machine-checked verification (toolchain: leanprover/lean4:v4.33.1)
+cd huntington-somatic-cag-kinetics/lean
+lake exe cache get
+lake build
+
+# 100-digit mpmath symbolic & numerical verification suite
+cd ../analytical
+python3 verify_proof.py
+```
+
+### 2. DNA Two-Deletion-Correcting Codes (`D_4(n, 2)`)
+```bash
+# Download official alzh.ai witness verifier and check all 6 constructive witnesses (n=5..10)
+curl -fsSL https://alzh.ai/unsolved/verify.py -o verify.py
+for n in 5 6 7 8 9 10; do
+  python3 verify.py deletion_code dna-two-deletion-codes/witness_n${n}.json
+done
+
+# Zero-trust Cholesky + Gershgorin verification of Theorem 1: D_4(6,2) <= 30 (~5s)
+OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python3 dna-two-deletion-codes/verify_n6_le30.py
+
+# Zero-trust Cholesky + Gershgorin verification of Theorem 2: D_4(7,2) <= 86 (~7.5s)
+OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python3 dna-two-deletion-codes/verify_n7_le86.py
+```
+
+### 3. Universal $k$-mer Hitting Sets (UHS)
+```bash
+# Verify all 27 witnesses (via official verify.py), all 25 exact rational Farkas dual certificates
+# (fractions.Fraction + independent HiGHS MILP checks), and order-4 binary symmetry soundness:
+curl -fsSL https://alzh.ai/unsolved/verify.py -o verify.py
+ALZH_VERIFY_PY="$(pwd)/verify.py" python3 uhs-universal-hitting-sets/audit_all.py
+```
+
+### 4. IDP Ensemble Compaction ($R_g$) & Amyloid Nucleation
+```bash
+# Run all 6 automated zero-leakage, force-consistency, Wimley-White table, and benchmark checks:
+python3 idp-ensemble-nucleation/tests/verify_all.py
+```
+
+### 5. Out-of-Scaffold BBB $K_{p,uu,\text{brain}}$ & Active Efflux
+```bash
+# Run independent target-authenticity, InChIKey deduplication, exact pairwise ECFP4 Tanimoto <= 0.40,
+# OOF metric recomputation, Colab validation, and zero-PII checks (requires rdkit, pandas, scipy, scikit-learn):
+python3 bbb-kpuu-efflux-scaffold/tests/verify_bbb.py
+```
+
+---
+
+## License
+
+Code, formal Lean 4 proofs, mathematical certificates, and original documentation in this repository are released under the [MIT License](./LICENSE). Third-party reference benchmark tables retain their original open licenses (ProteinGym v1.3 MIT/CC-BY, Tesei 2023 CC-BY 4.0, PED CC-BY 4.0, ChEMBL CC BY-SA 3.0, TDC CC-BY 4.0/MIT, IUPAC CC-BY 4.0) as documented inside each problem directory.

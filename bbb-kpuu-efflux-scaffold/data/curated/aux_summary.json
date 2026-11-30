@@ -1,0 +1,13 @@
+{
+  "aux_chembl_mdr1_er": 3392,
+  "aux_chembl_bcrp_er": 181,
+  "aux_chembl_abcb1_pchembl": 2440,
+  "aux_chembl_abcg2_pchembl": 1955,
+  "aux_tdc_pgp": 1173,
+  "aux_tdc_logd": 4099,
+  "aux_tdc_caco2": 812,
+  "aux_tdc_pampa": 2033,
+  "aux_tdc_ppbr": 1755,
+  "aux_tdc_freesolv": 563,
+  "bench_tdc_bbb_martins": 1920
+}

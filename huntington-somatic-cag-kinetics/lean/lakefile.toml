@@ -1,0 +1,16 @@
+name = "huntington_cag"
+keywords = ["math", "neurodegeneration", "identifiability"]
+defaultTargets = ["HuntingtonCAG"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "HuntingtonCAG"

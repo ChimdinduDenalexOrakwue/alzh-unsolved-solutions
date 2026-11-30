@@ -1,0 +1,72 @@
+[
+  {
+    "tuple": "(2,9,12)",
+    "myk": 60,
+    "lp_base": 63.4801,
+    "rational_lb": "70/1",
+    "float_lb": 70.0,
+    "int_lb": 70,
+    "support": 25,
+    "verified": true
+  },
+  {
+    "tuple": "(2,9,16)",
+    "myk": 60,
+    "lp_base": 61.8369,
+    "rational_lb": "64/1",
+    "float_lb": 64.0,
+    "int_lb": 64,
+    "support": 44,
+    "verified": true
+  },
+  {
+    "tuple": "(2,9,20)",
+    "myk": 60,
+    "lp_base": 61.0476,
+    "rational_lb": "489/8",
+    "float_lb": 61.125,
+    "int_lb": 62,
+    "support": 46,
+    "verified": true
+  },
+  {
+    "tuple": "(4,5,8)",
+    "myk": 208,
+    "lp_base": 208.0,
+    "rational_lb": "10697/50",
+    "float_lb": 213.94,
+    "int_lb": 214,
+    "support": 196,
+    "verified": true
+  },
+  {
+    "tuple": "(4,5,10)",
+    "myk": 208,
+    "lp_base": 208.0,
+    "rational_lb": "128383/600",
+    "float_lb": 213.97167,
+    "int_lb": 214,
+    "support": 161,
+    "verified": true
+  },
+  {
+    "tuple": "(4,5,12)",
+    "myk": 208,
+    "lp_base": 208.0,
+    "rational_lb": "208/1",
+    "float_lb": 208.0,
+    "int_lb": 208,
+    "support": 108,
+    "verified": true
+  },
+  {
+    "tuple": "(4,5,20)",
+    "myk": 208,
+    "lp_base": 208.0,
+    "rational_lb": "208/1",
+    "float_lb": 208.0,
+    "int_lb": 208,
+    "support": 162,
+    "verified": true
+  }
+]

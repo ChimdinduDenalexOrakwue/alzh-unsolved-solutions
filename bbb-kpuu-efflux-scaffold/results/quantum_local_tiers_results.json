@@ -1,0 +1,1242 @@
+{
+  "y_wt_rat": {
+    "Baseline: 2D RDKit (LGB)": {
+      "n": 663,
+      "r2": 0.3106,
+      "r2_ci95": [
+        0.2347,
+        0.3779
+      ],
+      "rmse": 0.5621,
+      "rmse_ci95": [
+        0.5265,
+        0.5945
+      ],
+      "mae": 0.4434,
+      "pearson_r": 0.576,
+      "spearman_rho": 0.5287,
+      "spearman_ci95": [
+        0.4717,
+        0.5848
+      ],
+      "within_2fold_pct": 40.72,
+      "within_3fold_pct": 62.9
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (LGB)": {
+      "n": 663,
+      "r2": 0.3567,
+      "r2_ci95": [
+        0.2853,
+        0.4193
+      ],
+      "rmse": 0.5429,
+      "rmse_ci95": [
+        0.5074,
+        0.5751
+      ],
+      "mae": 0.4227,
+      "pearson_r": 0.6054,
+      "spearman_rho": 0.5559,
+      "spearman_ci95": [
+        0.5008,
+        0.6133
+      ],
+      "within_2fold_pct": 45.1,
+      "within_3fold_pct": 64.56
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (RF)": {
+      "n": 663,
+      "r2": 0.3892,
+      "r2_ci95": [
+        0.326,
+        0.4423
+      ],
+      "rmse": 0.5291,
+      "rmse_ci95": [
+        0.4946,
+        0.5619
+      ],
+      "mae": 0.4126,
+      "pearson_r": 0.626,
+      "spearman_rho": 0.574,
+      "spearman_ci95": [
+        0.5195,
+        0.6302
+      ],
+      "within_2fold_pct": 46.91,
+      "within_3fold_pct": 67.27
+    },
+    "First-Principles GFN2-xTB Quantum only (ET)": {
+      "n": 663,
+      "r2": 0.3742,
+      "r2_ci95": [
+        0.3072,
+        0.4361
+      ],
+      "rmse": 0.5355,
+      "rmse_ci95": [
+        0.5022,
+        0.5666
+      ],
+      "mae": 0.4171,
+      "pearson_r": 0.615,
+      "spearman_rho": 0.5584,
+      "spearman_ci95": [
+        0.5,
+        0.6154
+      ],
+      "within_2fold_pct": 44.95,
+      "within_3fold_pct": 64.4
+    },
+    "2D + pH 7.4 + 3D Cham/CryoEM (ET)": {
+      "n": 663,
+      "r2": 0.3912,
+      "r2_ci95": [
+        0.3219,
+        0.4512
+      ],
+      "rmse": 0.5282,
+      "rmse_ci95": [
+        0.4956,
+        0.5579
+      ],
+      "mae": 0.4135,
+      "pearson_r": 0.6262,
+      "spearman_rho": 0.563,
+      "spearman_ci95": [
+        0.5014,
+        0.6177
+      ],
+      "within_2fold_pct": 44.49,
+      "within_3fold_pct": 66.52
+    },
+    "2D + pH 7.4 + 3D + GFN2-xTB Quantum (ET)": {
+      "n": 663,
+      "r2": 0.42,
+      "r2_ci95": [
+        0.3524,
+        0.4758
+      ],
+      "rmse": 0.5155,
+      "rmse_ci95": [
+        0.4833,
+        0.5455
+      ],
+      "mae": 0.4004,
+      "pearson_r": 0.6489,
+      "spearman_rho": 0.5996,
+      "spearman_ci95": [
+        0.5456,
+        0.6525
+      ],
+      "within_2fold_pct": 48.27,
+      "within_3fold_pct": 65.91
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (LGB)": {
+      "n": 663,
+      "r2": 0.417,
+      "r2_ci95": [
+        0.3492,
+        0.4804
+      ],
+      "rmse": 0.5169,
+      "rmse_ci95": [
+        0.4842,
+        0.5465
+      ],
+      "mae": 0.4018,
+      "pearson_r": 0.6497,
+      "spearman_rho": 0.6105,
+      "spearman_ci95": [
+        0.5542,
+        0.6607
+      ],
+      "within_2fold_pct": 47.36,
+      "within_3fold_pct": 68.93
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (XGB)": {
+      "n": 663,
+      "r2": 0.4041,
+      "r2_ci95": [
+        0.3344,
+        0.4684
+      ],
+      "rmse": 0.5226,
+      "rmse_ci95": [
+        0.4886,
+        0.5537
+      ],
+      "mae": 0.4045,
+      "pearson_r": 0.6417,
+      "spearman_rho": 0.608,
+      "spearman_ci95": [
+        0.553,
+        0.659
+      ],
+      "within_2fold_pct": 48.27,
+      "within_3fold_pct": 68.63
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (ET)": {
+      "n": 663,
+      "r2": 0.4315,
+      "r2_ci95": [
+        0.3714,
+        0.49
+      ],
+      "rmse": 0.5104,
+      "rmse_ci95": [
+        0.4778,
+        0.5407
+      ],
+      "mae": 0.3943,
+      "pearson_r": 0.6573,
+      "spearman_rho": 0.608,
+      "spearman_ci95": [
+        0.5564,
+        0.6604
+      ],
+      "within_2fold_pct": 48.42,
+      "within_3fold_pct": 68.63
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (RF)": {
+      "n": 663,
+      "r2": 0.4359,
+      "r2_ci95": [
+        0.3759,
+        0.4895
+      ],
+      "rmse": 0.5084,
+      "rmse_ci95": [
+        0.4766,
+        0.5399
+      ],
+      "mae": 0.3965,
+      "pearson_r": 0.6612,
+      "spearman_rho": 0.6176,
+      "spearman_ci95": [
+        0.5627,
+        0.6673
+      ],
+      "within_2fold_pct": 48.11,
+      "within_3fold_pct": 69.23
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (SVR)": {
+      "n": 663,
+      "r2": 0.2803,
+      "r2_ci95": [
+        0.2142,
+        0.3468
+      ],
+      "rmse": 0.5743,
+      "rmse_ci95": [
+        0.5367,
+        0.6111
+      ],
+      "mae": 0.4317,
+      "pearson_r": 0.5354,
+      "spearman_rho": 0.527,
+      "spearman_ci95": [
+        0.4698,
+        0.5859
+      ],
+      "within_2fold_pct": 47.66,
+      "within_3fold_pct": 65.76
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (ET)": {
+      "n": 663,
+      "r2": 0.4261,
+      "r2_ci95": [
+        0.3636,
+        0.4811
+      ],
+      "rmse": 0.5128,
+      "rmse_ci95": [
+        0.479,
+        0.5448
+      ],
+      "mae": 0.3951,
+      "pearson_r": 0.6537,
+      "spearman_rho": 0.6149,
+      "spearman_ci95": [
+        0.5654,
+        0.6656
+      ],
+      "within_2fold_pct": 48.42,
+      "within_3fold_pct": 68.17
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (LGB)": {
+      "n": 663,
+      "r2": 0.4182,
+      "r2_ci95": [
+        0.3513,
+        0.4812
+      ],
+      "rmse": 0.5163,
+      "rmse_ci95": [
+        0.4831,
+        0.5477
+      ],
+      "mae": 0.4027,
+      "pearson_r": 0.6519,
+      "spearman_rho": 0.6145,
+      "spearman_ci95": [
+        0.5615,
+        0.6627
+      ],
+      "within_2fold_pct": 46.3,
+      "within_3fold_pct": 67.57
+    },
+    "Quantum_3D_Efflux_Local_Ensemble": {
+      "n": 663,
+      "r2": 0.4304,
+      "r2_ci95": [
+        0.3683,
+        0.4859
+      ],
+      "rmse": 0.5109,
+      "rmse_ci95": [
+        0.4773,
+        0.5423
+      ],
+      "mae": 0.3962,
+      "pearson_r": 0.6566,
+      "spearman_rho": 0.6166,
+      "spearman_ci95": [
+        0.5615,
+        0.669
+      ],
+      "within_2fold_pct": 47.81,
+      "within_3fold_pct": 69.08
+    }
+  },
+  "y_wt_all": {
+    "Baseline: 2D RDKit (LGB)": {
+      "n": 899,
+      "r2": 0.2871,
+      "r2_ci95": [
+        0.2183,
+        0.3469
+      ],
+      "rmse": 0.5537,
+      "rmse_ci95": [
+        0.5237,
+        0.5843
+      ],
+      "mae": 0.4325,
+      "pearson_r": 0.5469,
+      "spearman_rho": 0.4835,
+      "spearman_ci95": [
+        0.4297,
+        0.5391
+      ],
+      "within_2fold_pct": 44.72,
+      "within_3fold_pct": 62.4
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (LGB)": {
+      "n": 899,
+      "r2": 0.3269,
+      "r2_ci95": [
+        0.2627,
+        0.388
+      ],
+      "rmse": 0.538,
+      "rmse_ci95": [
+        0.5081,
+        0.5684
+      ],
+      "mae": 0.4199,
+      "pearson_r": 0.5769,
+      "spearman_rho": 0.5107,
+      "spearman_ci95": [
+        0.4625,
+        0.5638
+      ],
+      "within_2fold_pct": 45.05,
+      "within_3fold_pct": 64.18
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (RF)": {
+      "n": 899,
+      "r2": 0.3301,
+      "r2_ci95": [
+        0.2722,
+        0.3809
+      ],
+      "rmse": 0.5367,
+      "rmse_ci95": [
+        0.5071,
+        0.5674
+      ],
+      "mae": 0.4191,
+      "pearson_r": 0.5762,
+      "spearman_rho": 0.5064,
+      "spearman_ci95": [
+        0.4522,
+        0.5589
+      ],
+      "within_2fold_pct": 43.05,
+      "within_3fold_pct": 66.07
+    },
+    "First-Principles GFN2-xTB Quantum only (ET)": {
+      "n": 899,
+      "r2": 0.3269,
+      "r2_ci95": [
+        0.2646,
+        0.3804
+      ],
+      "rmse": 0.538,
+      "rmse_ci95": [
+        0.5082,
+        0.5688
+      ],
+      "mae": 0.4158,
+      "pearson_r": 0.5734,
+      "spearman_rho": 0.5197,
+      "spearman_ci95": [
+        0.4694,
+        0.572
+      ],
+      "within_2fold_pct": 44.72,
+      "within_3fold_pct": 65.52
+    },
+    "2D + pH 7.4 + 3D Cham/CryoEM (ET)": {
+      "n": 899,
+      "r2": 0.3398,
+      "r2_ci95": [
+        0.284,
+        0.3936
+      ],
+      "rmse": 0.5328,
+      "rmse_ci95": [
+        0.504,
+        0.5608
+      ],
+      "mae": 0.4158,
+      "pearson_r": 0.583,
+      "spearman_rho": 0.518,
+      "spearman_ci95": [
+        0.4679,
+        0.5671
+      ],
+      "within_2fold_pct": 44.72,
+      "within_3fold_pct": 65.85
+    },
+    "2D + pH 7.4 + 3D + GFN2-xTB Quantum (ET)": {
+      "n": 899,
+      "r2": 0.349,
+      "r2_ci95": [
+        0.2899,
+        0.4021
+      ],
+      "rmse": 0.5291,
+      "rmse_ci95": [
+        0.5,
+        0.5577
+      ],
+      "mae": 0.4106,
+      "pearson_r": 0.5911,
+      "spearman_rho": 0.5369,
+      "spearman_ci95": [
+        0.4879,
+        0.5899
+      ],
+      "within_2fold_pct": 46.38,
+      "within_3fold_pct": 64.96
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (LGB)": {
+      "n": 899,
+      "r2": 0.333,
+      "r2_ci95": [
+        0.2663,
+        0.3959
+      ],
+      "rmse": 0.5356,
+      "rmse_ci95": [
+        0.5053,
+        0.565
+      ],
+      "mae": 0.4137,
+      "pearson_r": 0.5844,
+      "spearman_rho": 0.534,
+      "spearman_ci95": [
+        0.486,
+        0.586
+      ],
+      "within_2fold_pct": 45.27,
+      "within_3fold_pct": 66.41
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (XGB)": {
+      "n": 899,
+      "r2": 0.3358,
+      "r2_ci95": [
+        0.2692,
+        0.3981
+      ],
+      "rmse": 0.5344,
+      "rmse_ci95": [
+        0.5033,
+        0.5652
+      ],
+      "mae": 0.4136,
+      "pearson_r": 0.585,
+      "spearman_rho": 0.5383,
+      "spearman_ci95": [
+        0.4892,
+        0.5912
+      ],
+      "within_2fold_pct": 46.61,
+      "within_3fold_pct": 66.85
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (ET)": {
+      "n": 899,
+      "r2": 0.3588,
+      "r2_ci95": [
+        0.3033,
+        0.4117
+      ],
+      "rmse": 0.5251,
+      "rmse_ci95": [
+        0.4966,
+        0.5549
+      ],
+      "mae": 0.4062,
+      "pearson_r": 0.5991,
+      "spearman_rho": 0.5441,
+      "spearman_ci95": [
+        0.4967,
+        0.5957
+      ],
+      "within_2fold_pct": 45.72,
+      "within_3fold_pct": 66.74
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (RF)": {
+      "n": 899,
+      "r2": 0.3615,
+      "r2_ci95": [
+        0.3034,
+        0.4132
+      ],
+      "rmse": 0.524,
+      "rmse_ci95": [
+        0.4943,
+        0.5554
+      ],
+      "mae": 0.4061,
+      "pearson_r": 0.6016,
+      "spearman_rho": 0.5437,
+      "spearman_ci95": [
+        0.4952,
+        0.5957
+      ],
+      "within_2fold_pct": 45.49,
+      "within_3fold_pct": 67.74
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (SVR)": {
+      "n": 899,
+      "r2": 0.1865,
+      "r2_ci95": [
+        0.1321,
+        0.2436
+      ],
+      "rmse": 0.5915,
+      "rmse_ci95": [
+        0.5547,
+        0.6255
+      ],
+      "mae": 0.4437,
+      "pearson_r": 0.4464,
+      "spearman_rho": 0.4008,
+      "spearman_ci95": [
+        0.3452,
+        0.4565
+      ],
+      "within_2fold_pct": 45.05,
+      "within_3fold_pct": 63.74
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (ET)": {
+      "n": 899,
+      "r2": 0.3489,
+      "r2_ci95": [
+        0.2921,
+        0.4037
+      ],
+      "rmse": 0.5291,
+      "rmse_ci95": [
+        0.498,
+        0.5609
+      ],
+      "mae": 0.4097,
+      "pearson_r": 0.5909,
+      "spearman_rho": 0.545,
+      "spearman_ci95": [
+        0.4969,
+        0.595
+      ],
+      "within_2fold_pct": 46.72,
+      "within_3fold_pct": 67.19
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (LGB)": {
+      "n": 899,
+      "r2": 0.3364,
+      "r2_ci95": [
+        0.2692,
+        0.4001
+      ],
+      "rmse": 0.5342,
+      "rmse_ci95": [
+        0.5025,
+        0.5653
+      ],
+      "mae": 0.4133,
+      "pearson_r": 0.5863,
+      "spearman_rho": 0.5393,
+      "spearman_ci95": [
+        0.4932,
+        0.5906
+      ],
+      "within_2fold_pct": 45.61,
+      "within_3fold_pct": 67.19
+    },
+    "Quantum_3D_Efflux_Local_Ensemble": {
+      "n": 899,
+      "r2": 0.3569,
+      "r2_ci95": [
+        0.2988,
+        0.4089
+      ],
+      "rmse": 0.5259,
+      "rmse_ci95": [
+        0.4967,
+        0.5581
+      ],
+      "mae": 0.405,
+      "pearson_r": 0.5978,
+      "spearman_rho": 0.5501,
+      "spearman_ci95": [
+        0.4987,
+        0.5995
+      ],
+      "within_2fold_pct": 46.72,
+      "within_3fold_pct": 67.63
+    }
+  },
+  "y_lit_rat": {
+    "Baseline: 2D RDKit (LGB)": {
+      "n": 210,
+      "r2": 0.2742,
+      "r2_ci95": [
+        0.1131,
+        0.3951
+      ],
+      "rmse": 0.6452,
+      "rmse_ci95": [
+        0.5842,
+        0.7056
+      ],
+      "mae": 0.5125,
+      "pearson_r": 0.5748,
+      "spearman_rho": 0.6074,
+      "spearman_ci95": [
+        0.5146,
+        0.6895
+      ],
+      "within_2fold_pct": 37.14,
+      "within_3fold_pct": 56.67
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (LGB)": {
+      "n": 210,
+      "r2": 0.2825,
+      "r2_ci95": [
+        0.1218,
+        0.3995
+      ],
+      "rmse": 0.6415,
+      "rmse_ci95": [
+        0.5823,
+        0.7006
+      ],
+      "mae": 0.5155,
+      "pearson_r": 0.5812,
+      "spearman_rho": 0.6143,
+      "spearman_ci95": [
+        0.5219,
+        0.6894
+      ],
+      "within_2fold_pct": 36.67,
+      "within_3fold_pct": 56.67
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (RF)": {
+      "n": 210,
+      "r2": 0.3379,
+      "r2_ci95": [
+        0.1962,
+        0.4482
+      ],
+      "rmse": 0.6162,
+      "rmse_ci95": [
+        0.5522,
+        0.6733
+      ],
+      "mae": 0.4877,
+      "pearson_r": 0.5965,
+      "spearman_rho": 0.6251,
+      "spearman_ci95": [
+        0.532,
+        0.7057
+      ],
+      "within_2fold_pct": 40.95,
+      "within_3fold_pct": 60.95
+    },
+    "First-Principles GFN2-xTB Quantum only (ET)": {
+      "n": 210,
+      "r2": 0.3651,
+      "r2_ci95": [
+        0.2399,
+        0.4682
+      ],
+      "rmse": 0.6034,
+      "rmse_ci95": [
+        0.545,
+        0.6627
+      ],
+      "mae": 0.4775,
+      "pearson_r": 0.6159,
+      "spearman_rho": 0.6467,
+      "spearman_ci95": [
+        0.5575,
+        0.7237
+      ],
+      "within_2fold_pct": 36.67,
+      "within_3fold_pct": 59.52
+    },
+    "2D + pH 7.4 + 3D Cham/CryoEM (ET)": {
+      "n": 210,
+      "r2": 0.3994,
+      "r2_ci95": [
+        0.2682,
+        0.5016
+      ],
+      "rmse": 0.5869,
+      "rmse_ci95": [
+        0.5254,
+        0.6446
+      ],
+      "mae": 0.4581,
+      "pearson_r": 0.6386,
+      "spearman_rho": 0.655,
+      "spearman_ci95": [
+        0.5659,
+        0.7294
+      ],
+      "within_2fold_pct": 40.95,
+      "within_3fold_pct": 64.29
+    },
+    "2D + pH 7.4 + 3D + GFN2-xTB Quantum (ET)": {
+      "n": 210,
+      "r2": 0.4053,
+      "r2_ci95": [
+        0.2749,
+        0.51
+      ],
+      "rmse": 0.584,
+      "rmse_ci95": [
+        0.5235,
+        0.6419
+      ],
+      "mae": 0.4549,
+      "pearson_r": 0.6445,
+      "spearman_rho": 0.665,
+      "spearman_ci95": [
+        0.5745,
+        0.7397
+      ],
+      "within_2fold_pct": 42.38,
+      "within_3fold_pct": 63.33
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (LGB)": {
+      "n": 210,
+      "r2": 0.3835,
+      "r2_ci95": [
+        0.2391,
+        0.4914
+      ],
+      "rmse": 0.5946,
+      "rmse_ci95": [
+        0.5352,
+        0.6537
+      ],
+      "mae": 0.4762,
+      "pearson_r": 0.6399,
+      "spearman_rho": 0.6605,
+      "spearman_ci95": [
+        0.564,
+        0.732
+      ],
+      "within_2fold_pct": 37.14,
+      "within_3fold_pct": 60.0
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (XGB)": {
+      "n": 210,
+      "r2": 0.3915,
+      "r2_ci95": [
+        0.2558,
+        0.4936
+      ],
+      "rmse": 0.5907,
+      "rmse_ci95": [
+        0.5313,
+        0.6508
+      ],
+      "mae": 0.4708,
+      "pearson_r": 0.6443,
+      "spearman_rho": 0.6656,
+      "spearman_ci95": [
+        0.5746,
+        0.7335
+      ],
+      "within_2fold_pct": 37.62,
+      "within_3fold_pct": 60.95
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (ET)": {
+      "n": 210,
+      "r2": 0.4104,
+      "r2_ci95": [
+        0.2785,
+        0.5075
+      ],
+      "rmse": 0.5815,
+      "rmse_ci95": [
+        0.5222,
+        0.6382
+      ],
+      "mae": 0.4577,
+      "pearson_r": 0.6486,
+      "spearman_rho": 0.6716,
+      "spearman_ci95": [
+        0.5873,
+        0.7388
+      ],
+      "within_2fold_pct": 40.95,
+      "within_3fold_pct": 61.43
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (RF)": {
+      "n": 210,
+      "r2": 0.4071,
+      "r2_ci95": [
+        0.2797,
+        0.4998
+      ],
+      "rmse": 0.5831,
+      "rmse_ci95": [
+        0.5245,
+        0.6375
+      ],
+      "mae": 0.4628,
+      "pearson_r": 0.6449,
+      "spearman_rho": 0.6665,
+      "spearman_ci95": [
+        0.5773,
+        0.7351
+      ],
+      "within_2fold_pct": 42.86,
+      "within_3fold_pct": 60.95
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (SVR)": {
+      "n": 210,
+      "r2": -0.0026,
+      "r2_ci95": [
+        -0.1071,
+        0.0799
+      ],
+      "rmse": 0.7583,
+      "rmse_ci95": [
+        0.6916,
+        0.8293
+      ],
+      "mae": 0.6176,
+      "pearson_r": 0.201,
+      "spearman_rho": 0.1056,
+      "spearman_ci95": [
+        -0.0276,
+        0.2356
+      ],
+      "within_2fold_pct": 26.67,
+      "within_3fold_pct": 44.76
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (ET)": {
+      "n": 210,
+      "r2": 0.385,
+      "r2_ci95": [
+        0.2499,
+        0.485
+      ],
+      "rmse": 0.5939,
+      "rmse_ci95": [
+        0.5337,
+        0.6499
+      ],
+      "mae": 0.4682,
+      "pearson_r": 0.6313,
+      "spearman_rho": 0.6576,
+      "spearman_ci95": [
+        0.5657,
+        0.7273
+      ],
+      "within_2fold_pct": 37.62,
+      "within_3fold_pct": 62.86
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (LGB)": {
+      "n": 210,
+      "r2": 0.371,
+      "r2_ci95": [
+        0.2326,
+        0.4759
+      ],
+      "rmse": 0.6006,
+      "rmse_ci95": [
+        0.5402,
+        0.659
+      ],
+      "mae": 0.4806,
+      "pearson_r": 0.6318,
+      "spearman_rho": 0.6537,
+      "spearman_ci95": [
+        0.5603,
+        0.7268
+      ],
+      "within_2fold_pct": 40.48,
+      "within_3fold_pct": 57.14
+    },
+    "Quantum_3D_Efflux_Local_Ensemble": {
+      "n": 210,
+      "r2": 0.4171,
+      "r2_ci95": [
+        0.3094,
+        0.5014
+      ],
+      "rmse": 0.5782,
+      "rmse_ci95": [
+        0.5187,
+        0.6342
+      ],
+      "mae": 0.4562,
+      "pearson_r": 0.6482,
+      "spearman_rho": 0.6755,
+      "spearman_ci95": [
+        0.5898,
+        0.748
+      ],
+      "within_2fold_pct": 39.05,
+      "within_3fold_pct": 60.48
+    }
+  },
+  "y_all932": {
+    "Baseline: 2D RDKit (LGB)": {
+      "n": 932,
+      "r2": 0.3143,
+      "r2_ci95": [
+        0.2549,
+        0.3729
+      ],
+      "rmse": 0.5487,
+      "rmse_ci95": [
+        0.5207,
+        0.5775
+      ],
+      "mae": 0.4299,
+      "pearson_r": 0.5692,
+      "spearman_rho": 0.5153,
+      "spearman_ci95": [
+        0.4657,
+        0.5636
+      ],
+      "within_2fold_pct": 43.56,
+      "within_3fold_pct": 62.12
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (LGB)": {
+      "n": 932,
+      "r2": 0.3232,
+      "r2_ci95": [
+        0.2635,
+        0.3822
+      ],
+      "rmse": 0.5451,
+      "rmse_ci95": [
+        0.5166,
+        0.5745
+      ],
+      "mae": 0.4292,
+      "pearson_r": 0.5743,
+      "spearman_rho": 0.5154,
+      "spearman_ci95": [
+        0.4672,
+        0.5645
+      ],
+      "within_2fold_pct": 42.92,
+      "within_3fold_pct": 63.73
+    },
+    "Baseline: 2D RDKit+ECFP4/MACCS (RF)": {
+      "n": 932,
+      "r2": 0.3277,
+      "r2_ci95": [
+        0.2738,
+        0.3814
+      ],
+      "rmse": 0.5434,
+      "rmse_ci95": [
+        0.5131,
+        0.5739
+      ],
+      "mae": 0.4252,
+      "pearson_r": 0.5737,
+      "spearman_rho": 0.5052,
+      "spearman_ci95": [
+        0.4557,
+        0.5559
+      ],
+      "within_2fold_pct": 42.38,
+      "within_3fold_pct": 65.34
+    },
+    "First-Principles GFN2-xTB Quantum only (ET)": {
+      "n": 932,
+      "r2": 0.3283,
+      "r2_ci95": [
+        0.2697,
+        0.3826
+      ],
+      "rmse": 0.5431,
+      "rmse_ci95": [
+        0.5125,
+        0.5744
+      ],
+      "mae": 0.4201,
+      "pearson_r": 0.5748,
+      "spearman_rho": 0.5267,
+      "spearman_ci95": [
+        0.4767,
+        0.578
+      ],
+      "within_2fold_pct": 44.74,
+      "within_3fold_pct": 65.34
+    },
+    "2D + pH 7.4 + 3D Cham/CryoEM (ET)": {
+      "n": 932,
+      "r2": 0.3386,
+      "r2_ci95": [
+        0.2802,
+        0.3918
+      ],
+      "rmse": 0.5389,
+      "rmse_ci95": [
+        0.5101,
+        0.5693
+      ],
+      "mae": 0.4213,
+      "pearson_r": 0.5823,
+      "spearman_rho": 0.5241,
+      "spearman_ci95": [
+        0.4732,
+        0.5729
+      ],
+      "within_2fold_pct": 44.53,
+      "within_3fold_pct": 64.38
+    },
+    "2D + pH 7.4 + 3D + GFN2-xTB Quantum (ET)": {
+      "n": 932,
+      "r2": 0.3524,
+      "r2_ci95": [
+        0.2954,
+        0.4071
+      ],
+      "rmse": 0.5333,
+      "rmse_ci95": [
+        0.5055,
+        0.5638
+      ],
+      "mae": 0.4137,
+      "pearson_r": 0.5944,
+      "spearman_rho": 0.5474,
+      "spearman_ci95": [
+        0.4976,
+        0.5967
+      ],
+      "within_2fold_pct": 46.03,
+      "within_3fold_pct": 64.81
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (LGB)": {
+      "n": 932,
+      "r2": 0.3327,
+      "r2_ci95": [
+        0.266,
+        0.3924
+      ],
+      "rmse": 0.5413,
+      "rmse_ci95": [
+        0.5127,
+        0.5725
+      ],
+      "mae": 0.4192,
+      "pearson_r": 0.585,
+      "spearman_rho": 0.5457,
+      "spearman_ci95": [
+        0.4945,
+        0.5962
+      ],
+      "within_2fold_pct": 44.74,
+      "within_3fold_pct": 65.99
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (XGB)": {
+      "n": 932,
+      "r2": 0.3468,
+      "r2_ci95": [
+        0.2815,
+        0.4069
+      ],
+      "rmse": 0.5355,
+      "rmse_ci95": [
+        0.507,
+        0.5665
+      ],
+      "mae": 0.4138,
+      "pearson_r": 0.595,
+      "spearman_rho": 0.5548,
+      "spearman_ci95": [
+        0.5045,
+        0.6039
+      ],
+      "within_2fold_pct": 46.03,
+      "within_3fold_pct": 66.2
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (ET)": {
+      "n": 932,
+      "r2": 0.3616,
+      "r2_ci95": [
+        0.3053,
+        0.4124
+      ],
+      "rmse": 0.5295,
+      "rmse_ci95": [
+        0.5004,
+        0.5601
+      ],
+      "mae": 0.4115,
+      "pearson_r": 0.6016,
+      "spearman_rho": 0.5529,
+      "spearman_ci95": [
+        0.5026,
+        0.5994
+      ],
+      "within_2fold_pct": 46.14,
+      "within_3fold_pct": 66.31
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (RF)": {
+      "n": 932,
+      "r2": 0.3568,
+      "r2_ci95": [
+        0.3012,
+        0.4117
+      ],
+      "rmse": 0.5315,
+      "rmse_ci95": [
+        0.5027,
+        0.5617
+      ],
+      "mae": 0.4136,
+      "pearson_r": 0.5982,
+      "spearman_rho": 0.5507,
+      "spearman_ci95": [
+        0.4993,
+        0.5984
+      ],
+      "within_2fold_pct": 45.17,
+      "within_3fold_pct": 67.17
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux (SVR)": {
+      "n": 932,
+      "r2": 0.2648,
+      "r2_ci95": [
+        0.2063,
+        0.318
+      ],
+      "rmse": 0.5682,
+      "rmse_ci95": [
+        0.5356,
+        0.599
+      ],
+      "mae": 0.4314,
+      "pearson_r": 0.5191,
+      "spearman_rho": 0.4958,
+      "spearman_ci95": [
+        0.4438,
+        0.5488
+      ],
+      "within_2fold_pct": 46.03,
+      "within_3fold_pct": 64.91
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (ET)": {
+      "n": 932,
+      "r2": 0.3455,
+      "r2_ci95": [
+        0.2891,
+        0.4
+      ],
+      "rmse": 0.5361,
+      "rmse_ci95": [
+        0.5058,
+        0.5681
+      ],
+      "mae": 0.4166,
+      "pearson_r": 0.5885,
+      "spearman_rho": 0.5518,
+      "spearman_ci95": [
+        0.5032,
+        0.5992
+      ],
+      "within_2fold_pct": 46.03,
+      "within_3fold_pct": 66.09
+    },
+    "Full Quantum+3D+pH+ZeroLeakAux+MACCS (LGB)": {
+      "n": 932,
+      "r2": 0.3414,
+      "r2_ci95": [
+        0.2743,
+        0.4039
+      ],
+      "rmse": 0.5378,
+      "rmse_ci95": [
+        0.5083,
+        0.5694
+      ],
+      "mae": 0.4164,
+      "pearson_r": 0.5919,
+      "spearman_rho": 0.5577,
+      "spearman_ci95": [
+        0.5075,
+        0.6059
+      ],
+      "within_2fold_pct": 45.39,
+      "within_3fold_pct": 66.74
+    },
+    "Quantum_3D_Efflux_Local_Ensemble": {
+      "n": 932,
+      "r2": 0.3634,
+      "r2_ci95": [
+        0.3065,
+        0.4148
+      ],
+      "rmse": 0.5287,
+      "rmse_ci95": [
+        0.5003,
+        0.56
+      ],
+      "mae": 0.4083,
+      "pearson_r": 0.603,
+      "spearman_rho": 0.5628,
+      "spearman_ci95": [
+        0.5094,
+        0.6095
+      ],
+      "within_2fold_pct": 45.28,
+      "within_3fold_pct": 67.92
+    }
+  }
+}

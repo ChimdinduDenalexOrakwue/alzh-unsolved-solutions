@@ -1,0 +1,29 @@
+{
+  "n_molecules": 1920,
+  "positive_rate": 0.7667,
+  "murcko_max_cross_fold_tanimoto": 0.9677,
+  "strict_max_cross_fold_tanimoto": 0.4,
+  "strict_n_components": 567,
+  "splits": {
+    "bemis_murcko_5fold": {
+      "ECFP4_only_LGB": {
+        "auroc": 0.9196,
+        "auprc": 0.968
+      },
+      "Mechanistic_2D_pH74_MACCS_ECFP4_Ensemble": {
+        "auroc": 0.944,
+        "auprc": 0.9803
+      }
+    },
+    "strict_tanimoto_le_040_5fold": {
+      "ECFP4_only_LGB": {
+        "auroc": 0.7422,
+        "auprc": 0.9036
+      },
+      "Mechanistic_2D_pH74_MACCS_ECFP4_Ensemble": {
+        "auroc": 0.8616,
+        "auprc": 0.9497
+      }
+    }
+  }
+}

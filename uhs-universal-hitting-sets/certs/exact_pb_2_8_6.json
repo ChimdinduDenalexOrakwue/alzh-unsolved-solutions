@@ -1,0 +1,18 @@
+{
+  "tuple": "(2,8,6)",
+  "sigma": 2,
+  "k": 8,
+  "w": 6,
+  "n": 256,
+  "myk": 36,
+  "formulation": "pure_binary_all_walks",
+  "rows": 7934,
+  "exact_optimal": false,
+  "obj": 74,
+  "dual_bound": 66.00000000000551,
+  "int_lb": 66,
+  "nodes": 486,
+  "time": 75.06,
+  "valid": true,
+  "max_walk": 5
+}
