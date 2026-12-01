@@ -1,0 +1,60 @@
+{
+  "threshold": 0.4,
+  "fingerprint": "ECFP4 (RDKit Morgan radius=2, 2048 bits)",
+  "n_aux_total": 31134,
+  "tasks": {
+    "t_unified_mdr1_er": 5999,
+    "t_unified_mdr1_er_bin": 5999,
+    "t_chembl_mdr1_er": 3392,
+    "t_biogen_mdr1_er": 2641,
+    "t_chembl_bcrp_er": 181,
+    "t_exprx_caco2_er": 3504,
+    "t_exprx_caco2_er_bin": 3504,
+    "t_exprx_caco2_papp": 3500,
+    "t_asap_mdr1_mdck": 481,
+    "t_tdc_pgp": 1173,
+    "t_tdc_caco2": 812,
+    "t_tdc_pampa": 2033,
+    "t_tdc_freesolv": 563,
+    "t_exprx_log_fu_brain": 1357,
+    "t_log_fu_plasma": 3623,
+    "t_exprx_log_fub_over_fup": 1335,
+    "t_unified_logd": 11220,
+    "t_exprx_ksol": 7115,
+    "t_iupac_pka_acid": 4293,
+    "t_iupac_pka_base": 5334,
+    "t_hlm_clint": 7284
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n_kept": 30743,
+      "n_excluded": 391,
+      "max_kept_tanimoto": 0.4
+    },
+    {
+      "fold": 1,
+      "n_kept": 30703,
+      "n_excluded": 431,
+      "max_kept_tanimoto": 0.4
+    },
+    {
+      "fold": 2,
+      "n_kept": 30463,
+      "n_excluded": 671,
+      "max_kept_tanimoto": 0.4
+    },
+    {
+      "fold": 3,
+      "n_kept": 30552,
+      "n_excluded": 582,
+      "max_kept_tanimoto": 0.4
+    },
+    {
+      "fold": 4,
+      "n_kept": 30715,
+      "n_excluded": 419,
+      "max_kept_tanimoto": 0.4
+    }
+  ]
+}

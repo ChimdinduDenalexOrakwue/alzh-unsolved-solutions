@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-12-01T10:18:25Z",
+  "phase": "bbb_kpuu_v2_colab_gpu_verified",
+  "colab_cli_path": "~/.local/bin/colab",
+  "auth_strategy": "adc (--auth=adc)",
+  "subscription_tier": "Pro+ (subTier=2)",
+  "compute_units_before": 7498.49,
+  "compute_units_after": 7494.89,
+  "compute_units_spent_total": 3.60,
+  "sanity_check_verified": {
+    "accelerator_flag": "--gpu T4",
+    "gpu_name": "Tesla T4",
+    "vram_mib": 15360,
+    "vram_gb_torch": 15.64,
+    "driver_version": "580.82.07",
+    "python_version": "3.13.16",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_matmul_ok": 1.087328,
+    "post_sanity_active_sessions": 0
+  },
+  "production_gpu_run": {
+    "session_name": "bbb-v2-gpu3",
+    "accelerator_flag": "--gpu T4 --high-mem",
+    "script": "src/colab_gpu_v2_train.py",
+    "runtime_sec": 4064.1,
+    "packed_results_mb": 43.83,
+    "foundation_models_extracted": {
+      "chemeleon_dmpnn_2048d": {"n_molecules": 32357, "dim": 2048, "zero_experimental_labels": true},
+      "molformer_xl_768d": {"n_molecules": 32357, "dim": 768, "zero_experimental_labels": true},
+      "chemberta_zinc_768d": {"n_molecules": 32357, "dim": 768, "zero_experimental_labels": true},
+      "chemberta_77m_mlm_384d": {"n_molecules": 32357, "dim": 384, "zero_experimental_labels": true},
+      "unimolv1_3d_se3_512d": {"n_molecules": 1223, "dim": 512, "zero_experimental_labels": true},
+      "unimolv2_84m_3d_se3_768d": {"n_molecules": 1223, "dim": 768, "zero_experimental_labels": true}
+    },
+    "double_excluded_21task_adme_net_sec": 441.0,
+    "fold_isolated_chemeleon_ft_folds": 5,
+    "post_run_active_sessions": 0,
+    "verified_sessions_output": "No active sessions found on server."
+  }
+}

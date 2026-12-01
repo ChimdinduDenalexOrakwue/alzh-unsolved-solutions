@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 535" width="1240" height="535" role="img" aria-label="BBB Kp,uu v2 Strictly Nested Cross-Conformal UQ and Applicability Domain">
+<rect x="1" y="1" width="1238" height="533" rx="12" fill="#F7F6F2" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="30" y="37" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#1B1F23">Strictly Nested Cross-Conformal Uncertainty Calibration &amp; Applicability Domain (WT Rat, N = 663)</text>
+<text x="30" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4B5563">Inner-4-fold OOF heteroscedastic scale strictly inside fold ≠ f (0 outer-fold leakage) · Skill: ρ(|err|, σ̂) = +0.2262 (p = 3.87×10⁻⁹) vs raw ensemble SD ρ = -0.0206</text>
+<line x1="30" y1="71" x2="1210" y2="71" stroke="#DDD8CE" stroke-width="1"/>
+<text x="68" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B1F23">A. Empirical Coverage Calibration</text>
+<rect x="68" y="108" width="322" height="355" fill="#FFFFFF" stroke="#D6D1C6" stroke-width="1.2"/>
+<line x1="80.9" y1="108" x2="80.9" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="68" y1="448.8" x2="390" y2="448.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="80.9" y1="463" x2="80.9" y2="468" stroke="#4B5563" stroke-width="1"/>
+<line x1="63" y1="448.8" x2="68" y2="448.8" stroke="#4B5563" stroke-width="1"/>
+<text x="80.9" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">75%</text>
+<text x="59" y="452.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">75%</text>
+<line x1="145.3" y1="108" x2="145.3" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="68" y1="377.8" x2="390" y2="377.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="145.3" y1="463" x2="145.3" y2="468" stroke="#4B5563" stroke-width="1"/>
+<line x1="63" y1="377.8" x2="68" y2="377.8" stroke="#4B5563" stroke-width="1"/>
+<text x="145.3" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">80%</text>
+<text x="59" y="381.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">80%</text>
+<line x1="209.7" y1="108" x2="209.7" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="68" y1="306.8" x2="390" y2="306.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="209.7" y1="463" x2="209.7" y2="468" stroke="#4B5563" stroke-width="1"/>
+<line x1="63" y1="306.8" x2="68" y2="306.8" stroke="#4B5563" stroke-width="1"/>
+<text x="209.7" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">85%</text>
+<text x="59" y="310.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">85%</text>
+<line x1="274.1" y1="108" x2="274.1" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="68" y1="235.8" x2="390" y2="235.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="274.1" y1="463" x2="274.1" y2="468" stroke="#4B5563" stroke-width="1"/>
+<line x1="63" y1="235.8" x2="68" y2="235.8" stroke="#4B5563" stroke-width="1"/>
+<text x="274.1" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">90%</text>
+<text x="59" y="239.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">90%</text>
+<line x1="338.5" y1="108" x2="338.5" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="68" y1="164.8" x2="390" y2="164.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="338.5" y1="463" x2="338.5" y2="468" stroke="#4B5563" stroke-width="1"/>
+<line x1="63" y1="164.8" x2="68" y2="164.8" stroke="#4B5563" stroke-width="1"/>
+<text x="338.5" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">95%</text>
+<text x="59" y="168.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">95%</text>
+<line x1="80.9" y1="448.8" x2="377.1" y2="122.2" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="100.2" y="409.0" transform="rotate(-48 100.2 409.0)" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.2" fill="#6B7280">Ideal y = x</text>
+<line x1="145.3" y1="432.8" x2="145.3" y2="320.4" stroke="#0F766E" stroke-width="1.5" stroke-opacity="0.45"/>
+<line x1="141.3" y1="432.8" x2="149.3" y2="432.8" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<line x1="141.3" y1="320.4" x2="149.3" y2="320.4" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<line x1="274.1" y1="269.7" x2="274.1" y2="213.5" stroke="#0F766E" stroke-width="1.5" stroke-opacity="0.45"/>
+<line x1="270.1" y1="269.7" x2="278.1" y2="269.7" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<line x1="270.1" y1="213.5" x2="278.1" y2="213.5" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<line x1="338.5" y1="175.3" x2="338.5" y2="153.7" stroke="#0F766E" stroke-width="1.5" stroke-opacity="0.45"/>
+<line x1="334.5" y1="175.3" x2="342.5" y2="175.3" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<line x1="334.5" y1="153.7" x2="342.5" y2="153.7" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.65"/>
+<polyline points="145.3,376.5 274.1,237.4 338.5,164.5" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-dasharray="6,3"/>
+<polyline points="145.3,376.5 274.1,241.6 338.5,164.5" fill="none" stroke="#047857" stroke-width="2.4"/>
+<circle cx="145.3" cy="376.5" r="5.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="140.8" y="372.0" width="9" height="9" rx="1.5" fill="#047857" stroke="#FFFFFF" stroke-width="1.1"/>
+<text x="155.3" y="394.5" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" font-weight="700" fill="#047857" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">80.1%</text>
+<circle cx="274.1" cy="237.4" r="5.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="269.6" y="237.1" width="9" height="9" rx="1.5" fill="#047857" stroke="#FFFFFF" stroke-width="1.1"/>
+<text x="284.1" y="259.6" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" font-weight="700" fill="#047857" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">89.6%</text>
+<circle cx="338.5" cy="164.5" r="5.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="334.0" y="160.0" width="9" height="9" rx="1.5" fill="#047857" stroke="#FFFFFF" stroke-width="1.1"/>
+<text x="326.5" y="151.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" font-weight="700" fill="#047857" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">95.0%</text>
+<rect x="196" y="385" width="184" height="68" rx="5" fill="#FAF9F5" fill-opacity="0.96" stroke="#DDD8CE" stroke-width="1"/>
+<rect x="206" y="396" width="8.5" height="8.5" rx="1.5" fill="#047857"/>
+<text x="220" y="404" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1B1F23">Adaptive Heteroscedastic</text>
+<circle cx="210.2" cy="419" r="4.2" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+<text x="220" y="422.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.2" fill="#4B5563">Standard Cross-Conformal</text>
+<line x1="210.2" y1="433" x2="210.2" y2="443" stroke="#0F766E" stroke-width="1.6"/>
+<text x="220" y="441" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.8" fill="#6B7280">Low-σ̂ / High-σ̂ half range</text>
+<text x="229.0" y="503" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F23">Nominal Coverage (1 − α)</text>
+<text x="22" y="285.5" text-anchor="middle" transform="rotate(-90 22 285.5)" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F23">Empirical Strict-OOF Coverage</text>
+<text x="446" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B1F23">B. Interval Width &amp; Uncertainty Stratification</text>
+<rect x="446" y="108" width="326" height="355" fill="#FFFFFF" stroke="#D6D1C6" stroke-width="1.2"/>
+<line x1="446" y1="463.0" x2="772" y2="463.0" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="463.0" x2="446" y2="463.0" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="466.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">0.0</text>
+<line x1="446" y1="395.3" x2="772" y2="395.3" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="395.3" x2="446" y2="395.3" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="398.8" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">0.5</text>
+<line x1="446" y1="327.5" x2="772" y2="327.5" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="327.5" x2="446" y2="327.5" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="331.0" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">1.0</text>
+<line x1="446" y1="259.8" x2="772" y2="259.8" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="259.8" x2="446" y2="259.8" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="263.3" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">1.5</text>
+<line x1="446" y1="192.0" x2="772" y2="192.0" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="192.0" x2="446" y2="192.0" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="195.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">2.0</text>
+<line x1="446" y1="124.3" x2="772" y2="124.3" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="441" y1="124.3" x2="446" y2="124.3" stroke="#4B5563" stroke-width="1"/>
+<text x="437" y="127.8" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#4B5563">2.5</text>
+<rect x="468.2" y="300.9" width="17.5" height="162.1" rx="2" fill="#475569" fill-opacity="0.90"/>
+<text x="475.0" y="295.9" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" fill="#4B5563">1.20</text>
+<rect x="487.8" y="303.7" width="17.5" height="159.3" rx="2" fill="#047857" fill-opacity="0.90"/>
+<text x="498.5" y="287.7" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#047857">1.18</text>
+<rect x="506.8" y="319.3" width="17.5" height="143.7" rx="2" fill="#14B8A6" fill-opacity="0.90"/>
+<rect x="526.2" y="288.1" width="17.5" height="174.9" rx="2" fill="#D97706" fill-opacity="0.90"/>
+<text x="506.0" y="482" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1B1F23">80% CI</text>
+<rect x="571.2" y="247.7" width="17.5" height="215.3" rx="2" fill="#475569" fill-opacity="0.90"/>
+<text x="578.0" y="242.7" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" fill="#4B5563">1.59</text>
+<rect x="590.8" y="252.1" width="17.5" height="210.9" rx="2" fill="#047857" fill-opacity="0.90"/>
+<text x="601.5" y="236.1" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#047857">1.56</text>
+<rect x="609.8" y="272.8" width="17.5" height="190.2" rx="2" fill="#14B8A6" fill-opacity="0.90"/>
+<rect x="629.2" y="231.4" width="17.5" height="231.6" rx="2" fill="#D97706" fill-opacity="0.90"/>
+<text x="609.0" y="482" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1B1F23">90% CI</text>
+<rect x="674.2" y="189.3" width="17.5" height="273.7" rx="2" fill="#475569" fill-opacity="0.90"/>
+<text x="681.0" y="184.3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" fill="#4B5563">2.02</text>
+<rect x="693.8" y="207.7" width="17.5" height="255.3" rx="2" fill="#047857" fill-opacity="0.90"/>
+<text x="704.5" y="202.7" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#047857">1.88</text>
+<rect x="712.8" y="232.9" width="17.5" height="230.1" rx="2" fill="#14B8A6" fill-opacity="0.90"/>
+<rect x="732.2" y="182.5" width="17.5" height="280.5" rx="2" fill="#D97706" fill-opacity="0.90"/>
+<text x="712.0" y="482" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1B1F23">95% CI</text>
+<rect x="656.0" y="123.0" width="104" height="20" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="708.0" y="136.5" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857">−6.7% narrower</text>
+<line x1="702.5" y1="143.0" x2="702.5" y2="190.7" stroke="#047857" stroke-width="1" stroke-dasharray="2,2"/>
+<rect x="456" y="118" width="182" height="72" rx="5" fill="#FAF9F5" fill-opacity="0.96" stroke="#DDD8CE" stroke-width="1"/>
+<rect x="465" y="126" width="9" height="9" rx="1.5" fill="#475569"/>
+<text x="479" y="133.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.0" fill="#4B5563">Standard conformal (mean)</text>
+<rect x="465" y="141" width="9" height="9" rx="1.5" fill="#047857"/>
+<text x="479" y="148.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.0" fill="#4B5563">Adaptive conformal (mean)</text>
+<rect x="465" y="156" width="9" height="9" rx="1.5" fill="#14B8A6"/>
+<text x="479" y="163.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.0" fill="#4B5563">Low-uncertainty half (50%)</text>
+<rect x="465" y="171" width="9" height="9" rx="1.5" fill="#D97706"/>
+<text x="479" y="178.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.0" fill="#4B5563">High-uncertainty half (50%)</text>
+<text x="609.0" y="503" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F23">Nominal Confidence Level</text>
+<text x="406" y="285.5" text-anchor="middle" transform="rotate(-90 406 285.5)" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F23">Mean Prediction Interval Width (log<tspan baseline-shift="sub" font-size="8.5">10</tspan>)</text>
+<text x="814" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B1F23">C. Applicability Domain &amp; Transport Regime RMSE</text>
+<rect x="954" y="108" width="256" height="355" fill="#FFFFFF" stroke="#D6D1C6" stroke-width="1.2"/>
+<line x1="954.0" y1="108" x2="954.0" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="954.0" y1="463" x2="954.0" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="954.0" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">0.0</text>
+<line x1="995.3" y1="108" x2="995.3" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="995.3" y1="463" x2="995.3" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="995.3" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">0.2</text>
+<line x1="1036.6" y1="108" x2="1036.6" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="1036.6" y1="463" x2="1036.6" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="1036.6" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">0.4</text>
+<line x1="1077.9" y1="108" x2="1077.9" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="1077.9" y1="463" x2="1077.9" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="1077.9" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">0.6</text>
+<line x1="1119.2" y1="108" x2="1119.2" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="1119.2" y1="463" x2="1119.2" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="1119.2" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">0.8</text>
+<line x1="1160.5" y1="108" x2="1160.5" y2="463" stroke="#ECE8E0" stroke-width="1"/>
+<line x1="1160.5" y1="463" x2="1160.5" y2="468" stroke="#4B5563" stroke-width="1"/>
+<text x="1160.5" y="482" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.0" fill="#4B5563">1.0</text>
+<line x1="1040.7" y1="108" x2="1040.7" y2="463" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="1044.7" y="121" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#DC2626" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">alzh.ai 0.42</text>
+<text x="946" y="134.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" letter-spacing="0.3" fill="#6B7280">BIOLOGICAL TRANSPORT REGIME</text>
+<text x="946" y="154.5" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1B1F23">Passive (−0.5..+0.2)</text>
+<rect x="954" y="144.5" width="74.2" height="13.5" rx="2" fill="#047857" fill-opacity="0.88"/>
+<rect x="1031.2" y="144.5" width="84" height="13.5" rx="2" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1033.2" y="154.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="700" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.3592 <tspan fill="#6B7280">(n=304)</tspan></text>
+<text x="946" y="179.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Mod. Efflux (−1.5..−0.5)</text>
+<rect x="954" y="169.0" width="87.5" height="13.5" rx="2" fill="#1D4ED8" fill-opacity="0.88"/>
+<text x="1046.5" y="179.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.4240 <tspan fill="#6B7280">(n=236)</tspan></text>
+<text x="946" y="203.5" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Active Uptake (&gt;+0.2)</text>
+<rect x="954" y="193.5" width="137.7" height="13.5" rx="2" fill="#7C3AED" fill-opacity="0.88"/>
+<text x="1096.7" y="203.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.6669 <tspan fill="#6B7280">(n=55)</tspan></text>
+<text x="946" y="228.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Extreme Efflux (&lt;−1.5)</text>
+<rect x="954" y="218.0" width="167.2" height="13.5" rx="2" fill="#C2410C" fill-opacity="0.88"/>
+<text x="1126.2" y="228.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.8098 <tspan fill="#6B7280">(n=68)</tspan></text>
+<text x="946" y="250.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" letter-spacing="0.3" fill="#6B7280">SCAFFOLD NOVELTY (TANIMOTO)</text>
+<text x="946" y="270.5" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Ultra-novel (&lt;0.22)</text>
+<rect x="954" y="260.5" width="104.1" height="13.5" rx="2" fill="#0F766E" fill-opacity="0.88"/>
+<text x="1063.1" y="270.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.5043 <tspan fill="#6B7280">(n=74)</tspan></text>
+<text x="946" y="295.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Tanimoto 0.22–0.28</text>
+<rect x="954" y="285.0" width="97.3" height="13.5" rx="2" fill="#0F766E" fill-opacity="0.88"/>
+<text x="1056.3" y="295.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.4714 <tspan fill="#6B7280">(n=363)</tspan></text>
+<text x="946" y="319.5" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Tanimoto 0.28–0.34</text>
+<rect x="954" y="309.5" width="93.9" height="13.5" rx="2" fill="#0F766E" fill-opacity="0.88"/>
+<text x="1052.9" y="319.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.4550 <tspan fill="#6B7280">(n=150)</tspan></text>
+<text x="946" y="344.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Tanimoto 0.34–0.40</text>
+<rect x="954" y="334.0" width="106.3" height="13.5" rx="2" fill="#0F766E" fill-opacity="0.88"/>
+<text x="1065.3" y="344.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.5150 <tspan fill="#6B7280">(n=76)</tspan></text>
+<text x="946" y="366.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" letter-spacing="0.3" fill="#6B7280">pH 7.4 IONIZATION EXTREMES</text>
+<text x="946" y="386.5" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Neutral</text>
+<rect x="954" y="376.5" width="93.7" height="13.5" rx="2" fill="#475569" fill-opacity="0.88"/>
+<text x="1052.7" y="386.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.4538 <tspan fill="#6B7280">(n=402)</tspan></text>
+<text x="946" y="411.0" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#1B1F23">Zwitterion (OAT/LAT1)</text>
+<rect x="954" y="401.0" width="140.3" height="13.5" rx="2" fill="#B45309" fill-opacity="0.88"/>
+<text x="1099.3" y="411.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.7" font-weight="500" fill="#1B1F23" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">0.6795 <tspan fill="#6B7280">(n=23)</tspan></text>
+<text x="1082.0" y="503" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1B1F23">Strict OOF RMSE (log<tspan baseline-shift="sub" font-size="8.5">10</tspan> K<tspan baseline-shift="sub" font-size="8.5">p,uu</tspan>)</text>
+<text x="30" y="521" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#6B7280">Verified source data: bbb_kpuu_v2/results/v2_multispecies_conformal_ad.json · Strictly nested 5-fold outer / 4-fold inner cross-conformal UQ (max Tanimoto = 0.397260)</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "dataset": "TDC BBB_Martins (strictly isolated secondary benchmark, ZERO overlap with Kp,uu features)",
+  "n_compounds": 1920,
+  "strict_cc_tanimoto_le_040": {
+    "n_components": 567,
+    "max_cross_fold_tanimoto": 0.4,
+    "ecfp4_only_lgb_auroc": 0.785,
+    "ecfp4_only_lgb_auprc": 0.9222,
+    "mechanistic_ensemble_auroc": 0.8355,
+    "mechanistic_ensemble_auprc": 0.9378,
+    "auroc_lift": 0.0505
+  },
+  "standard_bemis_murcko": {
+    "max_cross_fold_tanimoto": 1.0,
+    "ecfp4_only_lgb_auroc": 0.9229,
+    "ecfp4_only_lgb_auprc": 0.9677,
+    "mechanistic_ensemble_auroc": 0.9337,
+    "mechanistic_ensemble_auprc": 0.9743,
+    "auroc_lift": 0.0108
+  },
+  "runtime_sec": 39.0
+}

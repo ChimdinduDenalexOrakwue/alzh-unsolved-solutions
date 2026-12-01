@@ -1,0 +1,400 @@
+{
+  "runtime_sec": 36.2,
+  "conformal_uncertainty_calibration": {
+    "n": 663,
+    "raw_ensemble_sd_error_spearman_rho": -0.0206,
+    "raw_ensemble_sd_error_p_value": 0.597,
+    "uncertainty_error_spearman_rho": 0.2262,
+    "uncertainty_error_p_value": 3.867e-09,
+    "mean_ensemble_sd_log10": 0.0597,
+    "mean_heteroscedastic_scale_log10": 0.416,
+    "levels": {
+      "80pct": {
+        "nominal_coverage": 0.8,
+        "standard_conformal_coverage": 0.8009,
+        "standard_mean_width_log10": 1.1967,
+        "adaptive_conformal_coverage": 0.8009,
+        "adaptive_mean_width_log10": 1.1757,
+        "adaptive_half_width_fold_factor": 3.87,
+        "low_unc_half_coverage": 0.8404,
+        "low_unc_half_mean_width_log10": 1.0606,
+        "high_unc_half_coverage": 0.7613,
+        "high_unc_half_mean_width_log10": 1.2911
+      },
+      "90pct": {
+        "nominal_coverage": 0.9,
+        "standard_conformal_coverage": 0.8989,
+        "standard_mean_width_log10": 1.5893,
+        "adaptive_conformal_coverage": 0.8959,
+        "adaptive_mean_width_log10": 1.5563,
+        "adaptive_half_width_fold_factor": 6.0,
+        "low_unc_half_coverage": 0.9157,
+        "low_unc_half_mean_width_log10": 1.4039,
+        "high_unc_half_coverage": 0.8761,
+        "high_unc_half_mean_width_log10": 1.7092
+      },
+      "95pct": {
+        "nominal_coverage": 0.95,
+        "standard_conformal_coverage": 0.9502,
+        "standard_mean_width_log10": 2.0199,
+        "adaptive_conformal_coverage": 0.9502,
+        "adaptive_mean_width_log10": 1.8842,
+        "adaptive_half_width_fold_factor": 8.75,
+        "low_unc_half_coverage": 0.9578,
+        "low_unc_half_mean_width_log10": 1.6984,
+        "high_unc_half_coverage": 0.9426,
+        "high_unc_half_mean_width_log10": 2.0705
+      }
+    }
+  },
+  "multispecies_translational_validation": {
+    "rat_to_mouse_disjoint_230": {
+      "n": 230,
+      "r2": 0.1515,
+      "rmse": 0.5476,
+      "mae": 0.4338,
+      "bias": 0.0442,
+      "pearson_r": 0.4337,
+      "spearman_rho": 0.3926,
+      "within_2fold_pct": 43.48,
+      "within_3fold_pct": 63.91
+    },
+    "rat_to_mouse_all_268": {
+      "n": 268,
+      "r2": 0.1756,
+      "rmse": 0.5371,
+      "mae": 0.4179,
+      "bias": 0.0419,
+      "pearson_r": 0.4586,
+      "spearman_rho": 0.4347,
+      "within_2fold_pct": 46.64,
+      "within_3fold_pct": 66.04
+    },
+    "rat_to_chembl_monkey": {
+      "n": 12,
+      "r2": -1.0623,
+      "rmse": 0.5314,
+      "mae": 0.4053,
+      "bias": -0.205,
+      "pearson_r": -0.1638,
+      "spearman_rho": -0.2105,
+      "within_2fold_pct": 58.33,
+      "within_3fold_pct": 58.33
+    },
+    "rat_to_chembl_human": {
+      "n": 8,
+      "r2": -1.0855,
+      "rmse": 0.4234,
+      "mae": 0.3384,
+      "bias": -0.1848,
+      "pearson_r": -0.2525,
+      "spearman_rho": -0.6228,
+      "within_2fold_pct": 50.0,
+      "within_3fold_pct": 75.0
+    },
+    "rat_to_chembl_dog": {
+      "n": 6,
+      "r2": -0.825,
+      "rmse": 0.5847,
+      "mae": 0.4786,
+      "bias": -0.3171,
+      "pearson_r": -0.0947,
+      "spearman_rho": -0.0286,
+      "within_2fold_pct": 33.33,
+      "within_3fold_pct": 50.0
+    },
+    "sato2021_rat_brain": {
+      "n": 53,
+      "r2": 0.583,
+      "rmse": 0.4826,
+      "mae": 0.3689,
+      "bias": 0.112,
+      "pearson_r": 0.7801,
+      "spearman_rho": 0.771,
+      "within_2fold_pct": 49.06,
+      "within_3fold_pct": 67.92
+    },
+    "sato2021_monkey_brain": {
+      "n": 21,
+      "r2": 0.2771,
+      "rmse": 0.5678,
+      "mae": 0.4768,
+      "bias": 0.029,
+      "pearson_r": 0.5722,
+      "spearman_rho": 0.5662,
+      "within_2fold_pct": 38.1,
+      "within_3fold_pct": 47.62
+    },
+    "sato2021_human_brain": {
+      "n": 16,
+      "r2": 0.3118,
+      "rmse": 0.5031,
+      "mae": 0.4061,
+      "bias": 0.1053,
+      "pearson_r": 0.6081,
+      "spearman_rho": 0.1706,
+      "within_2fold_pct": 50.0,
+      "within_3fold_pct": 62.5
+    },
+    "sato2021_rat_csf": {
+      "n": 47,
+      "r2": 0.1251,
+      "rmse": 0.5615,
+      "mae": 0.4393,
+      "bias": 0.0187,
+      "pearson_r": 0.564,
+      "spearman_rho": 0.5388,
+      "within_2fold_pct": 46.81,
+      "within_3fold_pct": 59.57
+    },
+    "sato2021_monkey_csf": {
+      "n": 21,
+      "r2": -1.4243,
+      "rmse": 0.6765,
+      "mae": 0.5125,
+      "bias": -0.3217,
+      "pearson_r": 0.2557,
+      "spearman_rho": 0.339,
+      "within_2fold_pct": 38.1,
+      "within_3fold_pct": 57.14
+    },
+    "sato2021_human_csf": {
+      "n": 35,
+      "r2": -2.0002,
+      "rmse": 0.7446,
+      "mae": 0.5825,
+      "bias": -0.4631,
+      "pearson_r": 0.5203,
+      "spearman_rho": 0.4801,
+      "within_2fold_pct": 31.43,
+      "within_3fold_pct": 45.71
+    },
+    "sato2021_exp_rat_vs_human_brain_ceiling": {
+      "n": 13,
+      "r2": -0.6816,
+      "rmse": 0.5448,
+      "mae": 0.3845,
+      "bias": 0.1971,
+      "pearson_r": 0.4306,
+      "spearman_rho": 0.1868,
+      "within_2fold_pct": 53.85,
+      "within_3fold_pct": 69.23
+    },
+    "sato2021_exp_rat_vs_monkey_brain_ceiling": {
+      "n": 17,
+      "r2": 0.6607,
+      "rmse": 0.4086,
+      "mae": 0.3189,
+      "bias": -0.1268,
+      "pearson_r": 0.8542,
+      "spearman_rho": 0.7696,
+      "within_2fold_pct": 58.82,
+      "within_3fold_pct": 82.35
+    }
+  },
+  "applicability_domain_analysis": {
+    "nn_tanimoto_max": 0.39726,
+    "nn_tanimoto_median": 0.2623,
+    "by_nn_tanimoto": {
+      "<0.22 (ultra-novel)": {
+        "n": 74,
+        "r2": 0.4437,
+        "rmse": 0.5043,
+        "mae": 0.3879,
+        "bias": -0.0024,
+        "pearson_r": 0.671,
+        "spearman_rho": 0.5926,
+        "within_2fold_pct": 47.3,
+        "within_3fold_pct": 67.57
+      },
+      "0.22-0.28": {
+        "n": 363,
+        "r2": 0.4708,
+        "rmse": 0.4714,
+        "mae": 0.366,
+        "bias": -0.0191,
+        "pearson_r": 0.6883,
+        "spearman_rho": 0.6201,
+        "within_2fold_pct": 51.24,
+        "within_3fold_pct": 70.8
+      },
+      "0.28-0.34": {
+        "n": 150,
+        "r2": 0.5127,
+        "rmse": 0.455,
+        "mae": 0.3556,
+        "bias": -0.0026,
+        "pearson_r": 0.7204,
+        "spearman_rho": 0.6408,
+        "within_2fold_pct": 50.67,
+        "within_3fold_pct": 77.33
+      },
+      "0.34-0.40": {
+        "n": 76,
+        "r2": 0.5975,
+        "rmse": 0.515,
+        "mae": 0.4209,
+        "bias": -0.0344,
+        "pearson_r": 0.7745,
+        "spearman_rho": 0.7683,
+        "within_2fold_pct": 38.16,
+        "within_3fold_pct": 56.58
+      }
+    },
+    "by_ionization_class": {
+      "Neutral": {
+        "n": 402,
+        "r2": 0.4374,
+        "rmse": 0.4538,
+        "mae": 0.3514,
+        "bias": -0.0178,
+        "pearson_r": 0.6621,
+        "spearman_rho": 0.5791,
+        "within_2fold_pct": 53.23,
+        "within_3fold_pct": 73.63
+      },
+      "Strong Base (cationic)": {
+        "n": 202,
+        "r2": 0.4882,
+        "rmse": 0.4796,
+        "mae": 0.377,
+        "bias": -0.0274,
+        "pearson_r": 0.7003,
+        "spearman_rho": 0.675,
+        "within_2fold_pct": 46.04,
+        "within_3fold_pct": 69.8
+      },
+      "Weak Base": {
+        "n": 10,
+        "r2": -0.5344,
+        "rmse": 0.6362,
+        "mae": 0.5106,
+        "bias": 0.3365,
+        "pearson_r": 0.0575,
+        "spearman_rho": -0.0243,
+        "within_2fold_pct": 30.0,
+        "within_3fold_pct": 50.0
+      },
+      "Strong Acid (anionic)": {
+        "n": 26,
+        "r2": 0.4389,
+        "rmse": 0.5119,
+        "mae": 0.4121,
+        "bias": -0.0137,
+        "pearson_r": 0.6643,
+        "spearman_rho": 0.6917,
+        "within_2fold_pct": 38.46,
+        "within_3fold_pct": 57.69
+      },
+      "Zwitterion": {
+        "n": 23,
+        "r2": 0.219,
+        "rmse": 0.6795,
+        "mae": 0.5931,
+        "bias": -0.0175,
+        "pearson_r": 0.469,
+        "spearman_rho": 0.4388,
+        "within_2fold_pct": 26.09,
+        "within_3fold_pct": 39.13
+      }
+    },
+    "by_mw_bro5": {
+      "MW <= 350": {
+        "n": 202,
+        "r2": 0.5289,
+        "rmse": 0.465,
+        "mae": 0.3604,
+        "bias": 0.015,
+        "pearson_r": 0.7277,
+        "spearman_rho": 0.732,
+        "within_2fold_pct": 49.01,
+        "within_3fold_pct": 72.28
+      },
+      "350 < MW <= 450": {
+        "n": 329,
+        "r2": 0.2506,
+        "rmse": 0.4773,
+        "mae": 0.3707,
+        "bias": -0.037,
+        "pearson_r": 0.5139,
+        "spearman_rho": 0.4349,
+        "within_2fold_pct": 49.85,
+        "within_3fold_pct": 70.52
+      },
+      "450 < MW <= 500": {
+        "n": 82,
+        "r2": 0.4666,
+        "rmse": 0.4435,
+        "mae": 0.3527,
+        "bias": -0.0318,
+        "pearson_r": 0.6851,
+        "spearman_rho": 0.6651,
+        "within_2fold_pct": 52.44,
+        "within_3fold_pct": 74.39
+      },
+      "MW > 500 (bRo5)": {
+        "n": 50,
+        "r2": 0.4529,
+        "rmse": 0.5648,
+        "mae": 0.4647,
+        "bias": 0.0333,
+        "pearson_r": 0.6783,
+        "spearman_rho": 0.6387,
+        "within_2fold_pct": 40.0,
+        "within_3fold_pct": 54.0
+      }
+    },
+    "by_kpuu_regime": {
+      "Extreme Efflux (<-1.5)": {
+        "n": 68,
+        "r2": -3.2208,
+        "rmse": 0.8098,
+        "mae": 0.7111,
+        "bias": 0.6663,
+        "pearson_r": 0.4222,
+        "spearman_rho": 0.4255,
+        "within_2fold_pct": 20.59,
+        "within_3fold_pct": 27.94
+      },
+      "Moderate Efflux (-1.5..-0.5)": {
+        "n": 236,
+        "r2": -1.4774,
+        "rmse": 0.424,
+        "mae": 0.3427,
+        "bias": 0.1354,
+        "pearson_r": 0.3889,
+        "spearman_rho": 0.3627,
+        "within_2fold_pct": 51.27,
+        "within_3fold_pct": 70.76
+      },
+      "Passive Equilibrium (-0.5..+0.2)": {
+        "n": 304,
+        "r2": -2.7642,
+        "rmse": 0.3592,
+        "mae": 0.2839,
+        "bias": -0.186,
+        "pearson_r": 0.3074,
+        "spearman_rho": 0.2971,
+        "within_2fold_pct": 58.88,
+        "within_3fold_pct": 83.22
+      },
+      "Active CNS Uptake (>+0.2)": {
+        "n": 55,
+        "r2": -4.6469,
+        "rmse": 0.6669,
+        "mae": 0.57,
+        "bias": -0.5605,
+        "pearson_r": 0.3231,
+        "spearman_rho": 0.3486,
+        "within_2fold_pct": 21.82,
+        "within_3fold_pct": 49.09
+      }
+    }
+  },
+  "alzh_drugs_audit_summary": {
+    "n_alzh_drugs": 231,
+    "n_novel_scaffolds_le_040": 183,
+    "n_high_efflux_excluded_lt_015": 86,
+    "n_favorable_cns_ge_040": 74
+  }
+}

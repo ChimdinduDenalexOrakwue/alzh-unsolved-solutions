@@ -1,0 +1,101 @@
+{
+  "device": "cuda",
+  "runtime_sec": 4041.9,
+  "foundation_models": {
+    "chemeleon": {
+      "ok": true,
+      "dim": 2048,
+      "sec": 97.2
+    },
+    "chemberta_mlm": {
+      "ok": true,
+      "dim": 384,
+      "sec": 26.2
+    },
+    "chemberta_zinc": {
+      "ok": true,
+      "dim": 768,
+      "sec": 92.1
+    },
+    "molformer_xl": {
+      "ok": true,
+      "dim": 768,
+      "sec": 128.7
+    },
+    "unimolv1": {
+      "ok": true,
+      "dim": 512,
+      "sec": 42.6
+    },
+    "unimolv2_84m": {
+      "ok": true,
+      "dim": 768,
+      "sec": 107.3
+    }
+  },
+  "aux_21task_oof_r_vs_wt_rat": {
+    "t_unified_mdr1_er": -0.3548,
+    "t_unified_mdr1_er_bin": -0.2931,
+    "t_chembl_mdr1_er": -0.3725,
+    "t_biogen_mdr1_er": -0.3429,
+    "t_chembl_bcrp_er": -0.5018,
+    "t_exprx_caco2_er": -0.5481,
+    "t_exprx_caco2_er_bin": -0.4494,
+    "t_exprx_caco2_papp": 0.4424,
+    "t_asap_mdr1_mdck": 0.4408,
+    "t_tdc_pgp": -0.0133,
+    "t_tdc_caco2": 0.448,
+    "t_tdc_pampa": 0.4134,
+    "t_tdc_freesolv": 0.2744,
+    "t_exprx_log_fu_brain": -0.1018,
+    "t_log_fu_plasma": 0.0012,
+    "t_exprx_log_fub_over_fup": -0.139,
+    "t_unified_logd": 0.2291,
+    "t_exprx_ksol": -0.1247,
+    "t_iupac_pka_acid": 0.3766,
+    "t_iupac_pka_base": 0.1841,
+    "t_hlm_clint": 0.1735
+  },
+  "gpu_v2_models_wt_rat": {
+    "CheMeleon_ADME_PureGraph_FT": {
+      "n": 663,
+      "r2": 0.1809,
+      "rmse": 0.6126,
+      "mae": 0.4811,
+      "pearson_r": 0.5458,
+      "spearman_rho": 0.5379
+    },
+    "CheMeleon_ADME_PhysUniMol_RatOnly": {
+      "n": 663,
+      "r2": 0.2866,
+      "rmse": 0.5718,
+      "mae": 0.4448,
+      "pearson_r": 0.5855,
+      "spearman_rho": 0.5681
+    },
+    "CheMeleon_ADME_PhysUniMol_MultiSpecies": {
+      "n": 663,
+      "r2": 0.3211,
+      "rmse": 0.5578,
+      "mae": 0.4358,
+      "pearson_r": 0.6033,
+      "spearman_rho": 0.5807
+    },
+    "MultimodalResNetV2_RatOnly": {
+      "n": 663,
+      "r2": 0.2947,
+      "rmse": 0.5685,
+      "mae": 0.4535,
+      "pearson_r": 0.5831,
+      "spearman_rho": 0.5475
+    },
+    "MultimodalResNetV2_MultiSpecies": {
+      "n": 663,
+      "r2": 0.3126,
+      "rmse": 0.5612,
+      "mae": 0.4487,
+      "pearson_r": 0.5951,
+      "spearman_rho": 0.5602
+    }
+  }
+}
