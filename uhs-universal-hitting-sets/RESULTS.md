@@ -76,7 +76,7 @@ Every dual certificate in `certs/cert_*.json` stores the explicit support $\{(H_
 | Tuple $(\sigma, k, w)$ | $\|V\|$ | Myk $M$ | Base LP | Rational Dual LB | **Certified Exact $\|U^*\|$** | Density | Method & Proof Stats (`sym=False`) | Verified Witness |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | **`(2, 7, 2)`** | 128 | 20 | 64.50 | — | **74** | `74/128` (0.5781) | Pure-Binary All-Walk MILP (10 nodes, 0.36s) | `witnesses/exact_2_7_2.json` |
-| **`(2, 7, 3)`** | 128 | 20 | 43.33 | — | **56** | `56/128` (0.4375) | Pure-Binary All-Walk MILP (4,638 nodes, 9.1s) | `witnesses/exact_2_7_3.json` |
+| **`(2, 7, 3)`** | 128 | 20 | 44.33 | — | **56** | `56/128` (0.4375) | Pure-Binary All-Walk MILP (4,638 nodes, 9.1s) | `witnesses/exact_2_7_3.json` |
 | **`(2, 7, 4)`** | 128 | 20 | 34.50 | `43/1` ($\ge 43$) | **45** | `45/128` (0.3516) | Pure-Binary All-Walk + SubCut MILP (2,059 nodes, 10.8s) | `witnesses/exact_2_7_4.json` |
 | **`(2, 7, 5)`** | 128 | 20 | 28.80 | — | **39** | `39/128` (0.3047) | Pure-Binary All-Walk MILP (3,940 nodes, 32.8s) | `witnesses/exact_2_7_5.json` |
 | **`(2, 7, 6)`** | 128 | 20 | 26.33 | **`38/1` ($\ge 38$)** | **38** | `38/128` (0.2969) | **Zero-gap Rational Farkas Dual** (17 sub) | `witnesses/exact_2_7_6.json` |
@@ -135,11 +135,11 @@ Every dual certificate in `certs/cert_*.json` stores the explicit support $\{(H_
 | `(4, 4, 4)` | 256 | 70 | 75.00 | `4753/52` (`91.4038`) | **92** | 113 | `certs/cert_4_4_4.json` |
 | `(4, 4, 6)` | 256 | 70 | 70.00 | `74/1` (`74.0000`) | **74** | 99 | `certs/cert_4_4_6.json` |
 | `(4, 5, 2)` | 1,024 | 208 | 514.00 | `123163/200` (`615.8150`) | **616** | 708 | `certs/cert_4_5_2.json` |
-| `(4, 5, 3)` | 1,024 | 208 | 296.00* | `100091/240` (`417.0458`) | **418** | — | `certs/cert_4_5_3.json` |
+| `(4, 5, 3)` | 1,024 | 208 | 346.00* | `100091/240` (`417.0458`) | **418** | — | `certs/cert_4_5_3.json` |
 | `(2, 7, 8)` | 128 | 20 | 23.25 | `29/1` (`29.0000`) | **29** | 32 | `certs/cert_2_7_8.json` |
 | `(2, 7, 10)` | 128 | 20 | 22.00 | `26/1` (`26.0000`) | **26** | 29 | `certs/cert_2_7_10.json` |
 
-*\*`296.00` is the 10-iteration Base LP reported in `cert_4_5_3.json`; a 35-iteration Base LP reaches `346.00`, which our subgraph-cut dual `100091/240` beats by +72.*
+*\*Full Cycle+Walk Base LP for `(4, 5, 3)` is `346.00` (beaten by `+72` by exact rational Farkas dual `100091/240` >= `418`); the legacy 10-round capped separation LP stored in `cert_4_5_3.json` is `296.00` (`296 (10-rd cap)`).*
 
 ---
 
