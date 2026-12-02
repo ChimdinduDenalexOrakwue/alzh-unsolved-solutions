@@ -5,7 +5,7 @@
 </defs>
 <rect x="1" y="1" width="1238" height="583" rx="12" fill="#F7F6F2" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="30" y="37" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#1B1F23">Unbound Brain-to-Plasma Partitioning (K<tspan baseline-shift="sub" font-size="13">p,uu,brain</tspan> v2): Out-of-Scaffold Parity &amp; Human Translation</text>
-<text x="30" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4B5563">Strict connected-component ECFP4 Tanimoto ≤ 0.40 (max = 0.397260) · 0 B3DB / 0 logBB · Honest status: <tspan font-weight="700" fill="#C2410C">Partial</tspan> (alzh.ai bar: R² ≥ 0.52 &amp; RMSE ≤ 0.42)</text>
+<text x="30" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4B5563">Strict connected-component ECFP4 Tanimoto ≤ 0.40 (max = 0.397260) · 0 B3DB / 0 logBB · Status: <tspan font-weight="700" fill="#C2410C">Partial</tspan> (alzh.ai bar: R² ≥ 0.52 &amp; RMSE ≤ 0.42)</text>
 <line x1="30" y1="71" x2="1210" y2="71" stroke="#DDD8CE" stroke-width="1"/>
 <text x="74" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1B1F23">A. WT Rat Out-of-Scaffold Parity (N = 663, 6-Paradigm Consensus)</text>
 <rect x="74" y="108" width="538" height="402" fill="#FFFFFF" stroke="#D6D1C6" stroke-width="1.2"/>
@@ -742,7 +742,7 @@
 <line x1="94" y1="177" x2="330" y2="177" stroke="#DDD8CE" stroke-width="0.8"/>
 <text x="94" y="192" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">18-Param Closed-Form LeiCNS Eq.:</text>
 <text x="94" y="206" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1B1F23">R² = 0.4599  RMSE = 0.4975  ρ = 0.6403</text>
-<text x="94" y="221" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#6B7280">Wave-2 Best: 0.4429  (+0.0610 ΔR²)</text>
+<text x="94" y="221" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#6B7280">v1 Baseline Best: 0.4429  (+0.0610 ΔR²)</text>
 <text x="94" y="233" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#6B7280">2D D-MPNN: 0.2507 · 2D RDKit: 0.3106</text>
 <rect x="388" y="396" width="214" height="104" rx="6" fill="#FAF9F5" fill-opacity="0.96" stroke="#DDD8CE" stroke-width="1"/>
 <text x="398" y="412" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#1B1F23">Transport Regime (RMSE log₁₀)</text>
@@ -758,7 +758,7 @@
 <text x="412" y="492" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.8" fill="#6B7280">Shaded: ±3× (±0.477) · Dashed: ±2×</text>
 <text x="343.0" y="550" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1B1F23">Observed log<tspan baseline-shift="sub" font-size="8.5">10</tspan>(K<tspan baseline-shift="sub" font-size="8.5">p,uu,brain</tspan>) — WT Rat</text>
 <text x="23" y="309.0" text-anchor="middle" transform="rotate(-90 23 309.0)" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1B1F23">Strict OOF Predicted log<tspan baseline-shift="sub" font-size="8.5">10</tspan>(K<tspan baseline-shift="sub" font-size="8.5">p,uu,brain</tspan>)</text>
-<text x="692" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1B1F23">B. Zero-Leakage Rat → Human Brain Translation (Sato 2021, N = 16)</text>
+<text x="692" y="95" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1B1F23">B. Unseen-Scaffold Rat → Human Brain Translation (Sato 2021, N = 16)</text>
 <rect x="692" y="108" width="514" height="402" fill="#FFFFFF" stroke="#D6D1C6" stroke-width="1.2"/>
 <line x1="763.2" y1="108" x2="763.2" y2="510" stroke="#ECE8E0" stroke-width="1"/>
 <line x1="763.2" y1="510" x2="763.2" y2="515" stroke="#4B5563" stroke-width="1"/>
