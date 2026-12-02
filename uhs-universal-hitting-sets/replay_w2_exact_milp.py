@@ -120,7 +120,8 @@ def extract_rational_farkas_dual(
     A_ub = sparse.csc_matrix((-np.array(vals), (rows, cols)), shape=(m, n))
     b_ub = -np.array(b_l)
     res = linprog(c=np.ones(n, dtype=np.float64), A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
-    assert res.success, f"Final LP failed: {res.message}"
+    if not res.success:
+        raise RuntimeError(f"Final LP failed: {res.message}")
 
     # scipy highs: A_ub x <= b_ub => marginals <= 0, so nonnegative duals are y = -marginals
     y_raw = np.maximum(0.0, -np.asarray(res.ineqlin.marginals, dtype=np.float64))
@@ -234,7 +235,8 @@ def replay_w2_instance(
         A_ub = sparse.csc_matrix((-np.array(vals), (rows, cols)), shape=(len(cuts), n))
         b_ub = -np.array(b_l)
         res_lp = linprog(c=c_obj, A_ub=A_ub, b_ub=b_ub, bounds=list(zip(lb, ub)), method="highs")
-        assert res_lp.success, f"LP failed at round {rd}: {res_lp.message}"
+        if not res_lp.success:
+            raise RuntimeError(f"LP failed at round {rd}: {res_lp.message}")
         x = res_lp.x
         lp_val = float(res_lp.fun)
 
@@ -321,14 +323,18 @@ def replay_w2_instance(
     )
     t_milp = time.time() - t_milp0
 
-    assert res_mip.status == 0 and res_mip.x is not None, f"HiGHS MILP did not prove optimality: status={res_mip.status}"
+    if not (res_mip.status == 0 and res_mip.x is not None):
+        raise RuntimeError(f"HiGHS MILP did not prove optimality: status={res_mip.status}")
     obj = int(round(float(res_mip.fun)))
     db = float(getattr(res_mip, "mip_dual_bound", 0.0) or 0.0)
-    assert db >= obj - 1e-6, f"MILP dual bound {db} < obj {obj}"
+    if db < obj - 1e-6:
+        raise RuntimeError(f"MILP dual bound {db} < obj {obj}")
     mask = [int(round(v)) for v in res_mip.x]
-    assert sum(mask) == obj
+    if sum(mask) != obj:
+        raise RuntimeError(f"MILP solution cardinality {sum(mask)} != obj {obj}")
     valid, max_walk = verify_uhs_mask(sigma, k, 2, mask)
-    assert valid, f"MILP witness failed independent Kahn/DP UHS check (max_walk={max_walk})!"
+    if not valid:
+        raise RuntimeError(f"MILP witness failed independent Kahn/DP UHS check (max_walk={max_walk})!")
 
     print(
         f"  [Stage 2 MILP EXACT] |U*({sigma},{k},2)| = {obj} (dual_bound={db:.6f}, sym_break=False, "
@@ -378,8 +384,8 @@ def main() -> None:
         sigma, k = (int(x) for x in spec.split(","))
         mr = args.rounds_442 if (sigma, k) == (4, 4) else (args.rounds_292 if (sigma, k) == (2, 9) else 50)
         res = replay_w2_instance(sigma, k, max_sep_rounds=mr, time_limit=args.time_limit)
-        if (sigma, k) in expected:
-            assert res["exact_opt_size"] == expected[(sigma, k)], (
+        if (sigma, k) in expected and res["exact_opt_size"] != expected[(sigma, k)]:
+            raise RuntimeError(
                 f"Expected |U*({sigma},{k},2)|={expected[(sigma, k)]}, got {res['exact_opt_size']}"
             )
         results[f"({sigma},{k},2)"] = res

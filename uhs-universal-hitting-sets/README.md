@@ -35,7 +35,9 @@ uhs-universal-hitting-sets/
 ├── README.md                      # This overview and citation guide
 ├── RESULTS.md                     # Complete formulations, proofs, tables & solver inventory
 ├── audit_all.py                   # Standalone end-to-end auditor (31 witnesses + 26 rational duals)
+├── verify_preprint_certificates.py # Fail-closed standalone verifier for all 18 bundled preprint certificates (244/244 support cuts)
 ├── replay_w2_exact_milp.py        # Standalone Stage-1 odd-cycle LP + Stage-2 HiGHS MILP replay ((4,4,2)=159, (2,9,2)=286)
+├── new_certificates/              # 18 bundled preprint certificates (6 DNA codebooks, 10 UHS witnesses, 2 Farkas duals)
 ├── uhs_exact.py                   # Exact de Bruijn DAG-potential & cumulative-depth MILP solvers
 ├── uhs_exact_smallw.py            # Pure-binary all-walk + cycle + subgraph-cut exact MILP prover
 ├── uhs_certify.py                 # Induced-subgraph cut separator & Farkas certificate builder
@@ -48,11 +50,14 @@ uhs-universal-hitting-sets/
 ```
 
 ```bash
-# 1. Download official alzh.ai witness verifier and run the complete standalone audit (31 witnesses + 26 duals)
+# 1. Verify all 18 bundled preprint certificates (6 DNA codebooks, 10 UHS witnesses, 2 Farkas duals = 244/244 support cuts: 229 HiGHS MILPs + 15 exact graph checks)
+python3 verify_preprint_certificates.py all
+
+# 2. Download official alzh.ai witness verifier and run the complete standalone audit (31 witnesses + 26 duals)
 curl -fsSL https://alzh.ai/unsolved/verify.py -o verify.py
 ALZH_VERIFY_PY="$(pwd)/verify.py" python3 audit_all.py
 
-# 2. Replay the exact Stage-1 odd-cycle LP + Stage-2 HiGHS MILP solves for |U*(4,4,2)| = 159 and |U*(2,9,2)| = 286 (~90s)
+# 3. Replay the exact Stage-1 odd-cycle LP + Stage-2 HiGHS MILP solves for |U*(4,4,2)| = 159 and |U*(2,9,2)| = 286 (~90s)
 python3 replay_w2_exact_milp.py
 ```
 
