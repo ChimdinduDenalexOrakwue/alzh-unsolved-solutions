@@ -78,11 +78,25 @@ class SymSDP6:
                     if abs(c) < 1e-15: continue
                     pr = perms_r[gi]
                     for j in range(sz): P00[pr[j], j] += c
-                evals, evecs = np.linalg.eigh(P00)
-                keep = evals > 0.5
-                mr = int(np.sum(keep))
+                # Deterministic twice-reorthogonalized MGS basis for im(P00) (BLAS/platform-independent!)
+                mr = int(round(float(np.trace(P00))))
                 if mr == 0: continue
-                Q0 = evecs[:, keep]
+                cols = []
+                for j in range(sz):
+                    v = P00[:, j].copy()
+                    for _ in range(2):
+                        for q in cols:
+                            v -= float(np.dot(q, v)) * q
+                    nrm = float(np.linalg.norm(v))
+                    if nrm > 1e-6:
+                        q = v / nrm
+                        if q[j] < 0.0:
+                            q = -q
+                        cols.append(q)
+                        if len(cols) == mr:
+                            break
+                assert len(cols) == mr
+                Q0 = np.column_stack(cols)
                 for a in range(d):
                     if a == 0: Qa = Q0
                     else:

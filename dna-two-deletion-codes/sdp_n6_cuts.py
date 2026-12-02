@@ -13,7 +13,6 @@ Separates and certifies:
 Every cut is stored EXPLICITLY as a canonical witness tuple so an independent verifier can
 re-derive every single inequality from scratch and verify Cholesky on all 10 blocks!
 """
-import pathlib
 import json, time, warnings
 from collections import defaultdict
 import numpy as np
@@ -579,12 +578,12 @@ if __name__ == "__main__":
             # Save certificate!
             S_b, lam_b, mev, mrt, serr = pack_r
             np.savez_compressed(
-                str(pathlib.Path(__file__).resolve().parent / "sdp_cert_n6_le30.npz"),
+                "open_problems/alzh_unsolved/dna_deletion/sdp_cert_n6_le30.npz",
                 cert_bound=cert_r,
                 lam=lam_b,
                 **{f"S_{k}": S_b[k] for k in range(10)}
             )
-            with open(str(pathlib.Path(__file__).resolve().parent / "sdp_cert_n6_cuts.json"), "w") as f:
+            with open("open_problems/alzh_unsolved/dna_deletion/sdp_cert_n6_cuts.json", "w") as f:
                 json.dump({"cert_bound": cert_r, "num_cuts": len(cm.cut_specs),
                            "specs": [(sp, float(sc)) for sp, sc in cm.cut_specs]}, f)
             break

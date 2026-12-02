@@ -9,7 +9,6 @@ subset dominance), constructs the exact 10 real orthogonal S_4 x C_2 irrep block
 Frobenius isometry, solves Schrijver theta'(G_7^core) via ADMM, and produces an airtight float64
 Cholesky + Gershgorin PD dual upper bound strictly tightening D_4(7, 2)!
 """
-import pathlib
 import json, time, warnings
 from collections import defaultdict
 import numpy as np
@@ -114,12 +113,26 @@ class SymSDP7:
                     pr = perms_r[gi]
                     for j in range(sz):
                         P00[pr[j], j] += c
-                evals, evecs = np.linalg.eigh(P00)
-                keep = evals > 0.5
-                mr = int(np.sum(keep))
+                # Deterministic twice-reorthogonalized MGS basis for im(P00) (BLAS/platform-independent!)
+                mr = int(round(float(np.trace(P00))))
                 if mr == 0:
                     continue
-                Q0 = evecs[:, keep]
+                cols = []
+                for j in range(sz):
+                    v = P00[:, j].copy()
+                    for _ in range(2):
+                        for q in cols:
+                            v -= float(np.dot(q, v)) * q
+                    nrm = float(np.linalg.norm(v))
+                    if nrm > 1e-6:
+                        q = v / nrm
+                        if q[j] < 0.0:
+                            q = -q
+                        cols.append(q)
+                        if len(cols) == mr:
+                            break
+                assert len(cols) == mr
+                Q0 = np.column_stack(cols)
                 for a in range(d):
                     if a == 0:
                         Qa = Q0
@@ -390,7 +403,7 @@ if __name__ == "__main__":
         iu = np.triu_indices(B.shape[0])
         save_dict[f"S_triu_{k}"] = B[iu]
         save_dict[f"S_dim_{k}"] = B.shape[0]
-    out_npz = str(pathlib.Path(__file__).resolve().parent / "sdp_cert_n7_theta.npz")
+    out_npz = "open_problems/alzh_unsolved/dna_deletion/sdp_cert_n7_theta.npz"
     np.savez_compressed(out_npz, **save_dict)
     print(f"\n*** D_4(7, 2) <= {best_cert:.8f} (=> D_4(7, 2) <= {int(np.floor(best_cert))}) CHOLESKY-CERTIFIED! ***", flush=True)
     print(f"Saved compact certificate to {out_npz} (total time {time.time()-t0:.1f}s)", flush=True)
