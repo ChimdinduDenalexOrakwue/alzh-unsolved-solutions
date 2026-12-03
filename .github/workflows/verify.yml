@@ -20,20 +20,81 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify zero assert statements in verifier
+        run: |
+          python3 -c '
+          import ast, sys
+          tree = ast.parse(open("uhs-universal-hitting-sets/verify_preprint_certificates.py").read())
+          asserts = [n for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+          if asserts:
+              print(f"FAIL: found {len(asserts)} assert statements", file=sys.stderr)
+              sys.exit(1)
+          print("OK: 0 assert statements in verify_preprint_certificates.py")
+          '
       - name: Verify all 18 bundled certificates (244/244 support cuts under python3 -OB)
         run: |
           uv run --isolated --no-project --python 3.12 --with numpy --with scipy \
             python3 -OB uhs-universal-hitting-sets/verify_preprint_certificates.py all
-      - name: Verify fail-closed rejection on empty --cert-dir under python3 -OB
+      - name: Verify fail-closed rejection on empty, incomplete, substituted, and bool-injected certificates under python3 -OB
         run: |
-          mkdir -p /tmp/empty_cert_dir
-          set +e
-          uv run --isolated --no-project --python 3.12 --with numpy --with scipy \
-            python3 -OB uhs-universal-hitting-sets/verify_preprint_certificates.py all --cert-dir /tmp/empty_cert_dir
-          RC=$?
-          set -e
-          echo "Empty cert-dir exit code: $RC"
-          test "$RC" -eq 1
+          set -euo pipefail
+          VERIFIER="uhs-universal-hitting-sets/verify_preprint_certificates.py"
+          ORIG_DIR="uhs-universal-hitting-sets/new_certificates"
+
+          run_expect_fail() {
+            local label="$1"
+            shift
+            set +e
+            uv run --isolated --no-project --python 3.12 --with numpy --with scipy \
+              python3 -OB "$VERIFIER" "$@"
+            local rc=$?
+            set -e
+            echo "[$label] exit code: $rc"
+            test "$rc" -eq 1
+          }
+
+          # 1. Empty certificate directory
+          rm -rf /tmp/adv_empty && mkdir -p /tmp/adv_empty
+          run_expect_fail "empty-dir" all --cert-dir /tmp/adv_empty
+
+          # 2. Incomplete (17 of 18) certificate directory
+          rm -rf /tmp/adv_17 && cp -r "$ORIG_DIR" /tmp/adv_17
+          rm -f /tmp/adv_17/exact_4_4_2.json
+          run_expect_fail "17-of-18" all --cert-dir /tmp/adv_17
+
+          # 3. Cross-instance substitution: exact_2_9_2.json -> exact_4_4_2.json
+          rm -rf /tmp/adv_sub_exact && cp -r "$ORIG_DIR" /tmp/adv_sub_exact
+          cp /tmp/adv_sub_exact/exact_2_9_2.json /tmp/adv_sub_exact/exact_4_4_2.json
+          run_expect_fail "sub-exact-4-4-2" all --cert-dir /tmp/adv_sub_exact
+          run_expect_fail "sub-exact-4-4-2-single" uhs /tmp/adv_sub_exact/exact_4_4_2.json
+
+          # 4. Cross-instance substitution: dna_witness_n5.json -> dna_witness_n10.json
+          rm -rf /tmp/adv_sub_dna && cp -r "$ORIG_DIR" /tmp/adv_sub_dna
+          cp /tmp/adv_sub_dna/dna_witness_n5.json /tmp/adv_sub_dna/dna_witness_n10.json
+          run_expect_fail "sub-dna-n10" all --cert-dir /tmp/adv_sub_dna
+          run_expect_fail "sub-dna-n10-single" deletion_code /tmp/adv_sub_dna/dna_witness_n10.json
+
+          # 5. Cross-instance substitution: uhs_4_5_10.json -> uhs_4_7_15.json
+          rm -rf /tmp/adv_sub_uhs && cp -r "$ORIG_DIR" /tmp/adv_sub_uhs
+          cp /tmp/adv_sub_uhs/uhs_4_5_10.json /tmp/adv_sub_uhs/uhs_4_7_15.json
+          run_expect_fail "sub-uhs-4-7-15" all --cert-dir /tmp/adv_sub_uhs
+
+          # 6. Cross-instance substitution: farkas_2_9_2.json -> farkas_4_4_2.json
+          rm -rf /tmp/adv_sub_farkas && cp -r "$ORIG_DIR" /tmp/adv_sub_farkas
+          cp /tmp/adv_sub_farkas/farkas_2_9_2.json /tmp/adv_sub_farkas/farkas_4_4_2.json
+          run_expect_fail "sub-farkas-4-4-2" all --cert-dir /tmp/adv_sub_farkas
+          run_expect_fail "sub-farkas-4-4-2-single" farkas /tmp/adv_sub_farkas/farkas_4_4_2.json
+
+          # 7. Strict integer check: reject boolean masquerading as int
+          rm -rf /tmp/adv_bool && cp -r "$ORIG_DIR" /tmp/adv_bool
+          python3 -c '
+          import json
+          p = "/tmp/adv_bool/farkas_2_9_2.json"
+          d = json.load(open(p))
+          d["dual_certificate"]["support"][0]["rhs"] = True
+          json.dump(d, open(p, "w"))
+          '
+          run_expect_fail "bool-rhs-injection" farkas /tmp/adv_bool/farkas_2_9_2.json
       - name: Verify canonical n=7 global SDP dual certificate (D_4(7,2) <= 86)
         env:
           OPENBLAS_NUM_THREADS: "2"

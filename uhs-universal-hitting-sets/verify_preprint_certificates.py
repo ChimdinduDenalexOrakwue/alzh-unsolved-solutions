@@ -13,6 +13,10 @@ Depends ONLY on Python 3 standard library for:
      rhs >= 2 MILP checks and explicitly reports ARITHMETIC_ONLY_PARTIAL (never valid=True
      or ALL CHECKS PASSED when any support cut is skipped).
 
+Every canonical preprint certificate filename (18/18) is strictly bound via
+EXPECTED_CERTIFICATE_SPECS to its exact mathematical instance, word/k-mer length,
+and expected witness cardinality or dual bound/support structure.
+
 Usage:
   python3 verify_preprint_certificates.py all [new_certificates_dir] [--cert-dir DIR] [--arithmetic-only]
   python3 verify_preprint_certificates.py deletion_code <witness.json>
@@ -32,30 +36,133 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 
-EXPECTED_DNA_CERTIFICATES: Tuple[str, ...] = (
-    "dna_witness_n5.json",
-    "dna_witness_n6.json",
-    "dna_witness_n7.json",
-    "dna_witness_n8.json",
-    "dna_witness_n9.json",
-    "dna_witness_n10.json",
-)
-
-EXPECTED_UHS_CERTIFICATES: Tuple[str, ...] = (
-    "exact_2_9_2.json",
-    "exact_4_4_2.json",
-    "exact_myk_2_10.json",
-    "exact_myk_4_7.json",
-    "uhs_4_5_10.json",
-    "uhs_4_5_12.json",
-    "uhs_4_6_12.json",
-    "uhs_4_6_15.json",
-    "uhs_4_6_20.json",
-    "uhs_4_7_15.json",
-)
-
-EXPECTED_FARKAS_CERTIFICATES: Dict[str, Dict[str, object]] = {
+EXPECTED_CERTIFICATE_SPECS: Dict[str, Dict[str, object]] = {
+    # 6 DNA two-deletion codebook witnesses (q=4, t=2)
+    "dna_witness_n5.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 5,
+        "t": 2,
+        "word_length": 5,
+        "codebook_size": 12,
+    },
+    "dna_witness_n6.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 6,
+        "t": 2,
+        "word_length": 6,
+        "codebook_size": 28,
+    },
+    "dna_witness_n7.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 7,
+        "t": 2,
+        "word_length": 7,
+        "codebook_size": 64,
+    },
+    "dna_witness_n8.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 8,
+        "t": 2,
+        "word_length": 8,
+        "codebook_size": 162,
+    },
+    "dna_witness_n9.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 9,
+        "t": 2,
+        "word_length": 9,
+        "codebook_size": 436,
+    },
+    "dna_witness_n10.json": {
+        "kind": "deletion_code",
+        "q": 4,
+        "n": 10,
+        "t": 2,
+        "word_length": 10,
+        "codebook_size": 1148,
+    },
+    # 10 Universal Hitting Set witnesses (exact optima, Mykkeltveit families, DNA records)
+    "exact_2_9_2.json": {
+        "kind": "uhs",
+        "sigma": 2,
+        "k": 9,
+        "w": 2,
+        "uhs_size": 286,
+    },
+    "exact_4_4_2.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 4,
+        "w": 2,
+        "uhs_size": 159,
+    },
+    "exact_myk_2_10.json": {
+        "kind": "uhs",
+        "sigma": 2,
+        "k": 10,
+        "w": 56,
+        "uhs_size": 108,
+    },
+    "exact_myk_4_7.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 7,
+        "w": 101,
+        "uhs_size": 2344,
+    },
+    "uhs_4_5_10.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 5,
+        "w": 10,
+        "uhs_size": 271,
+    },
+    "uhs_4_5_12.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 5,
+        "w": 12,
+        "uhs_size": 251,
+    },
+    "uhs_4_6_12.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 6,
+        "w": 12,
+        "uhs_size": 937,
+    },
+    "uhs_4_6_15.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 6,
+        "w": 15,
+        "uhs_size": 859,
+    },
+    "uhs_4_6_20.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 6,
+        "w": 20,
+        "uhs_size": 795,
+    },
+    "uhs_4_7_15.json": {
+        "kind": "uhs",
+        "sigma": 4,
+        "k": 7,
+        "w": 15,
+        "uhs_size": 3210,
+    },
+    # 2 Exact rational Farkas dual lower-bound certificates
     "farkas_2_9_2.json": {
+        "kind": "farkas",
+        "sigma": 2,
+        "k": 9,
+        "w": 2,
         "support_size": 67,
         "rhs1": 11,
         "rhs_ge2": 56,
@@ -63,6 +170,10 @@ EXPECTED_FARKAS_CERTIFICATES: Dict[str, Dict[str, object]] = {
         "exact_int_lb": 285,
     },
     "farkas_4_4_2.json": {
+        "kind": "farkas",
+        "sigma": 4,
+        "k": 4,
+        "w": 2,
         "support_size": 177,
         "rhs1": 4,
         "rhs_ge2": 173,
@@ -71,23 +182,148 @@ EXPECTED_FARKAS_CERTIFICATES: Dict[str, Dict[str, object]] = {
     },
 }
 
+EXPECTED_DNA_CERTIFICATES: Tuple[str, ...] = tuple(
+    name for name, spec in EXPECTED_CERTIFICATE_SPECS.items() if spec["kind"] == "deletion_code"
+)
+
+EXPECTED_UHS_CERTIFICATES: Tuple[str, ...] = tuple(
+    name for name, spec in EXPECTED_CERTIFICATE_SPECS.items() if spec["kind"] == "uhs"
+)
+
+EXPECTED_FARKAS_CERTIFICATES: Dict[str, Dict[str, object]] = {
+    name: spec for name, spec in EXPECTED_CERTIFICATE_SPECS.items() if spec["kind"] == "farkas"
+}
+
 EXPECTED_TOTAL_SUPPORT_CUTS = 244  # 67 + 177 = 229 HiGHS MILPs + 15 exact graph checks
 
 
-def verify_deletion_code(path: str) -> dict:
+def _require_int(value: object, name: str, *, min_value: Optional[int] = None) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise ValueError(f"Expected strict int for {name}, got {type(value).__name__} ({value!r})")
+    if min_value is not None and value < min_value:
+        raise ValueError(f"Expected {name} >= {min_value}, got {value}")
+    return value
+
+
+def _require_dict(value: object, name: str) -> dict:
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected JSON object for {name}, got {type(value).__name__}")
+    return value
+
+
+def _require_str(value: object, name: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError(f"Expected str for {name}, got {type(value).__name__} ({value!r})")
+    return value
+
+
+def _validate_against_canonical_spec(
+    path: str,
+    actual_kind: str,
+    res: dict,
+    *,
+    check_milp: bool = True,
+) -> None:
+    base = os.path.basename(path)
+    spec = EXPECTED_CERTIFICATE_SPECS.get(base)
+    if spec is None:
+        return
+    if spec["kind"] != actual_kind:
+        raise ValueError(
+            f"{base}: canonical spec expects kind={spec['kind']!r}, got {actual_kind!r}"
+        )
+
+    mismatches: List[str] = []
+    if actual_kind == "deletion_code":
+        for field in ("q", "n", "t", "word_length", "codebook_size"):
+            if res.get(field) != spec[field]:
+                mismatches.append(f"{field}: expected {spec[field]!r}, got {res.get(field)!r}")
+    elif actual_kind == "uhs":
+        for field in ("sigma", "k", "w", "uhs_size"):
+            if res.get(field) != spec[field]:
+                mismatches.append(f"{field}: expected {spec[field]!r}, got {res.get(field)!r}")
+        if res.get("kmer_length") != spec["k"]:
+            mismatches.append(f"kmer_length: expected {spec['k']!r}, got {res.get('kmer_length')!r}")
+    elif actual_kind == "farkas":
+        for field in ("sigma", "k", "w", "support_size", "exact_rational_lb", "exact_int_lb"):
+            if res.get(field) != spec[field]:
+                mismatches.append(f"{field}: expected {spec[field]!r}, got {res.get(field)!r}")
+        if res.get("rhs1_verified") != spec["rhs1"]:
+            mismatches.append(
+                f"rhs1_verified: expected {spec['rhs1']!r}, got {res.get('rhs1_verified')!r}"
+            )
+        if check_milp:
+            if res.get("rhs_ge2_milp_verified") != spec["rhs_ge2"]:
+                mismatches.append(
+                    f"rhs_ge2_milp_verified: expected {spec['rhs_ge2']!r}, "
+                    f"got {res.get('rhs_ge2_milp_verified')!r}"
+                )
+            if res.get("rhs_ge2_skipped") != 0:
+                mismatches.append(
+                    f"rhs_ge2_skipped: expected 0, got {res.get('rhs_ge2_skipped')!r}"
+                )
+            if res.get("valid") is not True:
+                mismatches.append(f"valid: expected True, got {res.get('valid')!r}")
+        else:
+            if res.get("rhs_ge2_skipped") != spec["rhs_ge2"]:
+                mismatches.append(
+                    f"rhs_ge2_skipped: expected {spec['rhs_ge2']!r}, "
+                    f"got {res.get('rhs_ge2_skipped')!r}"
+                )
+    else:
+        raise ValueError(f"Unknown certificate kind {actual_kind!r} for {base}")
+
+    if mismatches:
+        raise ValueError(f"{base}: canonical certificate spec mismatch ({'; '.join(mismatches)})")
+
+
+def verify_deletion_code(path: str, *, enforce_canonical_spec: bool = True) -> dict:
     with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
-    n = int(data["n"])
-    t = int(data["t"])
-    words = [str(w).upper() for w in data["codewords"]]
+        data = _require_dict(json.load(fh), path)
+    n = _require_int(data["n"], "n", min_value=1)
+    t = _require_int(data["t"], "t", min_value=1)
+    if t >= n:
+        raise ValueError(f"Invalid deletion parameters: t={t} must be < n={n}")
+    q: Optional[int] = None
+    if "q" in data:
+        q = _require_int(data["q"], "q", min_value=2)
+        if q != 4:
+            raise ValueError(f"Unsupported alphabet size q={q} for DNA deletion code (expected q=4)")
+
+    raw_words = data["codewords"]
+    if not isinstance(raw_words, list):
+        raise ValueError(f"Expected list for codewords in {path}, got {type(raw_words).__name__}")
+    words: List[str] = []
+    for idx, w in enumerate(raw_words):
+        words.append(_require_str(w, f"codewords[{idx}]").upper())
+
     if len(words) == 0:
         raise ValueError(f"Empty DNA codebook witness: {path}")
+    if "size" in data:
+        declared_size = _require_int(data["size"], "size", min_value=1)
+        if declared_size != len(words):
+            raise ValueError(
+                f"Codebook size metadata mismatch in {path}: size={declared_size} vs len(codewords)={len(words)}"
+            )
     if len(words) != len(set(words)):
         raise ValueError("Duplicate codewords present")
-    alphabet = set("ACGT0123")
+
+    acgt = set("ACGT")
+    digits = set("0123")
+    all_chars = set("".join(words))
+    if all_chars <= acgt:
+        alphabet = acgt
+    elif all_chars <= digits:
+        alphabet = digits
+    else:
+        raise ValueError(
+            f"Codewords in {path} must use a single quaternary alphabet (ACGT or 0123), got chars {sorted(all_chars)}"
+        )
+
     for w in words:
         if len(w) != n or any(ch not in alphabet for ch in w):
             raise ValueError(f"Invalid codeword {w!r} for length n={n}")
+
     seen: Dict[str, str] = {}
     for w in words:
         for sub_tup in set(itertools.combinations(w, n - t)):
@@ -96,29 +332,66 @@ def verify_deletion_code(path: str) -> dict:
             if prev is not None and prev != w:
                 raise ValueError(f"Collision between {prev} and {w} on subsequence {sub}")
             seen[sub] = w
-    return {
+
+    res = {
         "valid": True,
+        "q": q,
         "n": n,
         "t": t,
+        "word_length": n,
         "codebook_size": len(words),
         "redundancy_quaternary": round(n - math.log(max(1, len(words)), 4), 4),
     }
+    if enforce_canonical_spec:
+        _validate_against_canonical_spec(path, "deletion_code", res)
+    return res
 
 
-def verify_uhs(path: str) -> dict:
+def verify_uhs(path: str, *, enforce_canonical_spec: bool = True) -> dict:
     with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
-    sigma = int(data["sigma"])
-    k = int(data["k"])
-    w = int(data["w"])
-    alphabet = [str(i) for i in range(sigma)] if sigma != 4 else ["A", "C", "G", "T"]
-    raw_kmers = [str(x).upper() for x in data["kmers"]]
+        data = _require_dict(json.load(fh), path)
+    sigma = _require_int(data["sigma"], "sigma", min_value=2)
+    k = _require_int(data["k"], "k", min_value=1)
+    w = _require_int(data["w"], "w", min_value=1)
+
+    raw_list = data["kmers"]
+    if not isinstance(raw_list, list):
+        raise ValueError(f"Expected list for kmers in {path}, got {type(raw_list).__name__}")
+    raw_kmers: List[str] = []
+    for idx, x in enumerate(raw_list):
+        raw_kmers.append(_require_str(x, f"kmers[{idx}]").upper())
+
     if len(raw_kmers) == 0:
         raise ValueError(f"Empty UHS witness: {path}")
+    if "size" in data:
+        declared_size = _require_int(data["size"], "size", min_value=1)
+        if declared_size != len(raw_kmers):
+            raise ValueError(
+                f"UHS size metadata mismatch in {path}: size={declared_size} vs len(kmers)={len(raw_kmers)}"
+            )
     if len(raw_kmers) != len(set(raw_kmers)):
         raise ValueError("Duplicate k-mers in UHS witness")
-    if sigma == 4 and all(set(x) <= set("0123") for x in raw_kmers):
-        alphabet = ["0", "1", "2", "3"]
+
+    if sigma == 4:
+        all_chars = set("".join(raw_kmers))
+        if all_chars <= set("ACGT"):
+            alphabet = ["A", "C", "G", "T"]
+        elif all_chars <= set("0123"):
+            alphabet = ["0", "1", "2", "3"]
+        else:
+            raise ValueError(
+                f"UHS k-mers in {path} for sigma=4 must use a single alphabet (ACGT or 0123), got chars {sorted(all_chars)}"
+            )
+    else:
+        if sigma > 10:
+            raise ValueError(f"Unsupported UHS alphabet size sigma={sigma} (max 10 single-digit symbols)")
+        alphabet = [str(i) for i in range(sigma)]
+
+    alpha_set = set(alphabet)
+    for x in raw_kmers:
+        if len(x) != k or any(ch not in alpha_set for ch in x):
+            raise ValueError(f"Invalid k-mer {x!r} for sigma={sigma}, k={k}")
+
     uhs = set(raw_kmers)
     all_kmers = ["".join(p) for p in itertools.product(alphabet, repeat=k)]
     if not uhs.issubset(set(all_kmers)):
@@ -157,15 +430,19 @@ def verify_uhs(path: str) -> dict:
     if max_walk >= w:
         raise ValueError(f"Invalid UHS: uncovered walk of {max_walk} >= {w} vertices exists")
 
-    return {
+    res = {
         "valid": True,
         "sigma": sigma,
         "k": k,
         "w": w,
+        "kmer_length": k,
         "uhs_size": len(uhs),
         "density_fraction": f"{len(uhs)}/{len(all_kmers)}",
         "max_uncovered_walk": max_walk,
     }
+    if enforce_canonical_spec:
+        _validate_against_canonical_spec(path, "uhs", res)
+    return res
 
 
 def _check_induced_has_cycle_or_w_walk(sigma: int, k: int, w: int, verts: Sequence[int]) -> bool:
@@ -204,6 +481,9 @@ def _check_induced_has_cycle_or_w_walk(sigma: int, k: int, w: int, verts: Sequen
 
 def _check_subgraph_tau_milp(sigma: int, k: int, w: int, verts: Sequence[int], rhs: int) -> bool:
     """Independent HiGHS MILP proof that tau_w(B(sigma, k)[verts]) >= rhs (infeasible at <= rhs - 1)."""
+    vs = list(verts)
+    if w == 1:
+        return len(vs) >= rhs
     try:
         import numpy as np
         from scipy import sparse
@@ -215,7 +495,6 @@ def _check_subgraph_tau_milp(sigma: int, k: int, w: int, verts: Sequence[int], r
             "partial arithmetic-only check."
         ) from exc
 
-    vs = list(verts)
     m = len(vs)
     pos = {u: i for i, u in enumerate(vs)}
     n = sigma ** k
@@ -270,47 +549,78 @@ def _check_subgraph_tau_milp(sigma: int, k: int, w: int, verts: Sequence[int], r
     return int(res.status) == 2  # strict INFEASIBLE
 
 
-def verify_farkas_dual(path: str, check_milp: bool = True) -> dict:
+def verify_farkas_dual(
+    path: str,
+    check_milp: bool = True,
+    *,
+    enforce_canonical_spec: bool = True,
+) -> dict:
     with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
-    sigma = int(data["sigma"])
-    k = int(data["k"])
-    w = int(data["w"])
+        data = _require_dict(json.load(fh), path)
+    sigma = _require_int(data["sigma"], "sigma", min_value=2)
+    k = _require_int(data["k"], "k", min_value=1)
+    w = _require_int(data["w"], "w", min_value=1)
     n = sigma ** k
-    dc = data["dual_certificate"]
+    if "n" in data:
+        declared_n = _require_int(data["n"], "n", min_value=1)
+        if declared_n != n:
+            raise ValueError(f"Vertex count mismatch in {path}: n={declared_n} vs sigma**k={n}")
+
+    dc = _require_dict(data["dual_certificate"], "dual_certificate")
     support = dc["support"]
     if not isinstance(support, list) or len(support) == 0:
         raise ValueError(f"Empty Farkas dual support (0 support cuts) in {path}")
+    if "support_size" in dc:
+        declared_support_size = _require_int(dc["support_size"], "dual_certificate.support_size", min_value=1)
+        if declared_support_size != len(support):
+            raise ValueError(
+                f"Support size mismatch in {path}: support_size={declared_support_size} vs len(support)={len(support)}"
+            )
 
     load = [Fraction(0)] * n
     dual_sum = Fraction(0)
     rhs1_checked = 0
     rhs_ge2_checked = 0
     rhs_ge2_skipped = 0
-    for entry in support:
-        verts = [int(u) for u in entry["verts"]]
-        rhs = int(entry["rhs"])
-        lam = Fraction(entry["weight"])
-        if lam < 0:
-            raise ValueError("Negative Farkas multiplier")
-        if rhs < 1:
-            raise ValueError(f"Invalid cut rhs={rhs} (must be >= 1)")
+    for idx, entry in enumerate(support):
+        entry_dict = _require_dict(entry, f"dual_certificate.support[{idx}]")
+        raw_verts = entry_dict["verts"]
+        if not isinstance(raw_verts, list):
+            raise ValueError(
+                f"Expected list for support[{idx}].verts in {path}, got {type(raw_verts).__name__}"
+            )
+        verts = [
+            _require_int(u, f"support[{idx}].verts[{j}]", min_value=0)
+            for j, u in enumerate(raw_verts)
+        ]
+        rhs = _require_int(entry_dict["rhs"], f"support[{idx}].rhs", min_value=1)
+        raw_weight = entry_dict["weight"]
+        if isinstance(raw_weight, bool) or not isinstance(raw_weight, (str, int)):
+            raise ValueError(
+                f"Expected exact rational str or strict int for support[{idx}].weight, "
+                f"got {type(raw_weight).__name__} ({raw_weight!r})"
+            )
+        lam = Fraction(raw_weight)
+        if lam <= 0:
+            raise ValueError(f"Non-positive Farkas multiplier {lam} at support[{idx}]")
         if not verts:
-            raise ValueError("Empty vertex list inside subgraph cut")
+            raise ValueError(f"Empty vertex list inside subgraph cut at support[{idx}]")
         if len(verts) != len(set(verts)):
-            raise ValueError("Duplicate vertex inside subgraph cut")
+            raise ValueError(f"Duplicate vertex inside subgraph cut at support[{idx}]")
         for u in verts:
             if not (0 <= u < n):
-                raise ValueError(f"Vertex {u} out of range [0, {n})")
+                raise ValueError(f"Vertex {u} out of range [0, {n}) at support[{idx}]")
             load[u] += lam
         dual_sum += lam * rhs
         if rhs == 1:
             if not _check_induced_has_cycle_or_w_walk(sigma, k, w, verts):
-                raise ValueError(f"Invalid rhs=1 cut: {verts}")
+                raise ValueError(f"Invalid rhs=1 cut at support[{idx}]: {verts}")
             rhs1_checked += 1
         elif check_milp:
             if not _check_subgraph_tau_milp(sigma, k, w, verts, rhs):
-                raise ValueError(f"HiGHS MILP failed to certify tau_w(H) >= {rhs} for |H|={len(verts)}")
+                raise ValueError(
+                    f"HiGHS MILP failed to certify tau_w(H) >= {rhs} for |H|={len(verts)} at support[{idx}]"
+                )
             rhs_ge2_checked += 1
         else:
             rhs_ge2_skipped += 1
@@ -319,8 +629,13 @@ def verify_farkas_dual(path: str, check_milp: bool = True) -> dict:
     exact_lb = dual_sum - excess
     lb_str = f"{exact_lb.numerator}/{exact_lb.denominator}"
     int_lb = math.ceil(exact_lb)
-    if lb_str != dc["exact_rational_lb_str"] or int_lb != int(dc["exact_int_lb"]):
-        raise ValueError(f"Rational bound mismatch: computed {lb_str} (>={int_lb}), file claims {dc['exact_rational_lb_str']} (>={dc['exact_int_lb']})")
+    claimed_lb_str = _require_str(dc["exact_rational_lb_str"], "dual_certificate.exact_rational_lb_str")
+    claimed_int_lb = _require_int(dc["exact_int_lb"], "dual_certificate.exact_int_lb")
+    if lb_str != claimed_lb_str or int_lb != claimed_int_lb:
+        raise ValueError(
+            f"Rational bound mismatch: computed {lb_str} (>={int_lb}), "
+            f"file claims {claimed_lb_str} (>={claimed_int_lb})"
+        )
 
     cuts_verified = rhs1_checked + rhs_ge2_checked
     fully_verified = len(support) > 0 and rhs_ge2_skipped == 0 and cuts_verified == len(support)
@@ -330,7 +645,7 @@ def verify_farkas_dual(path: str, check_milp: bool = True) -> dict:
             f"(skipped={rhs_ge2_skipped})"
         )
 
-    return {
+    res = {
         "valid": fully_verified,
         "status": "FULL_VERIFIED" if fully_verified else "ARITHMETIC_ONLY_PARTIAL",
         "arithmetic_valid": True,
@@ -345,6 +660,9 @@ def verify_farkas_dual(path: str, check_milp: bool = True) -> dict:
         "rhs_ge2_milp_verified": rhs_ge2_checked,
         "rhs_ge2_skipped": rhs_ge2_skipped,
     }
+    if enforce_canonical_spec:
+        _validate_against_canonical_spec(path, "farkas", res, check_milp=check_milp)
+    return res
 
 
 def verify_all_bundled(cert_dir: str, check_milp: bool = True) -> None:
@@ -354,11 +672,7 @@ def verify_all_bundled(cert_dir: str, check_milp: bool = True) -> None:
             "Pass --cert-dir <dir> pointing to new_certificates/ containing all 18 bundled JSON certificates."
         )
 
-    required_files = (
-        list(EXPECTED_DNA_CERTIFICATES)
-        + list(EXPECTED_UHS_CERTIFICATES)
-        + sorted(EXPECTED_FARKAS_CERTIFICATES.keys())
-    )
+    required_files = sorted(EXPECTED_CERTIFICATE_SPECS.keys())
     missing = [name for name in required_files if not os.path.isfile(os.path.join(cert_dir, name))]
     if missing:
         raise RuntimeError(
@@ -368,26 +682,54 @@ def verify_all_bundled(cert_dir: str, check_milp: bool = True) -> None:
 
     print(f"=== Verifying Bundled Certificates in {cert_dir} ===")
     uhs_paths = sorted(
-        set(glob.glob(os.path.join(cert_dir, "uhs_*.json")) + glob.glob(os.path.join(cert_dir, "exact_*.json")))
+        set(
+            [os.path.join(cert_dir, name) for name in EXPECTED_UHS_CERTIFICATES]
+            + glob.glob(os.path.join(cert_dir, "uhs_*.json"))
+            + glob.glob(os.path.join(cert_dir, "exact_*.json"))
+        )
     )
     n_uhs = 0
+    seen_uhs: Set[str] = set()
     for p in uhs_paths:
-        res = verify_uhs(p)
-        if not res.get("valid"):
+        base = os.path.basename(p)
+        res = verify_uhs(p, enforce_canonical_spec=True)
+        if res.get("valid") is not True:
             raise ValueError(f"UHS verification did not return valid=True for {p}")
+        _validate_against_canonical_spec(p, "uhs", res)
+        seen_uhs.add(base)
         n_uhs += 1
-        print(f"  [PASS UHS]    {os.path.basename(p):24s} ({res['sigma']},{res['k']},{res['w']:>3d}) |U|={res['uhs_size']:>4d} ({res['density_fraction']:>10s}) mw={res['max_uncovered_walk']}")
+        print(
+            f"  [PASS UHS]    {base:24s} ({res['sigma']},{res['k']},{res['w']:>3d}) "
+            f"|U|={res['uhs_size']:>4d} ({res['density_fraction']:>10s}) mw={res['max_uncovered_walk']}"
+        )
 
-    dna_paths = sorted(glob.glob(os.path.join(cert_dir, "dna_witness_*.json")))
+    dna_paths = sorted(
+        set(
+            [os.path.join(cert_dir, name) for name in EXPECTED_DNA_CERTIFICATES]
+            + glob.glob(os.path.join(cert_dir, "dna_witness_*.json"))
+        )
+    )
     n_dna = 0
+    seen_dna: Set[str] = set()
     for p in dna_paths:
-        res = verify_deletion_code(p)
-        if not res.get("valid"):
+        base = os.path.basename(p)
+        res = verify_deletion_code(p, enforce_canonical_spec=True)
+        if res.get("valid") is not True:
             raise ValueError(f"DNA codebook verification did not return valid=True for {p}")
+        _validate_against_canonical_spec(p, "deletion_code", res)
+        seen_dna.add(base)
         n_dna += 1
-        print(f"  [PASS DNA]    {os.path.basename(p):24s} n={res['n']} t={res['t']} |C|={res['codebook_size']:>4d} red={res['redundancy_quaternary']:.4f}")
+        print(
+            f"  [PASS DNA]    {base:24s} n={res['n']} t={res['t']} "
+            f"|C|={res['codebook_size']:>4d} red={res['redundancy_quaternary']:.4f}"
+        )
 
-    farkas_paths = sorted(glob.glob(os.path.join(cert_dir, "farkas_*.json")))
+    farkas_paths = sorted(
+        set(
+            [os.path.join(cert_dir, name) for name in sorted(EXPECTED_FARKAS_CERTIFICATES.keys())]
+            + glob.glob(os.path.join(cert_dir, "farkas_*.json"))
+        )
+    )
     n_dual = 0
     total_cuts = 0
     total_rhs1 = 0
@@ -397,24 +739,9 @@ def verify_all_bundled(cert_dir: str, check_milp: bool = True) -> None:
     seen_farkas: Set[str] = set()
     for p in farkas_paths:
         base = os.path.basename(p)
-        res = verify_farkas_dual(p, check_milp=check_milp)
+        res = verify_farkas_dual(p, check_milp=check_milp, enforce_canonical_spec=True)
+        _validate_against_canonical_spec(p, "farkas", res, check_milp=check_milp)
         seen_farkas.add(base)
-        if base in EXPECTED_FARKAS_CERTIFICATES:
-            spec = EXPECTED_FARKAS_CERTIFICATES[base]
-            if res["support_size"] != spec["support_size"]:
-                raise ValueError(f"{base}: expected {spec['support_size']} support cuts, got {res['support_size']}")
-            if res["exact_rational_lb"] != spec["exact_rational_lb"] or res["exact_int_lb"] != spec["exact_int_lb"]:
-                raise ValueError(
-                    f"{base}: expected LB {spec['exact_rational_lb']} (int>={spec['exact_int_lb']}), "
-                    f"got {res['exact_rational_lb']} (int>={res['exact_int_lb']})"
-                )
-            if res["rhs1_verified"] != spec["rhs1"]:
-                raise ValueError(f"{base}: expected {spec['rhs1']} rhs=1 graph checks, got {res['rhs1_verified']}")
-            if check_milp and (res["rhs_ge2_milp_verified"] != spec["rhs_ge2"] or not res["valid"]):
-                raise ValueError(
-                    f"{base}: expected {spec['rhs_ge2']} rhs>=2 HiGHS MILP checks, "
-                    f"got {res['rhs_ge2_milp_verified']} (valid={res['valid']})"
-                )
         n_dual += 1
         total_cuts += res["support_size"]
         total_rhs1 += res["rhs1_verified"]
@@ -428,12 +755,21 @@ def verify_all_bundled(cert_dir: str, check_milp: bool = True) -> None:
             f"rhs1={res['rhs1_verified']}, rhs>=2_milp={res['rhs_ge2_milp_verified']}, skipped={res['rhs_ge2_skipped']})"
         )
 
-    if n_dna < len(EXPECTED_DNA_CERTIFICATES):
-        raise RuntimeError(f"verified only {n_dna} DNA codebooks (expected >= {len(EXPECTED_DNA_CERTIFICATES)})")
-    if n_uhs < len(EXPECTED_UHS_CERTIFICATES):
-        raise RuntimeError(f"verified only {n_uhs} UHS witnesses (expected >= {len(EXPECTED_UHS_CERTIFICATES)})")
+    if n_dna < len(EXPECTED_DNA_CERTIFICATES) or not set(EXPECTED_DNA_CERTIFICATES).issubset(seen_dna):
+        raise RuntimeError(
+            f"verified only {n_dna} DNA codebooks (expected all {len(EXPECTED_DNA_CERTIFICATES)}: "
+            f"{sorted(EXPECTED_DNA_CERTIFICATES)})"
+        )
+    if n_uhs < len(EXPECTED_UHS_CERTIFICATES) or not set(EXPECTED_UHS_CERTIFICATES).issubset(seen_uhs):
+        raise RuntimeError(
+            f"verified only {n_uhs} UHS witnesses (expected all {len(EXPECTED_UHS_CERTIFICATES)}: "
+            f"{sorted(EXPECTED_UHS_CERTIFICATES)})"
+        )
     if n_dual < len(EXPECTED_FARKAS_CERTIFICATES) or not set(EXPECTED_FARKAS_CERTIFICATES).issubset(seen_farkas):
-        raise RuntimeError(f"verified only {n_dual} Farkas duals (expected {sorted(EXPECTED_FARKAS_CERTIFICATES)})")
+        raise RuntimeError(
+            f"verified only {n_dual} Farkas duals (expected all {len(EXPECTED_FARKAS_CERTIFICATES)}: "
+            f"{sorted(EXPECTED_FARKAS_CERTIFICATES)})"
+        )
     if total_cuts < EXPECTED_TOTAL_SUPPORT_CUTS:
         raise RuntimeError(
             f"verified only {total_cuts} total support cuts (expected >= {EXPECTED_TOTAL_SUPPORT_CUTS})"
@@ -502,7 +838,15 @@ def main() -> None:
             if not args.path:
                 raise ValueError("mode 'farkas' requires a JSON certificate path")
             print(json.dumps(verify_farkas_dual(args.path, check_milp=check_milp), indent=2))
-    except (FileNotFoundError, ValueError, RuntimeError, KeyError, json.JSONDecodeError) as exc:
+    except (
+        FileNotFoundError,
+        ValueError,
+        RuntimeError,
+        KeyError,
+        TypeError,
+        ZeroDivisionError,
+        json.JSONDecodeError,
+    ) as exc:
         msg = str(exc)
         if not msg.startswith("FAIL:"):
             msg = f"FAIL: {msg}"
