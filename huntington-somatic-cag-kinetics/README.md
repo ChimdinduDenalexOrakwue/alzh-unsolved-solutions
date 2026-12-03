@@ -1,59 +1,84 @@
-# `huntington-somatic-cag-kinetics`: Joint Identifiability, Aliasing, and Statistical Conditioning of Somatic CAG Expansion & Neuronal Loss
+# Huntington's Disease Somatic CAG Expansion Kinetics (`huntington-somatic-cag-kinetics`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708716.svg)](https://doi.org/10.5281/zenodo.24708716)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708715.svg)](https://doi.org/10.5281/zenodo.24708715)
+[![Lean 4](https://img.shields.io/badge/Lean%204-36%20theorems%20%7C%200%20sorry-007A5E)](./lean/HuntingtonCAG.lean)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
-- **Preprint (21 pp, PDF + LaTeX source + ancillary Lean 4 & verification bundle):** [`https://doi.org/10.5281/zenodo.24708716`](https://doi.org/10.5281/zenodo.24708716) ([Zenodo Record 24708716](https://zenodo.org/records/24708716))
-- **Target Problem:** [`alzh.ai/unsolved/huntington-somatic-cag-kinetics`](https://alzh.ai/unsolved/huntington-somatic-cag-kinetics)
-- **Lean 4 Formalization (5,360 lines, 36 axiom-checked theorems, `0 sorry`):** [`lean/HuntingtonCAG.lean`](./lean/HuntingtonCAG.lean) · [`lean/README.md`](./lean/README.md)
-- **Analytical Monograph & 100-Digit Verification Suite:** [`analytical/PROOF.md`](./analytical/PROOF.md) · [`analytical/verify_proof.py`](./analytical/verify_proof.py)
+## The Problem in Plain English
+
+Huntington's disease comes from a three-letter DNA "stutter" (`CAG`) inside the `HTT` gene. Over decades, that stutter grows longer inside vulnerable brain cells. Once a brain cell passes about **150 repeats**, it dies quickly.
+
+Doctors cannot take brain samples from living people over time. They can only measure repeat lengths once, in brain tissue donated after death. That raises a key question. From frozen autopsy snapshots, can we separate **how fast repeats grow** (`λ_k`) from **how fast neurons die** (`μ_k`)?
+
+Our math gives a clear answer — and reveals two big surprises:
+
+1. **The Huntington's Cohort Paradox:** One autopsy snapshot is never enough once any cells die. Even a full multi-patient autopsy cohort where people with longer inherited stutters die younger has a built-in blind spot. Different mixes of growth speed and cell death rate produce the **exact same autopsy snapshots** and survival counts across every group.
+2. **A ~10-million-fold sample wall above 150 repeats:** We prove the exact design that breaks the blind spot. Sample the same inherited repeat length at two different ages, plus one survival count. Even then, cells speed past 150 repeats so fast that the timing gap shrinks to **5.7 hours** at 150 CAG. Single-repeat snapshots thus need roughly **10 million times more neurons** (`~9×10⁶–1.7×10⁷×`: `1.61×10⁹` vs. `1.80×10²` per age) than tracking cells over time. Smooth or parametric models are needed above the toxic cutoff.
+
+All **36 core theorems** are checked by computer in **5,360 lines of Lean 4** (`v4.33.1`) with **zero unproven gaps (zero `sorry`)** and standard axioms only. All numerical scripts and cohort checks use **simulated illustrative cohorts (no new patient data)**.
 
 ---
 
-## Overview
+## Four Core Results (Machine-Checked in Lean 4)
 
-We establish a complete mathematical and statistical theory for reconstructing length-dependent somatic repeat expansion rates ($\lambda_k > 0$) and neuronal death hazards ($\mu_k \ge 0$) in pure birth-with-killing continuous-time Markov chains (CTMCs) from cross-sectional post-mortem snapshots $(k_0, T)$ comprising conditioned survivor repeat distributions $p_{k_0,T}(k)$ and surviving cell fractions $S_{k_0}(T)$:
-
-1. **Single-Snapshot Dichotomy (Theorem 1):** From one full snapshot $(p_{k_0,T}, S_{k_0}(T))$, non-explosive kinetics are uniquely identifiable if and only if $S_{k_0}(T) = 1$ ($\mu_k \equiv 0$). Whenever $S_{k_0}(T) < 1$, a universal 1-parameter continuous family of distinct non-explosive models matches $(p_{k_0,T}, S_{k_0}(T))$ identically.
-2. **Two-Age Global Uniqueness & Exact Shift Gauge (Theorem 2):** Observing any single inherited allele $k_0$ at two distinct donor ages $0 < T_1 < T_2$ uniquely identifies all expansion rates $(\lambda_k)_{k \ge k_0}$ and all relative death hazards $(\mu_k - \mu_{k_0})_{k \ge k_0}$ from conditioned histograms alone (zero survival counts). Adding any single absolute survival fraction $S_{k_1}(T_3)$ renders the forward map globally injective across all models (including confluent $\gamma_i = \gamma_j$ and $\mu_k = 0$) via a constructive 1D-bisection inversion algorithm.
-3. **Multi-Allele Classification & The Huntington's Cohort Paradox (Theorem 3 & Corollary 3.1):** A 2-snapshot full-observation design $\{(k_0, T_1), (k_1, T_2)\}$ ($k_0 \le k_1$) is globally injective on non-explosive models **if and only if** $(k_1 = k_0 \text{ with } T_1 \neq T_2)$ or $(k_1 = k_0 + 1 \text{ with } T_1 \le T_2)$. Every clinical autopsy cohort with increasing inherited alleles $a_1 < \dots < a_r$ and strictly decreasing ages of death $T_1 > \dots > T_r > 0$ fails global injectivity, admitting explicit non-explosive aliases matching both $p_{a_j, T_j}$ and $S_{a_j}(T_j)$ across all $r$ cohorts.
-4. **Residence-Time Conditioning & Loewner Data Processing Inequality (Theorems 4–5):** The two-age forward map is block lower-triangular with exact $2 \times 2$ log-Jacobian determinant $-\Delta m_k = -(m_k(T_2) - m_k(T_1)) < 0$. In the accelerating-expansion / threshold-toxicity regime, $\Delta m_k = O(\gamma_k^{-2})$ collapses to $5.7$ hours at $k = 150$ CAG on a calibrated Handsaker-2025 striatal MSN model, inflating single-repeat local snapshot sample complexity by $\sim 9\times 10^6\text{–}1.7\times 10^7\times$ over continuous-time longitudinal path bounds.
+| Result | Plain-English Meaning | Exact Scope & Key Numbers |
+|---|---|---|
+| **Theorem 1: Single-Snapshot Split** | One autopsy snapshot pins down growth rates only if zero cells died (`S = 1`). Once any neuron dies (`S < 1`), an infinite family of distinct models fits the snapshot identically. | Exact `S = 1` rigidity (`theorem1a`) + continuous 1-parameter alias family (`theorem1b`, `theorem1c`). |
+| **Theorem 2: Two-Age Recovery** | Measuring one inherited allele at two different ages recovers all growth speeds `λ_k` and relative death rates `μ_k − μ_{k0}` with zero survival counts. Adding one survival fraction pins down every rate uniquely. | Globally injective across confluent exit rates (`γ_i = γ_j`) and zero-death states via 1D bisection (`theorem2a`–`2c`). |
+| **Theorem 3 & Corollary 3.1: Cohort Paradox** | A 2-snapshot design works **if and only if** it uses one allele at two ages, or adjacent alleles (`k_0`, `k_0 + 1`) with non-decreasing ages. Any clinical cohort with rising alleles and falling ages of death fails uniqueness. | Exact `↔` classification (`corollary3_1`) + explicit non-explosive alias construction for every cohort size `r ≥ 1` (`theorem3b1`). |
+| **Theorems 4–5: Sample-Size Wall** | The two-age map has exact `2 × 2` log-Jacobian `-(m_k(T_2) − m_k(T_1))`. At high exit rates, that gap shrinks as `O(γ_k⁻²)` and forces huge neuron counts for unsmoothed single-repeat estimates. | `Δm_k = 5.7 h` at `k = 150` CAG on a calibrated Handsaker-2025 MSN model (`1.61×10⁹` vs. `1.80×10²` neurons/age; `~9×10⁶–1.7×10⁷×`). |
 
 ---
 
-## Directory Layout & Local Reproduction
+## Verify Everything Locally
 
-```text
-huntington-somatic-cag-kinetics/
-├── README.md                  # This overview and citation guide
-├── lean/
-│   ├── HuntingtonCAG.lean     # 5,360-line Lean 4 + Mathlib v4.33.1 formalization (36 theorems)
-│   ├── README.md              # Theorem-by-theorem index with line numbers
-│   ├── lakefile.toml          # Lake build configuration
-│   └── lean-toolchain         # leanprover/lean4:v4.33.1
-└── analytical/
-    ├── PROOF.md               # Complete self-contained analytical monograph
-    └── verify_proof.py        # 60–100-digit mpmath symbolic & numerical verification suite
-```
+Run these commands from `huntington-somatic-cag-kinetics/`:
 
 ```bash
-# 1. Machine-checked Lean 4 verification (0 sorry, standard axioms only)
+# 1. Machine-verify all 36 theorems in Lean 4 (v4.33.1, 0 sorry, standard axioms only)
 cd lean
 lake exe cache get
 lake build
 
-# 2. 60–100-digit mpmath analytical & numerical verification suite
+# 2. Run the 60-to-100-digit mpmath analytical & simulated-cohort verification suite
 cd ../analytical
 python3 verify_proof.py
 ```
 
 ---
 
-## Citation
+## Technical Details & Citation
 
-If you use the proofs, Lean 4 formalization, or verification code in this directory, please cite the Zenodo preprint:
+<details>
+<summary><strong>Directory Layout, Scope Notes &amp; Links</strong></summary>
+
+- **Preprint (Concept DOI — Always Latest):** [`https://doi.org/10.5281/zenodo.24708715`](https://doi.org/10.5281/zenodo.24708715).
+- **Lean 4 Theorem Index (Line-by-Line):** [`lean/README.md`](./lean/README.md) · [`lean/HuntingtonCAG.lean`](./lean/HuntingtonCAG.lean).
+- **Analytical Monograph & Script:** [`analytical/PROOF.md`](./analytical/PROOF.md) · [`analytical/verify_proof.py`](./analytical/verify_proof.py).
+- **Target Problem:** [`alzh.ai/unsolved/huntington-somatic-cag-kinetics`](https://alzh.ai/unsolved/huntington-somatic-cag-kinetics).
+
+**Scope note:** The theorems model birth-with-killing Markov chains (`λ_k > 0`, `μ_k ≥ 0`) measured at autopsy snapshots. Studying repeat shrink events or live tracking needs direct time-series data. All cohort plots and script tests use **simulated illustrative cohorts** at example alleles and ages (no new patient data).
+
+```text
+huntington-somatic-cag-kinetics/
+├── README.md                  # Plain-English guide & reproduction commands
+├── lean/
+│   ├── HuntingtonCAG.lean     # 5,360-line Lean 4 + Mathlib v4.33.1 proof file (36 theorems, 0 sorry)
+│   ├── README.md              # Theorem-by-theorem index with exact line links
+│   ├── lakefile.toml          # Lake build config
+│   └── lean-toolchain         # leanprover/lean4:v4.33.1
+└── analytical/
+    ├── PROOF.md               # Self-contained analytical monograph
+    └── verify_proof.py        # 60–100-digit mpmath symbolic & simulated-cohort verifier
+```
+
+</details>
+
+<details>
+<summary><strong>BibTeX Citation (Concept DOI)</strong></summary>
 
 ```bibtex
-@misc{orakwue_2026_24708716,
+@misc{orakwue_2026_huntington,
   author       = {Orakwue, Chimdindu Denalex},
   title        = {Joint Identifiability, Aliasing, and Statistical
                   Conditioning of Accelerating Somatic CAG Expansion
@@ -62,8 +87,11 @@ If you use the proofs, Lean 4 formalization, or verification code in this direct
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {1.0},
-  doi          = {10.5281/zenodo.24708716},
-  url          = {https://doi.org/10.5281/zenodo.24708716}
+  doi          = {10.5281/zenodo.24708715},
+  url          = {https://doi.org/10.5281/zenodo.24708715}
 }
 ```
+
+</details>
+
+**Author:** Chimdindu Denalex Orakwue ([ORCID: 0009-0003-9851-042X](https://orcid.org/0009-0003-9851-042X)) · **License:** [MIT License](../LICENSE).

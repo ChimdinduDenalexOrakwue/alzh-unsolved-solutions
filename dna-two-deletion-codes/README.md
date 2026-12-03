@@ -1,47 +1,38 @@
-# `dna-two-deletion-codes`: Machine-Checkable Semidefinite Upper Bounds & Constructive Records for DNA Two-Deletion-Correcting Codes
+# DNA Two-Deletion Codes (`dna-two-deletion-codes`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711885.svg)](https://doi.org/10.5281/zenodo.24711885)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711884.svg)](https://doi.org/10.5281/zenodo.24711884)
+[![Release](https://img.shields.io/badge/release-v0.2.0--comb--certificates-007A5E)](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
-- **Preprint (Version 2.0, 20 pp, PDF + LaTeX source & ancillary verification bundle):** [`https://doi.org/10.5281/zenodo.24711885`](https://doi.org/10.5281/zenodo.24711885) ([Zenodo Record 24711885](https://zenodo.org/records/24711885))
-- **Replayable Binary Certificate Archive (all 129 Case-B `float64` dual factors + Case-A / $n=7$ `.npz` + SHA-256 manifest):** [GitHub Release `v0.2.0-comb-certificates`](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates)
-- **Target Problem:** [`alzh.ai/unsolved/dna-two-deletion-codes`](https://alzh.ai/unsolved/dna-two-deletion-codes)
-- **Complete Quantitative & Proof Report:** [`RESULTS.md`](./RESULTS.md)
-- **Companion Combinatorial Preprint Directory:** [`uhs-universal-hitting-sets/`](../uhs-universal-hitting-sets/)
+## What Problem This Solves (In Plain English)
 
----
+DNA can pack huge digital libraries into a drop of liquid and keep them safe for millennia. Yet writing and reading DNA often drops letters (`A`, `C`, `G`, `T`) by mistake. When two letters vanish, every letter after them shifts left and breaks standard error codes.
 
-## Overview
+A **two-deletion DNA code** fixes this by picking a safe set of strands (a codebook). No two strands in the set can match after losing any two letters. Finding the largest codebook of length `n` — written `D₄(n, 2)` — is a classic open math puzzle.
 
-This directory contains independently replayable semidefinite upper bounds (with conservative IEEE-754 Higham forward-error roundoff envelopes) and verified constructive codebooks for quaternary two-deletion-correcting codes $D_4(n, 2)$ over $\Sigma_4 = \{A, C, G, T\}$ ($n = 5, 6, 7, 8, 9, 10$):
-
-1. **Theorem 1 ($D_4(6, 2) \le 30$, narrowing `[28, 31]` $\to$ `[28, 30]`):** Exhaustive $2^{12} = 4{,}096$ branching over the 12-vertex $S_4 \times C_2$-invariant independent set $O_1 = \{a^3 b^3 : a \neq b\}$ on the lossless core graph $G_6^{\text{core}}$ ($|V| = 3{,}216$):
-   - **Case A ($m \in \{0, 1, 2, 3\}$, 299 subsets):** 10-block real-orthogonal $S_4 \times C_2$ SDP certificates with $2{,}806$ verified 4-mer clique valid inequalities (`sdp_cert_n6_m{0..3}.npz`, canonicalized in a deterministic BLAS-independent Gram–Schmidt irrep basis) certify $\le 30.96019680 < 31$ with conservative Higham forward-error margin $\delta / \varepsilon_{\mathrm{PD}} \ge 5{,}178\times$ (dimension-scaled residual margin $\ge 27{,}461\times$).
-   - **Case B ($m \in \{4, \dots, 12\}$, 3,797 subsets across 129 canonical classes):** All 129 replayable `float64` dual factor matrices (`cert_m*_mask*.npy`, 729 MB raw, archived in [`v0.2.0-comb-certificates`](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates) as `case_b_129_dual_factors.tar.gz` with `SHA256SUMS.txt`) independently pass **both** conservative forward-error Cholesky–Gershgorin replay ($\delta / \varepsilon_{\mathrm{PD}} \ge 56\times$, dimension-scaled $\ge 724\times$, worst bound $30.95932224 < 31$) **and** zero-shift direct exact Gram-factor replay ($S_{\mathrm{exact}} = F_S F_S^T \succeq 0$, worst bound $30.95932184 < 31$) in `verify_n6_le30.py` (`0/129` failures).
-2. **Theorem 2 ($D_4(7, 2) \le 86$, tightening $\le 87 \to \le 86$):** Canonical BLAS-independent 10-block real-orthogonal $S_4 \times C_2$ Schrijver $\vartheta'(G_7^{\text{core}})$ dual certificate on $G_7^{\text{core}}$ ($|V| = 15{,}084$, `sdp_cert_n7_theta.npz`), verified via `verify_n7_le86.py` with full all-entry $S_4 \times C_2$ basis-equivariance checks, matrix-multiplication reconstruction error, and conservative Higham forward-error Cholesky verification ($\delta / \varepsilon_{\mathrm{PD}} = 232\times$, dimension-scaled $1{,}778\times$ on Accelerate / $2{,}890\times$ on OpenBLAS; rigorous upper bound $86.60176600 < 87$, nominal $86.60176509$).
-3. **Verified Constructive Codebook Records (`witness_n5.json`–`witness_n10.json`):**
-   - $D_4(5, 2) = 12$ (exact), $D_4(6, 2) \ge 28$, $D_4(7, 2) \ge 64$ (minimal 5-mer footprint `628/1,020` via `TWIST4`),
-   - **$D_4(8, 2) \ge 162$** (strictly beating prior `160` via `D4_diag2` $\to$ unrestricted `ID` relaxation),
-   - **$D_4(9, 2) \ge 436$** (unrestricted hypergraph LP $\le 775.44 \implies D_4(9,2) \le 775$) and **$D_4(10, 2) \ge 1{,}148$** (first verified constructive records).
+This folder provides **checkable math proofs** that shrink the best known upper limits for `n = 6` and `n = 7`. It also includes new verified codebooks for lengths `5` through `10`.
 
 ---
 
-## Directory Layout & Local Verification
+## Key Verified Results
 
-```text
-dna-two-deletion-codes/
-├── README.md                      # This overview and citation guide
-├── RESULTS.md                     # Complete proof methodology, tables & solver notes
-├── verify_n6_le30.py              # Forward-error Cholesky + Gram-factor verifier for all 133 n=6 certs
-├── verify_n7_le86.py              # Forward-error Cholesky + equivariance verifier for D_4(7,2) <= 86
-├── prove_n6_le30.cpp              # Self-contained C++20 LAPACK prover & .npy dual-factor exporter (129 classes)
-├── sdp_cert_n6_m{0..3}.npz        # Canonical 10-block S_4 x C_2 dual SDP certificates (m = 0..3)
-├── sdp_cert_n7_theta.npz          # Canonical 10-block S_4 x C_2 Schrijver theta' certificate (n = 7)
-├── proof_n6_m*.json               # Certified residual Schrijver theta' transcripts + forward-error stats
-└── witness_n{5..10}.json          # Constructive codebooks verified by alzh.ai/unsolved/verify.py
-```
+| Length `n` | Proven Upper Limit | Verified Codebook Size | Notes & Artifacts |
+|---:|---|---|---|
+| `n = 5` | `12` (exact) | **`12`** | [`witness_n5.json`](./witness_n5.json) |
+| `n = 6` | **`D₄(6, 2) ≤ 30`** *(narrowed `[28, 31] → [28, 30]`)* | **`28`** | **`133/133` SDP proofs** (`4` Case-A + `129` Case-B; worst bound `30.9602 < 31`; [`verify_n6_le30.py`](./verify_n6_le30.py)) |
+| `n = 7` | **`D₄(7, 2) ≤ 86`** *(tightened `≤ 87 → ≤ 86`)* | **`64`** | Canonical 10-block SDP proof (`86.6018 < 87`; [`sdp_cert_n7_theta.npz`](./sdp_cert_n7_theta.npz), [`verify_n7_le86.py`](./verify_n7_le86.py)) |
+| `n = 8` | — | **`≥ 162`** *(new record, beating `160`)* | [`witness_n8.json`](./witness_n8.json) |
+| `n = 9` | `≤ 775` *(LP `775.44`)* | **`≥ 436`** *(new record)* | [`witness_n9.json`](./witness_n9.json) |
+| `n = 10` | — | **`≥ 1,148`** *(new record)* | [`witness_n10.json`](./witness_n10.json) |
+
+---
+
+## Verify Everything Locally
+
+Run these commands from `dna-two-deletion-codes/`:
 
 ```bash
-# 1. Verify all 6 constructive witnesses with the official alzh.ai verifier
+# 1. Verify all 6 constructive codebooks (n = 5..10) with the official alzh.ai verifier
 curl -fsSL https://alzh.ai/unsolved/verify.py -o verify.py
 for n in 5 6 7 8 9 10; do
   python3 verify.py deletion_code witness_n${n}.json
@@ -51,21 +42,48 @@ done
 curl -fsSL https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/download/v0.2.0-comb-certificates/case_b_129_dual_factors.tar.gz -o case_b_129_dual_factors.tar.gz
 tar -xzf case_b_129_dual_factors.tar.gz
 
-# 3. Full matrix/Cholesky + Gram-factor forward-error replay of Theorem 1: D_4(6, 2) <= 30 (all 133 certs, ~11s)
+# 3. Replay Theorem 1: D_4(6, 2) <= 30 across all 133/133 SDP certificates (~11s)
 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python3 verify_n6_le30.py --case-b-dir case_b_certs --workers 4
 
-# 4. Full forward-error Cholesky + basis-equivariance replay of Theorem 2: D_4(7, 2) <= 86 (~12s)
+# 4. Replay Theorem 2: D_4(7, 2) <= 86 with Cholesky & basis-equivariance checks (~12s)
 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python3 verify_n7_le86.py
 ```
 
 ---
 
-## Citation
+## Technical Details & Citation
 
-If you use these semidefinite certificates, verification scripts, or DNA two-deletion code witnesses, please cite the Zenodo preprint:
+<details>
+<summary><strong>Proof Structure, Forward-Error Margins &amp; Directory Map</strong></summary>
+
+- **Preprint (Concept DOI — Always Latest):** [`https://doi.org/10.5281/zenodo.24711884`](https://doi.org/10.5281/zenodo.24711884).
+- **Certificate Archive Release:** [GitHub Release `v0.2.0-comb-certificates`](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates).
+- **Companion UHS Folder & Full Report:** [`../uhs-universal-hitting-sets/`](../uhs-universal-hitting-sets/) · [`RESULTS.md`](./RESULTS.md) · [`alzh.ai/unsolved/dna-two-deletion-codes`](https://alzh.ai/unsolved/dna-two-deletion-codes).
+
+**How Theorem 1 (`D₄(6, 2) ≤ 30`) works:** First, we trim the conflict graph cleanly from `4,096` to `3,216` core nodes. Next, we branch over all `2¹² = 4,096` subsets of the 12-node orbit `O₁ = {a³b³ : a ≠ b}`. Case A (`m ≤ 3`, 299 subsets) uses four 10-block `S₄ × C₂` SDP proofs with `2,806` 4-mer cuts (`≤ 30.96019680 < 31`; Higham margin `≥ 5,178×`). Case B (`m ≥ 4`, 129 orbit classes) uses `129` saved `float64` factor matrices. Every Case-B matrix passes both Cholesky–Gershgorin replay (`≥ 56×` margin; worst bound `30.95932224`) and exact Gram-factor replay (`30.95932184`).
+
+**How Theorem 2 (`D₄(7, 2) ≤ 86`) works:** On the `15,084`-node core graph, one canonical 10-block `S₄ × C₂` Schrijver `ϑ'` proof passes full equivariance and Higham Cholesky checks (`δ / ε_PD = 232×`; dimension-scaled `1,778×` on Accelerate and `2,890×` on OpenBLAS). That certifies `86.60176600 < 87`.
+
+```text
+dna-two-deletion-codes/
+├── README.md                      # Plain-English overview & replay commands
+├── RESULTS.md                     # Full proof tables & solver notes
+├── verify_n6_le30.py              # Forward-error Cholesky + Gram verifier for all 133/133 n=6 certs
+├── verify_n7_le86.py              # Forward-error Cholesky + equivariance verifier for D_4(7,2) <= 86
+├── prove_n6_le30.cpp              # C++20 LAPACK prover & Case-B dual-factor exporter (129 classes)
+├── sdp_cert_n6_m{0..3}.npz        # Canonical 10-block S_4 x C_2 SDP certificates (m = 0..3)
+├── sdp_cert_n7_theta.npz          # Canonical 10-block S_4 x C_2 Schrijver theta' certificate (n = 7)
+├── proof_n6_m*.json               # Case-B transcripts & forward-error stats
+└── witness_n{5..10}.json          # Verified constructive codebooks (n = 5..10)
+```
+
+</details>
+
+<details>
+<summary><strong>BibTeX Citation (Concept DOI)</strong></summary>
 
 ```bibtex
-@misc{orakwue_2026_24711885,
+@misc{orakwue_2026_combinatorial,
   author       = {Orakwue, Chimdindu Denalex},
   title        = {Machine-Checkable Dual Bounds and Constructive
                   Records for DNA Two-Deletion Codes and Universal
@@ -73,8 +91,11 @@ If you use these semidefinite certificates, verification scripts, or DNA two-del
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {2.0},
-  doi          = {10.5281/zenodo.24711885},
-  url          = {https://doi.org/10.5281/zenodo.24711885}
+  doi          = {10.5281/zenodo.24711884},
+  url          = {https://doi.org/10.5281/zenodo.24711884}
 }
 ```
+
+</details>
+
+**Author:** Chimdindu Denalex Orakwue ([ORCID: 0009-0003-9851-042X](https://orcid.org/0009-0003-9851-042X)) · **License:** [MIT License](../LICENSE).

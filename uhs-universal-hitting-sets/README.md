@@ -1,74 +1,85 @@
-# `uhs-universal-hitting-sets`: Certified Exact Optima, Rational Farkas Dual Lower Bounds & Constructive Records for Universal $k$-mer Hitting Sets
+# Universal Hitting Sets (`uhs-universal-hitting-sets`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711885.svg)](https://doi.org/10.5281/zenodo.24711885)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711884.svg)](https://doi.org/10.5281/zenodo.24711884)
+[![Release](https://img.shields.io/badge/release-v0.2.0--comb--certificates-007A5E)](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
-- **Preprint (Version 2.0, 20 pp, PDF + LaTeX source & ancillary verification bundle):** [`https://doi.org/10.5281/zenodo.24711885`](https://doi.org/10.5281/zenodo.24711885) ([Zenodo Record 24711885](https://zenodo.org/records/24711885))
-- **Versioned Certificate & Replay Script Release:** [GitHub Release `v0.2.0-comb-certificates`](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates)
-- **Target Problem:** [`alzh.ai/unsolved/uhs-universal-hitting-sets`](https://alzh.ai/unsolved/uhs-universal-hitting-sets)
-- **Complete Quantitative & Proof Report:** [`RESULTS.md`](./RESULTS.md)
-- **Companion Combinatorial Preprint Directory:** [`dna-two-deletion-codes/`](../dna-two-deletion-codes/)
+## What Problem This Solves (In Plain English)
 
----
+Modern DNA search engines scan genomes billions of letters long. To stay fast, they index DNA using small sets of short anchor words (`k`-mers) called **Universal Hitting Sets (UHS)**. Think of an anchor set like highway exit signs. Every DNA stretch of a chosen window length must pass at least one anchor word.
 
-## Overview
+A smaller anchor set means smaller genome indexes and faster searches. Finding the smallest possible set is a hard math puzzle on de Bruijn graphs `B(σ, k)`. Fast heuristic search can build good marker sets, yet heuristics alone can never prove that no smaller set exists.
 
-This directory contains certified exact global optima, exact `fractions.Fraction` Farkas dual lower-bound certificates, standalone exact MILP replay drivers, and new constructive witness records for Universal $k$-mer Hitting Sets (UHS) in binary and DNA de Bruijn graphs $B(\sigma, k)$:
-
-1. **Certified Exact Global Optima (10 Non-Mykkeltveit Exact Optima Without Symmetry Breaking + 6 Infinite Mykkeltveit Families):**
-   - **DNA $B(4, 4)$ (`|V| = 256`, `Myk = 70`):** Certified **`|U*(4, 4, 2)| = 159`** (Stage-1 odd-cycle LP $130.00 \to 156.00$ across 44 rounds, archived exact Farkas dual $\lceil 6239/40 \rceil = 156$, Stage-2 exact HiGHS MILP without symmetry breaking closing to $159$; replayable via `replay_w2_exact_milp.py`) and **`|U*(4, 4, 3)| = 130`** with zero integrality gap (67-subgraph exact rational Farkas dual `130/1`).
-   - **Open Binary $B(2, 9)$ (`|V| = 512`, `Myk = 60`):** Certified **`|U*(2, 9, 2)| = 286`** (Stage-1 odd-cycle LP $257.00 \to 284.75$ at the 50-round cap / $285.00$ post-cut, exact Farkas dual `285/1`, Stage-2 exact HiGHS MILP without symmetry breaking closing to $286$; replayable via `replay_w2_exact_milp.py`).
-   - **Open Binary $B(2, 8)$ (`|V| = 256`, `Myk = 36`):** Certified **`|U*(2, 8, 2)| = 143`** and **`|U*(2, 8, 3)| = 104`** (both verified without symmetry breaking).
-   - **Binary $B(2, 7)$ (`|V| = 128`, `Myk = 20`):** Complete small-$w$ exact spectrum `74, 56, 45, 39, 38` for $w = 2, 3, 4, 5, 6$ (with zero-gap Farkas dual `38/1` at $w = 6$).
-   - **Six Infinite Exact Mykkeltveit Families (`|U*| = M(\sigma, k)`):** `|U*(2, 8, w)| = 36` ($\forall w \ge 32$), `|U*(2, 9, w)| = 60` ($\forall w \ge 44$), `|U*(2, 10, w)| = 108` ($\forall w \ge 56$), `|U*(4, 5, w)| = 208` ($\forall w \ge 37$), `|U*(4, 6, w)| = 700` ($\forall w \ge 52$), and `|U*(4, 7, w)| = 2{,}344` ($\forall w \ge 101$ on 16,384 vertices).
-2. **26 Exact Rational Farkas Dual Lower-Bound Certificates (`certs/cert_*.json`):**
-   - Separating irreducible induced-subgraph inequalities $\sum_{v \in H} x_v \ge \tau_w(H)$ and exact $w=2$ odd-cycle inequalities on the induced non-looped undirected graph $G_{\mathrm{undir}}^{\circ}(\sigma, k)$ yields pure `fractions.Fraction` dual certificates strictly beating both Mykkeltveit and the full Cycle+Walk LP, including `(2, 8, 10) >= 46` (`91/2`), `(2, 8, 15) >= 38`, `(2, 8, 20) >= 37`, `(2, 9, 2) >= 285` (`285/1`), `(2, 9, 12) >= 70`, `(2, 9, 16) >= 64`, `(2, 9, 20) >= 62`, `(4, 4, 2) >= 156` (`6239/40`), `(4, 5, 8) >= 214`, and `(4, 5, 10) >= 214`.
-3. **Strict New DNA UHS Records Across All 5 Standard DNA Benchmarks (`-65` $k$-mers vs. prior SA, `-118` vs. DOCKS) + 4 Larger Open Benchmarks:**
-   - Standard DNA records: `(4, 5, 8) = 294`, `(4, 5, 10) = 271`, `(4, 5, 12) = 251`, `(4, 5, 20) = 216`, and `(4, 6, 12) = 937` (`-30` vs. prior SA `967`, `-49` vs. DOCKS `986`).
-   - Larger open benchmarks: `(4, 6, 15) = 859`, `(4, 6, 20) = 795`, `(4, 7, 15) = 3,210` (`-86` vs. Mykkeltveit-DOCKS `3,296`), and `(2, 10, 20) = 142`.
+This folder pairs fast search with **computer-checkable mathematical proofs**. We prove **10 exact optimal marker sets**, **6 infinite exact families**, and **26 exact rational lower bounds**, while setting new size records on all 5 standard DNA benchmarks. All **18** bundled preprint certificates pass **`244/244` verified checks (`229` HiGHS MILPs + `15` exact graph checks)** using a single standalone script.
 
 ---
 
-## Directory Layout & Local Verification
+## Key Verified Results
 
-```text
-uhs-universal-hitting-sets/
-├── README.md                      # This overview and citation guide
-├── RESULTS.md                     # Complete formulations, proofs, tables & solver inventory
-├── audit_all.py                   # Standalone end-to-end auditor (31 witnesses + 26 rational duals)
-├── verify_preprint_certificates.py # Fail-closed standalone verifier for all 18 bundled preprint certificates (244/244 support cuts)
-├── replay_w2_exact_milp.py        # Standalone Stage-1 odd-cycle LP + Stage-2 HiGHS MILP replay ((4,4,2)=159, (2,9,2)=286)
-├── new_certificates/              # 18 bundled preprint certificates (6 DNA codebooks, 10 UHS witnesses, 2 Farkas duals)
-├── uhs_exact.py                   # Exact de Bruijn DAG-potential & cumulative-depth MILP solvers
-├── uhs_exact_smallw.py            # Pure-binary all-walk + cycle + subgraph-cut exact MILP prover
-├── uhs_certify.py                 # Induced-subgraph cut separator & Farkas certificate builder
-├── uhs_dual_cert.py               # Exact fractions.Fraction dual verifier + HiGHS subgraph checker
-├── uhs_subcut.cpp                 # C++20 bitmask Branch-and-Bound induced-subgraph solver
-├── uhs_opt.cpp                    # Multithreaded C++20 necklace-aware SA / Tabu / BnB optimizer
-├── uhs_milp_lns.py                # Exact bridge-contracted whole-necklace MILP-LNS polisher
-├── witnesses/                     # 31 independently verified witness JSONs (16 exact + 15 open)
-└── certs/                         # 26 exact rational Farkas duals + pure-binary proof summaries
-```
+| Category | Verified Headline Results | Primary Artifacts |
+|---|---|---|
+| **10 Exact Optimal Marker Sets** *(no symmetry breaking)* | DNA `B(4, 4)`: **`|U*(4,4,2)| = 159`**, **`|U*(4,4,3)| = 130`** (zero gap). Binary `B(2, 9)`: **`|U*(2,9,2)| = 286`**. Binary `B(2, 8)`: **`143`** (`w=2`), **`104`** (`w=3`). Binary `B(2, 7)`: complete small-`w` spectrum **`74, 56, 45, 39, 38`** (`w = 2..6`). | [`witnesses/`](./witnesses/), [`replay_w2_exact_milp.py`](./replay_w2_exact_milp.py) |
+| **6 Infinite Exact Mykkeltveit Families** | Exact optimum `M(σ, k)` for all large windows: `B(2,8) = 36` (`w≥32`), `B(2,9) = 60` (`w≥44`), `B(2,10) = 108` (`w≥56`), `B(4,5) = 208` (`w≥37`), `B(4,6) = 700` (`w≥52`), and `B(4,7) = 2,344` (`w≥101`, 16,384 nodes). | [`witnesses/`](./witnesses/), [`RESULTS.md`](./RESULTS.md) |
+| **26 Exact Rational Farkas Dual Proofs** | Pure `fractions.Fraction` lower bounds (`24` beating Mykkeltveit, `23` beating both Mykkeltveit and full Cycle+Walk LP), including `(2,8,10) ≥ 46`, `(2,9,12) ≥ 70`, `(2,9,2) ≥ 285`, `(4,4,2) ≥ 156` (`⌈6239/40⌉`), `(4,5,8) ≥ 214`, `(4,5,10) ≥ 214`. | [`certs/`](./certs/), [`uhs_dual_cert.py`](./uhs_dual_cert.py) |
+| **All 5 Standard DNA Records** | **`-65` markers vs. prior SA** (`-118` vs. DOCKS): `(4,5,8) = 294`, `(4,5,10) = 271`, `(4,5,12) = 251`, `(4,5,20) = 216`, **`(4,6,12) = 937`** (`-30` vs. SA `967`, `-49` vs. DOCKS `986`). | [`new_certificates/`](./new_certificates/), [`witnesses/`](./witnesses/) |
+| **4 Larger Open Records** | `(4,6,15) = 859`, `(4,6,20) = 795`, **`(4,7,15) = 3,210`** (`-86` vs. Mykkeltveit-DOCKS `3,296`), and `(2,10,20) = 142`. | [`new_certificates/`](./new_certificates/), [`witnesses/`](./witnesses/) |
+
+---
+
+## Verify Everything Locally
+
+Run these commands from `uhs-universal-hitting-sets/`:
 
 ```bash
-# 1. Verify all 18 bundled preprint certificates (6 DNA codebooks, 10 UHS witnesses, 2 Farkas duals = 244/244 support cuts: 229 HiGHS MILPs + 15 exact graph checks)
+# 1. Verify all 18 bundled preprint certificates (6 DNA codebooks, 10 UHS witnesses, 2 Farkas duals)
+#    Runs 244/244 verified checks: 229 HiGHS MILPs + 15 exact graph checks
 python3 verify_preprint_certificates.py all
 
-# 2. Download official alzh.ai witness verifier and run the complete standalone audit (31 witnesses + 26 duals)
+# 2. Download the official alzh.ai verifier and run the full 31-witness + 26-dual audit
 curl -fsSL https://alzh.ai/unsolved/verify.py -o verify.py
 ALZH_VERIFY_PY="$(pwd)/verify.py" python3 audit_all.py
 
-# 3. Replay the exact Stage-1 odd-cycle LP + Stage-2 HiGHS MILP solves for |U*(4,4,2)| = 159 and |U*(2,9,2)| = 286 (~90s)
+# 3. Replay exact Stage-1 odd-cycle LP + Stage-2 HiGHS MILP proofs for |U*(4,4,2)| = 159 and |U*(2,9,2)| = 286 (~90s)
 python3 replay_w2_exact_milp.py
 ```
 
 ---
 
-## Citation
+## Technical Details & Citation
 
-If you use these exact optimality proofs, rational Farkas dual certificates, or Universal Hitting Set witnesses, please cite the Zenodo preprint:
+<details>
+<summary><strong>Directory Layout, Proof Methods &amp; Links</strong></summary>
+
+- **Preprint (Concept DOI — Always Latest):** [`https://doi.org/10.5281/zenodo.24711884`](https://doi.org/10.5281/zenodo.24711884).
+- **Certificate Release:** [GitHub Release `v0.2.0-comb-certificates`](https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates).
+- **Companion DNA Code Folder:** [`../dna-two-deletion-codes/`](../dna-two-deletion-codes/).
+- **Target Problem & Full Tables:** [`alzh.ai/unsolved/uhs-universal-hitting-sets`](https://alzh.ai/unsolved/uhs-universal-hitting-sets) · [`RESULTS.md`](./RESULTS.md).
+
+Our lower bounds separate irreducible induced-subgraph cuts (`Σ x_v ≥ τ_w(H)`) and exact `w = 2` odd-cycle cuts on the loopless undirected de Bruijn graph `G_undir°(σ, k)`. Our single-sided DAG-potential MILP tightens cycle LP bounds by the exact factor `2(w − 1)/w` over symmetric big-M formulations. Every Farkas dual verifies in exact rational arithmetic (`fractions.Fraction`) with HiGHS MILP support-cut checks enabled by default.
+
+```text
+uhs-universal-hitting-sets/
+├── README.md                       # Plain-English overview & replay commands
+├── RESULTS.md                      # Complete tables, proofs & solver notes
+├── verify_preprint_certificates.py # Fail-closed verifier for all 18 bundled certificates (244/244 checks)
+├── audit_all.py                    # End-to-end auditor (31 witnesses + 26 rational duals)
+├── replay_w2_exact_milp.py         # Standalone exact MILP replay for |U*(4,4,2)|=159 & |U*(2,9,2)|=286
+├── new_certificates/               # 18 bundled preprint certificates (6 DNA, 10 UHS, 2 Farkas duals)
+├── uhs_exact.py / uhs_exact_smallw.py # Exact DAG-potential & walk-polytope MILP provers
+├── uhs_certify.py / uhs_dual_cert.py  # Cut separator & exact rational Farkas certifier
+├── uhs_subcut.cpp / uhs_opt.cpp    # C++20 subgraph solver & necklace-aware local search
+├── uhs_milp_lns.py                 # Whole-necklace MILP Large Neighborhood Search polisher
+├── witnesses/                      # 31 verified UHS witness JSONs (16 exact + 15 open)
+└── certs/                          # 26 exact rational Farkas duals + proof summaries
+```
+
+</details>
+
+<details>
+<summary><strong>BibTeX Citation (Concept DOI)</strong></summary>
 
 ```bibtex
-@misc{orakwue_2026_24711885,
+@misc{orakwue_2026_combinatorial,
   author       = {Orakwue, Chimdindu Denalex},
   title        = {Machine-Checkable Dual Bounds and Constructive
                   Records for DNA Two-Deletion Codes and Universal
@@ -76,8 +87,11 @@ If you use these exact optimality proofs, rational Farkas dual certificates, or 
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {2.0},
-  doi          = {10.5281/zenodo.24711885},
-  url          = {https://doi.org/10.5281/zenodo.24711885}
+  doi          = {10.5281/zenodo.24711884},
+  url          = {https://doi.org/10.5281/zenodo.24711884}
 }
 ```
+
+</details>
+
+**Author:** Chimdindu Denalex Orakwue ([ORCID: 0009-0003-9851-042X](https://orcid.org/0009-0003-9851-042X)) · **License:** [MIT License](../LICENSE).

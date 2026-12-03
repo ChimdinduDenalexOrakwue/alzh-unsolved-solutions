@@ -1,16 +1,26 @@
-# HuntingtonCAG: Lean 4 Formalization of Somatic CAG Repeat Expansion & Neuronal Loss Identifiability
+# HuntingtonCAG: Lean 4 Proof Index
 
-Machine-checked **Lean 4 + Mathlib** formalization (`0 sorry`, `0 admit`, `0` custom axioms, default `maxHeartbeats`, zero warnings, standard Lean axioms `[propext, Classical.choice, Quot.sound]` only) resolving global non-parametric identifiability, finite-snapshot aliasing, mixed survival-count gauge structure, the Huntington's Cohort Paradox, and quantitative residence-time conditioning for pure birth-with-killing continuous-time Markov chains (CTMCs):
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708715.svg)](https://doi.org/10.5281/zenodo.24708715)
+[![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1%20%7C%200%20sorry-007A5E)](./HuntingtonCAG.lean)
 
-$$\frac{dq_{k_0, k_0}}{dt} = -\gamma_{k_0} q_{k_0, k_0}(t), \qquad \frac{dq_{k_0, k}}{dt} = \lambda_{k-1} q_{k_0, k-1}(t) - \gamma_k q_{k_0, k}(t) \quad (k > k_0),$$
+## Overview
 
-where $\lambda_k > 0$ is the somatic repeat expansion rate ($k \to k + 1$), $\mu_k \ge 0$ is the length-dependent neuronal death hazard ($k \to \Delta$), $\gamma_k := \lambda_k + \mu_k > 0$ is the total exit rate, $S_{k_0}(t) := \sum_{k \ge k_0} q_{k_0, k}(t)$ is the surviving cell fraction, and $p_{k_0, t}(k) := q_{k_0, k}(t) / S_{k_0}(t)$ is the conditioned survivor repeat-length distribution.
+This folder holds our computer-checked **Lean 4** proof file, [`HuntingtonCAG.lean`](./HuntingtonCAG.lean). The file spans **5,360 lines** and proves **36 main theorems**. Every proof compiles cleanly with **zero unproven gaps (zero `sorry`)**, zero custom axioms, and zero build warnings. All 36 theorems use only Lean's standard axioms.
 
-- **Target problem:** [`alzh.ai/unsolved/huntington-somatic-cag-kinetics`](https://alzh.ai/unsolved/huntington-somatic-cag-kinetics)
-- **Toolchain:** `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1`
-- **Single self-contained formalization module:** [`HuntingtonCAG.lean`](./HuntingtonCAG.lean) (5,360 lines, 36 axiom-checked main theorems)
+The proofs study how DNA repeats grow and kill brain cells over time. We track surviving cells with a birth-with-killing Markov chain:
 
-## Main Formalized Results (36 Axiom-Checked Theorems)
+$$\frac{dq_{k_0, k_0}}{dt} = -\gamma_{k_0} q_{k_0, k_0}(t), \qquad \frac{dq_{k_0, k}}{dt} = \lambda_{k-1} q_{k_0, k-1}(t) - \gamma_k q_{k_0, k}(t) \quad (k > k_0).$$
+
+| Symbol | Meaning |
+|---|---|
+| `λ_k > 0` | Repeat growth rate (`k → k + 1`) |
+| `μ_k ≥ 0` | Neuron death rate at length `k` |
+| `γ_k = λ_k + μ_k` | Total exit rate from length `k` |
+| `S_{k0}(t)` | Surviving cell fraction `Σ q_{k0,k}(t)` |
+| `p_{k0,t}(k)` | Survivor repeat histogram `q_{k0,k}(t) / S_{k0}(t)` |
+| Toolchain & Preprint | `leanprover/lean4:v4.33.1` (Mathlib `v4.33.1`) · Concept DOI [`10.5281/zenodo.24708715`](https://doi.org/10.5281/zenodo.24708715) |
+
+## Theorem Index (36 Axiom-Checked Theorems)
 
 | Result | Scope | Lean 4 Theorem(s) | Location in [`HuntingtonCAG.lean`](./HuntingtonCAG.lean) |
 | :--- | :--- | :--- | :--- |
@@ -31,7 +41,7 @@ where $\lambda_k > 0$ is the somatic repeat expansion rate ($k \to k + 1$), $\mu
 | **Corollary 3.1: Complete Necessary & Sufficient Classification of All 2-Snapshot Designs** | Exact `↔`: full observation on `{(k₀, T₁), (k₁, T₂)}` (`k₀ ≤ k₁`, distinct) is globally injective on `NonExplosive` models **iff** `(k₁ = k₀ ∧ T₁ ≠ T₂) ∨ (k₁ = k₀ + 1 ∧ T₁ ≤ T₂)` | `corollary3_1_two_snapshot_classification` | [L5020–L5065](./HuntingtonCAG.lean#L5020-L5065) |
 | **Theorem 4: Exact Block-Triangular Log-Jacobian & Two-Regime Residence-Time Conditioning** | Augmented identity `m_k(T) = (e_{γ_k} ⋆ q_k)(T) / q_k(T)`, exact `2 × 2` log-Jacobian `det(J_k) = -(m_k(T₂) - m_k(T₁)) < 0`, constant-rate closed form `m_k(T) = T / (k - k₀ + 1)`, and exact high-exit-rate `O(γ_k⁻²)` collapse `γ² Δm_k → g'_{k-1}(T₁) - g'_{k-1}(T₂) > 0` | `theorem4_1_augmented_identity`, `theorem4_1_log_derivs`, `theorem4_1_jacobian_det`, `theorem4_3a_constant_rate_residence_time`, `theorem4_3b_high_gamma_collapse` | [L5076–L5358](./HuntingtonCAG.lean#L5076-L5358) |
 
-## Reproducing Locally
+## Build & Verify Locally
 
 ```bash
 # Toolchain: leanprover/lean4:v4.33.1 (Mathlib v4.33.1)
@@ -39,4 +49,4 @@ lake exe cache get
 lake build
 ```
 
-All 36 theorems listed above have been verified with `#print axioms` to depend strictly on Lean's standard axioms `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero custom axioms, and zero compiler warnings.
+All 36 theorems pass `#print axioms` with standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`). Zero `sorry`, zero custom axioms, and zero build warnings exist.
