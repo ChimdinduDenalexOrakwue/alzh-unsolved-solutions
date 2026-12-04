@@ -1,9 +1,12 @@
 # HuntingtonCAG: Lean 4 Proof Index
 
+[![Interactive App](https://img.shields.io/badge/Live%20Explorer-huntington--kinetics.pages.dev-16735B)](https://huntington-kinetics.pages.dev)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708715.svg)](https://doi.org/10.5281/zenodo.24708715)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1%20%7C%200%20sorry-007A5E)](./HuntingtonCAG.lean)
 
 ## Overview
+
+Try the live visual explorer at **[huntington-kinetics.pages.dev](https://huntington-kinetics.pages.dev)** to drag the aliasing dial and watch two different disease models match the same autopsy snapshot.
 
 This folder holds our computer-checked **Lean 4** proof file, [`HuntingtonCAG.lean`](./HuntingtonCAG.lean). The file spans **5,360 lines** and proves **36 main theorems**. Every proof compiles cleanly with **zero unproven gaps (zero `sorry`)**, zero custom axioms, and zero build warnings. All 36 theorems use only Lean's standard axioms.
 

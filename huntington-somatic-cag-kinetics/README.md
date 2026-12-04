@@ -1,8 +1,11 @@
 # Huntington's Disease Somatic CAG Expansion Kinetics (`huntington-somatic-cag-kinetics`)
 
+[![Interactive App](https://img.shields.io/badge/Live%20Explorer-huntington--kinetics.pages.dev-16735B)](https://huntington-kinetics.pages.dev)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708715.svg)](https://doi.org/10.5281/zenodo.24708715)
 [![Lean 4](https://img.shields.io/badge/Lean%204-36%20theorems%20%7C%200%20sorry-007A5E)](./lean/HuntingtonCAG.lean)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+
+> **Interactive Visual Explorer:** Try the live browser Markov-chain lab at **[huntington-kinetics.pages.dev](https://huntington-kinetics.pages.dev)** — drag the aliasing dial, test the 5-allele cohort paradox, add a second donor age to shatter it, and scrub the 5.7-hour cliff at 150 CAG.
 
 ## The Problem in Plain English
 
@@ -52,6 +55,7 @@ python3 verify_proof.py
 <details>
 <summary><strong>Directory Layout, Scope Notes &amp; Links</strong></summary>
 
+- **Interactive Web App:** [`https://huntington-kinetics.pages.dev`](https://huntington-kinetics.pages.dev) · source in [`web/`](./web/).
 - **Preprint (Concept DOI — Always Latest):** [`https://doi.org/10.5281/zenodo.24708715`](https://doi.org/10.5281/zenodo.24708715).
 - **Lean 4 Theorem Index (Line-by-Line):** [`lean/README.md`](./lean/README.md) · [`lean/HuntingtonCAG.lean`](./lean/HuntingtonCAG.lean).
 - **Analytical Monograph & Script:** [`analytical/PROOF.md`](./analytical/PROOF.md) · [`analytical/verify_proof.py`](./analytical/verify_proof.py).
@@ -62,6 +66,7 @@ python3 verify_proof.py
 ```text
 huntington-somatic-cag-kinetics/
 ├── README.md                  # Plain-English guide & reproduction commands
+├── web/                       # Live Vite + React + TypeScript CTMC visual explorer & parity tests
 ├── lean/
 │   ├── HuntingtonCAG.lean     # 5,360-line Lean 4 + Mathlib v4.33.1 proof file (36 theorems, 0 sorry)
 │   ├── README.md              # Theorem-by-theorem index with exact line links

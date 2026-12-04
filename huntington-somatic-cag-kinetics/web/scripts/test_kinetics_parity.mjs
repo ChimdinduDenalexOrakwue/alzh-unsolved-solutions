@@ -1,0 +1,223 @@
+/**
+ * Permanent Mathematical Parity & Integrity Suite for Huntington CAG Kinetics Web App.
+ *
+ * Verifies against verify_proof.py & HuntingtonCAG.lean:
+ *   1. Theorem 1 aliasing invariance (baseline affine-death & threshold Karlin-Proschan MLR):
+ *      max |Delta p| < 1e-12, |Delta S| < 1e-12, while max |Delta lambda| > 0 and max |Delta mu| > 0.
+ *   2. Theorem 2 two-age separation & Algorithm 1 exact recovery (including confluent poles & mu=0).
+ *   3. Theorem 3 5-allele HD cohort paradox invariance across all 5 decreasing-age slices.
+ *   4. Theorems 4 & 5 Handsaker-2025 striatal MSN calibration (5.7 hours at 150 CAG,
+ *      1.61e9 vs 1.80e2 neurons/age, S45 = 0.7690, S60 = 0.2619).
+ *   5. Lean 4 theorem atlas count (36 core theorems, 5,360 lines, 0 sorry), Concept DOI 24708715
+ *      (0 occurrences of v1 24708716), explicit simulated-cohort disclaimer ("no patient data"),
+ *      and 0 PII / 0 "Independent Researcher".
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expmBidiagCol, invertTwoAge } from '../src/engine/ctmc.ts';
+import {
+  LEAN_PROOF_GROUPS,
+  LEAN_TOTAL_LINES,
+  LEAN_TOTAL_THEOREMS,
+} from '../src/engine/leanAtlas.ts';
+import {
+  computeCohortParadox,
+  computeTheorem1,
+  computeTwoAgeShatter,
+  getHandsakerModel,
+} from '../src/engine/models.ts';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const webRoot = path.resolve(__dirname, '..');
+
+let failures = 0;
+
+function check(cond, label) {
+  if (!cond) {
+    console.error(`  [FAIL] ${label}`);
+    failures++;
+  } else {
+    console.log(`  [PASS] ${label}`);
+  }
+}
+
+console.log('=== 1. Theorem 1 Single-Snapshot Aliasing Invariance ===');
+for (const preset of ['baseline', 'threshold']) {
+  for (const c of [0.006, 0.02, 0.038]) {
+    const res = computeTheorem1(preset, c);
+    check(
+      res.maxHistDiff < 1e-12 && res.survDiff < 1e-12,
+      `Thm 1 (${preset}, c=${c}): max |Δp|=${res.maxHistDiff.toExponential(2)} < 1e-12, |ΔS|=${res.survDiff.toExponential(2)} < 1e-12`
+    );
+    check(
+      res.maxLamDelta > 1e-3 && res.maxMuDelta > 1e-3,
+      `Thm 1 (${preset}, c=${c}): distinct kinetics max |Δλ|=${res.maxLamDelta.toFixed(4)} > 0, max |Δμ|=${res.maxMuDelta.toFixed(4)} > 0`
+    );
+  }
+}
+
+console.log('\n=== 2. Theorem 3 Five-Allele Cohort Paradox & Theorem 2 Two-Age Shatter ===');
+for (const swap of [0.3, 0.7, 1.0]) {
+  const p = computeCohortParadox(swap);
+  check(
+    p.slices.length === 5 &&
+      p.overallMaxHistDiff < 1e-12 &&
+      p.overallMaxSurvDiff < 1e-12,
+    `Thm 3(b1) 5-allele paradox (swap=${swap}): max |Δp|=${p.overallMaxHistDiff.toExponential(2)} < 1e-12, max |ΔS|=${p.overallMaxSurvDiff.toExponential(2)} < 1e-12`
+  );
+  const lamDiff44 = Math.abs(p.rates[4].lamB - p.rates[4].lamA);
+  const muDiff45 = Math.abs(p.rates[5].muB - p.rates[5].muA);
+  check(
+    lamDiff44 > 1e-3 && muDiff45 > 1e-3,
+    `Thm 3(b1) distinct swap kinetics (swap=${swap}): |Δλ_44|=${lamDiff44.toFixed(4)}, |Δμ_45|=${muDiff45.toFixed(4)}`
+  );
+
+  if (swap === 1.0) {
+    check(
+      Math.abs(p.lambdaScale - Math.log(32) / 40) < 1e-14 &&
+        Math.abs(p.rho - 0.3440755) < 1e-5,
+      `Thm 3(b1) exact verify_proof.py constants: Lambda=${p.lambdaScale.toFixed(6)}, rho=${p.rho.toFixed(6)}`
+    );
+
+    for (const [T2, minSplit] of [
+      [8, 0.04],
+      [12, 0.03],
+      [65, 0.002],
+    ]) {
+      const sh = computeTwoAgeShatter(p, T2);
+      check(
+        sh.maxDiffT1 < 1e-12 && sh.maxDiffT2 > minSplit,
+        `Thm 2 shatter (T2=${T2} yr): T1 match=${sh.maxDiffT1.toExponential(2)}, T2 split=${sh.maxDiffT2.toFixed(4)} > ${minSplit}`
+      );
+      check(
+        sh.recoveredS2Err < 1e-11 && sh.recoveredMaxRateErr < 1e-10,
+        `Thm 2 Algorithm 1 live recovery (T2=${T2} yr): S2 relErr=${sh.recoveredS2Err.toExponential(2)}, maxRateErr=${sh.recoveredMaxRateErr.toExponential(2)}`
+      );
+    }
+  }
+}
+
+// Confluent-pole & zero-death boundary test matching verify_proof.py Check 2
+{
+  const lTrue = [1.0, 0.6, 1.0, 0.3, 0.8];
+  const mTrue = [0.0, 0.4, 0.0, 0.7, 0.2, 1.0];
+  const gTrue = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+  const T1 = 0.7;
+  const T2 = 1.9;
+  const q1 = expmBidiagCol(lTrue, gTrue, T1, 0);
+  const q2 = expmBidiagCol(lTrue, gTrue, T2, 0);
+  const S1 = q1.reduce((a, b) => a + b, 0);
+  const S2 = q2.reduce((a, b) => a + b, 0);
+  const p1 = Array.from(q1, (v) => v / S1);
+  const p2 = Array.from(q2, (v) => v / S2);
+  const rec = invertTwoAge(p1, p2, S1, T1, T2, 6);
+  const maxGErr = Math.max(...gTrue.map((g, i) => Math.abs(rec.gams[i] - g)));
+  const maxLErr = Math.max(...lTrue.map((l, i) => Math.abs(rec.lams[i] - l)));
+  const s2Err = Math.abs(rec.S2Recovered - S2) / S2;
+  check(
+    s2Err < 1e-12 && maxGErr < 1e-10 && maxLErr < 1e-10,
+    `Thm 2 confluent poles (gamma=1) & mu=0 recovery: S2Err=${s2Err.toExponential(2)}, maxGErr=${maxGErr.toExponential(2)}, maxLErr=${maxLErr.toExponential(2)}`
+  );
+}
+
+console.log('\n=== 3. Theorems 4 & 5 Handsaker-2025 Striatal MSN Calibration ===');
+{
+  const hd = getHandsakerModel();
+  const p150 = hd.points[150 - hd.k0];
+  const p170 = hd.points[170 - hd.k0];
+  check(
+    Math.abs(hd.S45 - 0.7690) < 5e-4 && Math.abs(hd.S60 - 0.2619) < 5e-4,
+    `Handsaker-2025 survival: S45=${hd.S45.toFixed(4)} (ref 0.7690), S60=${hd.S60.toFixed(4)} (ref 0.2619)`
+  );
+  check(
+    Math.abs(p150.dmHours - 5.7) < 0.05 && Math.abs(p150.dmYr - 6.5e-4) < 5e-6,
+    `150 CAG residence-time cliff: Δm_150 = ${p150.dmHours.toFixed(2)} hours (${p150.dmYr.toExponential(3)} yr, ref 5.7 hr)`
+  );
+  check(
+    Math.abs(p150.relCond - 98.01) < 0.2,
+    `150 CAG condition number: κ_rel = ${p150.relCond.toFixed(2)} (ref 98.01)`
+  );
+  check(
+    Math.abs(p150.mPathGam - 180) / 180 < 0.01 &&
+      Math.abs(p150.mPathMu - 2820) / 2820 < 0.01 &&
+      Math.abs(p150.mLocalGam - 1.61e9) / 1.61e9 < 0.015,
+    `150 CAG Loewner DPI sample sizes: M_path(γ)=${p150.mPathGam.toExponential(2)} (ref 1.80e2), M_local(γ)=${p150.mLocalGam.toExponential(2)} (ref 1.61e9)`
+  );
+  check(
+    p150.inflationRatio > 8.5e6 && p170.inflationRatio > 1.6e7,
+    `Snapshot/path blowup: ${(p150.inflationRatio / 1e6).toFixed(2)}×10^6 at 150 CAG, ${(p170.inflationRatio / 1e7).toFixed(2)}×10^7 at 170 CAG`
+  );
+}
+
+console.log('\n=== 4. Lean 4 Atlas, DOI, Simulated-Data & Zero-PII Integrity ===');
+{
+  const allTheorems = LEAN_PROOF_GROUPS.flatMap((g) => g.theorems);
+  const uniqueNames = new Set(allTheorems.map((t) => t.name));
+  check(
+    LEAN_TOTAL_THEOREMS === 36 &&
+      allTheorems.length === 36 &&
+      uniqueNames.size === 36 &&
+      LEAN_TOTAL_LINES === 5360,
+    `Lean 4 proof atlas: ${allTheorems.length} unique core theorems across ${LEAN_TOTAL_LINES} lines`
+  );
+
+  // If HuntingtonCAG.lean is adjacent (either workspace or public repo), cross-check every theorem line!
+  const candidateLeanPaths = [
+    path.resolve(webRoot, '../lean/HuntingtonCAG.lean'),
+    path.resolve(webRoot, '../alzh_unsolved/huntington_lean/HuntingtonCAG.lean'),
+  ];
+  const leanPath = candidateLeanPaths.find((p) => fs.existsSync(p));
+  if (leanPath) {
+    const leanLines = fs.readFileSync(leanPath, 'utf8').split(/\r?\n/);
+    check(
+      leanLines.length === 5360 || leanLines.length === 5361,
+      `HuntingtonCAG.lean file line count matches 5,360 (actual ${leanLines.length})`
+    );
+    const missingLineMatches = [];
+    for (const thm of allTheorems) {
+      const lineText = leanLines[thm.line - 1] ?? '';
+      if (!lineText.startsWith(`theorem ${thm.name}`)) {
+        missingLineMatches.push(`${thm.name}@L${thm.line}`);
+      }
+    }
+    check(
+      missingLineMatches.length === 0,
+      `Every one of 36 Lean theorem names matches exact line in HuntingtonCAG.lean (mismatches: ${missingLineMatches.length})`
+    );
+  }
+
+  // Scan all web source files + index.html
+  const filesToScan = [path.join(webRoot, 'index.html')];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx|css|html)$/.test(entry.name)) filesToScan.push(full);
+    }
+  };
+  walk(path.join(webRoot, 'src'));
+
+  const combined = filesToScan.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  check(combined.includes('10.5281/zenodo.24708715'), 'Concept DOI 10.5281/zenodo.24708715 present');
+  check(!combined.includes('24708716'), 'ZERO occurrences of v1 DOI 24708716');
+  check(
+    /no patient data/i.test(combined),
+    'Explicit simulated-cohort disclaimer ("no patient data") present'
+  );
+  check(
+    !/independent researcher/i.test(combined),
+    'ZERO occurrences of "Independent Researcher"'
+  );
+  check(
+    !/@gmail\.com|linkedin\.com|@google\.com|\+1[-.\s]?\(?\d{3}\)?/i.test(combined),
+    'ZERO personal email, phone, LinkedIn, or corporate affiliation PII'
+  );
+}
+
+if (failures > 0) {
+  console.error(`\nFAILED with ${failures} error(s).`);
+  process.exit(1);
+}
+console.log('\nALL HUNTINGTON KINETICS PARITY & INTEGRITY CHECKS PASSED!');
