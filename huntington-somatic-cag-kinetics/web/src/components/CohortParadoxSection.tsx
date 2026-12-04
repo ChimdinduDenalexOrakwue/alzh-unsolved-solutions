@@ -132,9 +132,10 @@ export function CohortParadoxSection() {
         ) : (
           <p className="mode-lead">
             Compare the <strong>same</strong> starting repeat length at{' '}
-            <strong>two different ages</strong> — the hidden models split apart right away. Two
-            ages give all growth speeds and relative death differences; add{' '}
-            <strong>one surviving-cell count</strong> to lock in exact total death rates too.
+            <strong>two different positive ages</strong> — the hidden models split right away. Two
+            ages give all growth speeds and relative death differences. Add{' '}
+            <strong>one surviving-cell count</strong> at a positive age (and at least that starting
+            repeat length) to lock in exact total death rates too.
           </p>
         )}
 
@@ -523,7 +524,7 @@ export function CohortParadoxSection() {
                     <InfoTooltip
                       ariaLabel="How two ages recover growth speeds and death rates (Theorem 2)"
                       title="Theorem 2: Exact Two-Step Recovery"
-                      content="Step 1 — Two autopsy repeat histograms alone (p_(k₀,T₁) and p_(k₀,T₂), zero survival counts) uniquely recover every repeat growth speed (λ_k) and every relative death-rate difference (μ_k − μ_(k₀)), up to one shared constant baseline death shift c. Step 2 — Adding one surviving-cell fraction (S_(k₀)(T₁), or any single S_(k₁)(T₃)) pins c = 0, locking in exact absolute death rates (μ_k) and algebraically recovering the second survival fraction."
+                      content="Step 1 — Two autopsy repeat histograms alone (p_(k₀,T₁) and p_(k₀,T₂) at ages 0 < T₁ < T₂, zero survival counts) uniquely recover every repeat growth speed (λ_k) and every relative death-rate difference (μ_k − μ_(k₀)), up to one shared constant baseline death shift c. Step 2 — Adding one surviving-cell fraction at a positive age and a starting repeat length of at least k₀ (such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0) pins c = 0, locking in exact absolute death rates (μ_k) and algebraically recovering the second survival fraction (at age 0, survival is always 1 under every model)."
                     />
                   </span>
                   <span className="dial-readout mono">
@@ -784,8 +785,9 @@ export function CohortParadoxSection() {
                 ) : (
                   <>
                     <strong>Two ages break the tie.</strong> Two histograms alone lock in all growth
-                    speeds and relative death differences; adding one surviving-cell count pins down
-                    exact total death rates too.
+                    speeds and relative death differences. Adding one surviving-cell count at a
+                    positive age (and at least that starting repeat length) pins down exact total
+                    death rates too.
                   </>
                 )}
               </p>
@@ -805,7 +807,7 @@ export function CohortParadoxSection() {
                     align="right"
                     ariaLabel="What inputs does the live Theorem 2 solver use?"
                     title="Live Theorem 2 Solver (2 Histograms + 1 Survival Count)"
-                    content={`Inputs: both repeat histograms at Ages 40 & ${secondAge} plus one surviving-cell fraction S₄₄(T₁). Two histograms alone uniquely pin all growth speeds λ_k and relative death differences μ_k − μ₄₄; that one survival fraction removes the baseline death shift c, recovering all exact absolute death rates μ_k (max error ${secondAge === 40 ? 'N/A' : shatter.recoveredMaxRateErr.toExponential(1)}) and the second survival count (rel err ${secondAge === 40 ? 'N/A' : shatter.recoveredS2Err.toExponential(1)}).`}
+                    content={`Inputs: both repeat histograms at positive ages 40 & ${secondAge} plus one surviving-cell fraction S₄₄(T₁) at positive age T₁ = ${Math.min(40, secondAge)} yr (k₁ = 44 ≥ k₀ = 44). Two histograms at ages 0 < T₁ < T₂ alone uniquely pin all growth speeds λ_k and relative death differences μ_k − μ₄₄; adding one survival fraction S_(k₁)(T₃) at a positive age (T₃ > 0) and starting repeat length at least k₀ (k₁ ≥ k₀) removes the baseline death shift c, recovering all exact absolute death rates μ_k (max error ${secondAge === 40 ? 'N/A' : shatter.recoveredMaxRateErr.toExponential(1)}) and the second survival count (rel err ${secondAge === 40 ? 'N/A' : shatter.recoveredS2Err.toExponential(1)}).`}
                   />
                 </div>
               </div>

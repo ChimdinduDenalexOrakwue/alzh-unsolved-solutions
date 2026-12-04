@@ -21,6 +21,7 @@ import {
   LEAN_PROOF_GROUPS,
   LEAN_TOTAL_LINES,
   LEAN_TOTAL_THEOREMS,
+  PROOF_CATEGORY_SUMMARIES,
 } from '../src/engine/leanAtlas.ts';
 import {
   computeCohortParadox,
@@ -136,6 +137,25 @@ for (const swap of [0.3, 0.7, 1.0]) {
     maxP1Gauge < 1e-14 && maxP2Gauge < 1e-14 && s1RatioErr < 1e-14,
     `Thm 2(a)/(b) conditioned-only gauge shift c=${cShift}: max|Δp1|=${maxP1Gauge.toExponential(2)}, max|Δp2|=${maxP2Gauge.toExponential(2)}, S1 scale err=${s1RatioErr.toExponential(2)}`
   );
+
+  // Theorem 2(b) boundary check: at T3 = 0, S_{k1}(0) = 1 under every model (does NOT pin c=0),
+  // whereas for k1 >= k0 and T3 > 0, S_{k1}(T3) scales by exp(-c * T3) != 1.
+  const q0True = expmBidiagCol(lTrue, gTrue, 0, 2);
+  const q0Shift = expmBidiagCol(lTrue, gShifted, 0, 2);
+  const S0True = q0True.reduce((a, b) => a + b, 0);
+  const S0Shift = q0Shift.reduce((a, b) => a + b, 0);
+  const T3Pos = 1.3;
+  const qPosTrue = expmBidiagCol(lTrue, gTrue, T3Pos, 2);
+  const qPosShift = expmBidiagCol(lTrue, gShifted, T3Pos, 2);
+  const SPosTrue = qPosTrue.reduce((a, b) => a + b, 0);
+  const SPosShift = qPosShift.reduce((a, b) => a + b, 0);
+  const sPosRatioErr = Math.abs(SPosShift / SPosTrue - Math.exp(-cShift * T3Pos));
+  check(
+    Math.abs(S0True - 1) < 1e-15 &&
+      Math.abs(S0Shift - 1) < 1e-15 &&
+      sPosRatioErr < 1e-14,
+    `Thm 2(b) precondition check: S_{k1}(0)=${S0True} (shifted=${S0Shift}) fails to pin c, while T3=${T3Pos}>0 (k1>=k0) scales by exp(-c*T3) (err=${sPosRatioErr.toExponential(2)})`
+  );
 }
 
 console.log('\n=== 3. Theorems 4 & 5 Handsaker-2025 Striatal MSN Calibration ===');
@@ -241,6 +261,11 @@ console.log('\n=== 4. Lean 4 Atlas, DOI, Simulated-Data & Zero-PII Integrity ===
     path.join(webRoot, 'src/engine/leanAtlas.ts'),
     'utf8'
   );
+  const reproSrc = fs.readFileSync(
+    path.join(webRoot, 'src/components/ReproducibilityAndFooter.tsx'),
+    'utf8'
+  );
+  const indexHtmlSrc = fs.readFileSync(path.join(webRoot, 'index.html'), 'utf8');
   check(
     !/separates the histograms and lets .* recover every rate/i.test(combined) &&
       !/two (?:autopsy )?(?:repeat )?histograms alone[^.\n]{0,90}(?:exact|absolute|total|every) death/i.test(
@@ -255,6 +280,86 @@ console.log('\n=== 4. Lean 4 Atlas, DOI, Simulated-Data & Zero-PII Integrity ===
       /relative death-rate differences/i.test(leanAtlasSrc) &&
       /one surviving-cell fraction/i.test(leanAtlasSrc),
     'Theorem 2 guard: two-step distinction (histograms -> growth + relative death; +1 survival fraction -> exact absolute death) present in UI & atlas'
+  );
+
+  // 1b) Theorem 2(b) survival-fraction precondition guard: positive age (T₃ > 0) AND starting repeat length k₁ ≥ k₀
+  const thm2bcGroup = LEAN_PROOF_GROUPS.find((g) => g.id === 'thm-2bc-global');
+  const twoAgeCat = PROOF_CATEGORY_SUMMARIES.find((c) => c.id === 'two-age');
+  const thm2IndexLine =
+    indexHtmlSrc.split(/\r?\n/).find((line) => /Theorem 2 \(two-part recovery\)/i.test(line)) ?? '';
+
+  // Forbid bare "any single S_(k₁)(T₃))" without explicit k₁ ≥ k₀ and T₃ > 0 bounds anywhere
+  check(
+    !combined.includes('any single S_(k₁)(T₃))'),
+    'Theorem 2(b) guard: ZERO bare "any single S_(k₁)(T₃))" without k₁ ≥ k₀ and T₃ > 0 preconditions'
+  );
+
+  // Every occurrence of S_(k₁)(T₃) across the entire codebase must carry both k₁ ≥ k₀ and T₃ > 0 nearby
+  const normalizeMarkup = (text) =>
+    text
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&gt;/g, '>')
+      .replace(/&lt;/g, '<')
+      .replace(/\s+/g, ' ');
+  const bareSk1Matches = [];
+  for (const filePath of filesToScan) {
+    const plain = normalizeMarkup(fs.readFileSync(filePath, 'utf8'));
+    let idx = plain.indexOf('S_(k₁)(T₃)');
+    while (idx !== -1) {
+      const windowText = plain.slice(Math.max(0, idx - 80), Math.min(plain.length, idx + 160));
+      const hasK1Bound = windowText.includes('k₁ ≥ k₀');
+      const hasT3Bound = windowText.includes('T₃ > 0');
+      if (!hasK1Bound || !hasT3Bound) {
+        bareSk1Matches.push(`${path.relative(webRoot, filePath)}@${idx}`);
+      }
+      idx = plain.indexOf('S_(k₁)(T₃)', idx + 1);
+    }
+  }
+  check(
+    bareSk1Matches.length === 0,
+    `Theorem 2(b) guard: every S_(k₁)(T₃) citation explicitly states k₁ ≥ k₀ and T₃ > 0 (violations: ${bareSk1Matches.length})`
+  );
+
+  // Assert CohortParadoxSection.tsx, leanAtlas.ts, ReproducibilityAndFooter.tsx, and index.html all include both bounds
+  check(
+    cohortSrc.includes('positive age') &&
+      cohortSrc.includes('T₃ > 0') &&
+      cohortSrc.includes('k₁ ≥ k₀') &&
+      cohortSrc.includes('0 < T₁ < T₂') &&
+      cohortSrc.includes('at age 0, survival is always 1 under every model') &&
+      (cohortSrc.match(/positive age/gi) ?? []).length >= 4,
+    'Theorem 2(b) guard: CohortParadoxSection.tsx states positive-age (T₃ > 0) and k₁ ≥ k₀ bounds across lead, tooltips, and takeaway'
+  );
+  check(
+    Boolean(thm2bcGroup) &&
+      thm2bcGroup.plainSummary.includes('positive age') &&
+      thm2bcGroup.plainSummary.includes('k₁ ≥ k₀') &&
+      thm2bcGroup.plainSummary.includes('T₃ > 0') &&
+      Boolean(twoAgeCat) &&
+      /positive age/i.test(twoAgeCat.summary) &&
+      /at least that starting repeat/i.test(twoAgeCat.summary),
+    'Theorem 2(b) guard: leanAtlas.ts includes positive-age (T₃ > 0) and k₁ ≥ k₀ bounds in both summary card and Theorem 2(b)-(c) entry'
+  );
+  const thm2IndexPlain = normalizeMarkup(thm2IndexLine);
+  check(
+    /positive age/i.test(thm2IndexPlain) &&
+      thm2IndexPlain.includes('T₃ > 0') &&
+      thm2IndexPlain.includes('k₁ ≥ k₀'),
+    'Theorem 2(b) guard: index.html Theorem 2 summary includes positive-age (T₃ > 0) and k₁ ≥ k₀ bounds'
+  );
+  const reproPlain = normalizeMarkup(reproSrc);
+  const reproThm2Start = reproPlain.indexOf('Theorem 2 (Two-step recovery');
+  const reproThm2End = reproPlain.indexOf('Theorem 3 (5-group paradox)', reproThm2Start);
+  const reproThm2Slice =
+    reproThm2Start >= 0 && reproThm2End > reproThm2Start
+      ? reproPlain.slice(reproThm2Start, reproThm2End)
+      : '';
+  check(
+    /positive age/i.test(reproThm2Slice) &&
+      reproThm2Slice.includes('T₃ > 0') &&
+      reproThm2Slice.includes('k₁ ≥ k₀') &&
+      reproThm2Slice.includes('0 < T₁ < T₂'),
+    'Theorem 2(b) guard: ReproducibilityAndFooter.tsx technical details include positive-age (T₃ > 0) and k₁ ≥ k₀ bounds'
   );
 
   // 2) Lemma 2 strict log-concavity holds for expanded lengths k > k0 (linear at k0)

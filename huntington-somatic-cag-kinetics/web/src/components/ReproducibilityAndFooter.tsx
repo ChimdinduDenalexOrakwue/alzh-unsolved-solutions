@@ -188,15 +188,20 @@ export function ReproducibilityAndFooter() {
                       <li>
                         <strong>Theorem 2 (Two-step recovery &amp; Algorithm 1):</strong> Two
                         conditioned repeat histograms{' '}
-                        <code className="inline-code">(p_(k₀,T₁), p_(k₀,T₂))</code> alone uniquely
+                        <code className="inline-code">(p_(k₀,T₁), p_(k₀,T₂))</code> at ages{' '}
+                        <code className="inline-code">0 &lt; T₁ &lt; T₂</code> alone uniquely
                         recover all <code className="inline-code">λ_k</code> and all relative death
                         differences <code className="inline-code">μ_k − μ_(k₀)</code> up to one
-                        shared baseline shift <code className="inline-code">c</code>. Adding any
-                        single survival fraction <code className="inline-code">S_(k₁)(T₃)</code>{' '}
-                        sets <code className="inline-code">c = 0</code>, pinning every absolute{' '}
+                        shared baseline shift <code className="inline-code">c</code>. Adding one
+                        surviving-cell fraction <code className="inline-code">S_(k₁)(T₃)</code> at
+                        a positive age (<code className="inline-code">T₃ &gt; 0</code>) and starting
+                        repeat length at least <code className="inline-code">k₀</code> (
+                        <code className="inline-code">k₁ ≥ k₀</code>; at age 0, survival is always
+                        1) sets <code className="inline-code">c = 0</code>, pinning every absolute{' '}
                         <code className="inline-code">μ_k</code> via globally convergent 1D
-                        bisection (even with confluent poles or <code className="inline-code">μ_k = 0</code>)
-                        and recovering <code className="inline-code">S_(k₀)(T₂)</code> algebraically.
+                        bisection (even with confluent poles or{' '}
+                        <code className="inline-code">μ_k = 0</code>) and recovering{' '}
+                        <code className="inline-code">S_(k₀)(T₂)</code> algebraically.
                       </li>
                       <li>
                         <strong>Theorem 3 (5-group paradox):</strong> Decreasing-age cohorts{' '}

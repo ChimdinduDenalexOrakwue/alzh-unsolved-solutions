@@ -56,7 +56,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '2',
     title: 'Two-Age Recovery',
     summary:
-      'Two ages for the same starting repeat lock in all growth speeds and relative death differences. Add one survival count to lock in exact total death rates too.',
+      'Two positive ages for the same starting repeat lock in all growth speeds and relative death differences. Add one survival count at a positive age and at least that starting repeat to lock in exact total death rates too.',
     theoremCount: 9,
   },
   {
@@ -209,7 +209,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'Two autopsy repeat histograms alone (zero survival counts) uniquely recover every repeat growth speed (λ_k) and all relative death-rate differences (μ_k − μ_(k₀)), up to one shared constant baseline death shift c.',
+      'Two autopsy repeat histograms alone (at ages 0 < T₁ < T₂, zero survival counts) uniquely recover every repeat growth speed (λ_k) and all relative death-rate differences (μ_k − μ_(k₀)), up to one shared constant baseline death shift c.',
     lineRange: 'L2629–L2747',
     startLine: 2629,
     endLine: 2747,
@@ -225,7 +225,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'Adding just one surviving-cell fraction (such as S_(k₀)(T₁), or any single S_(k₁)(T₃)) pins down the exact absolute death rates (μ_k) too, and gives an exact formula for the missing second survival count.',
+      'Adding just one surviving-cell fraction at a positive age and a starting repeat length of at least k₀ (such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0) pins down the exact absolute death rates (μ_k) too, and gives an exact formula for the missing second survival count (at age 0, survival is always 1).',
     lineRange: 'L2753–L2806',
     startLine: 2753,
     endLine: 2806,

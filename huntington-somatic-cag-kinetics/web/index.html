@@ -123,7 +123,7 @@
         </p>
         <ul>
           <li>Theorem 1 (single-age non-identifiability): one autopsy snapshot cannot separate fast rates from slow ones.</li>
-          <li>Theorem 2 (two-part recovery): two age histograms alone recover all growth speeds (λ_k) and relative death-rate differences (μ_k − μ_(k₀)). Adding one surviving-cell fraction recovers exact absolute death rates (μ_k).</li>
+          <li>Theorem 2 (two-part recovery): two age histograms at ages 0 &lt; T₁ &lt; T₂ alone recover all growth speeds (λ_k) and relative death-rate differences (μ_k − μ_(k₀)). Adding one surviving-cell fraction S_(k₁)(T₃) at a positive age (T₃ &gt; 0) and starting repeat length at least k₀ (k₁ ≥ k₀) recovers exact absolute death rates (μ_k) (at age 0, survival is always 1).</li>
           <li>Lemma 2 (strict log-concavity): log state probabilities bend strictly downward for expanded repeat lengths k &gt; k₀. At k₀ they form a straight line.</li>
           <li>Formal proofs: 36 Lean 4 theorems checked with 0 sorry. Simulated model with no patient data.</li>
         </ul>
