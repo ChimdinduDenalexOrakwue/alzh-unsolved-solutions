@@ -120,6 +120,22 @@ for (const swap of [0.3, 0.7, 1.0]) {
     s2Err < 1e-12 && maxGErr < 1e-10 && maxLErr < 1e-10,
     `Thm 2 confluent poles (gamma=1) & mu=0 recovery: S2Err=${s2Err.toExponential(2)}, maxGErr=${maxGErr.toExponential(2)}, maxLErr=${maxLErr.toExponential(2)}`
   );
+
+  // Theorem 2(a) conditioned-only gauge check: shifting mu -> mu + c preserves p(T1) and p(T2)
+  // identically while shifting S(T1) by exp(-c*T1), confirming 1 survival count is required to pin c=0.
+  const cShift = 0.25;
+  const gShifted = gTrue.map((g) => g + cShift);
+  const q1s = expmBidiagCol(lTrue, gShifted, T1, 0);
+  const q2s = expmBidiagCol(lTrue, gShifted, T2, 0);
+  const S1s = q1s.reduce((a, b) => a + b, 0);
+  const S2s = q2s.reduce((a, b) => a + b, 0);
+  const maxP1Gauge = Math.max(...q1s.map((v, i) => Math.abs(v / S1s - p1[i])));
+  const maxP2Gauge = Math.max(...q2s.map((v, i) => Math.abs(v / S2s - p2[i])));
+  const s1RatioErr = Math.abs(S1s / S1 - Math.exp(-cShift * T1));
+  check(
+    maxP1Gauge < 1e-14 && maxP2Gauge < 1e-14 && s1RatioErr < 1e-14,
+    `Thm 2(a)/(b) conditioned-only gauge shift c=${cShift}: max|Δp1|=${maxP1Gauge.toExponential(2)}, max|Δp2|=${maxP2Gauge.toExponential(2)}, S1 scale err=${s1RatioErr.toExponential(2)}`
+  );
 }
 
 console.log('\n=== 3. Theorems 4 & 5 Handsaker-2025 Striatal MSN Calibration ===');
@@ -213,6 +229,42 @@ console.log('\n=== 4. Lean 4 Atlas, DOI, Simulated-Data & Zero-PII Integrity ===
   check(
     !/@gmail\.com|linkedin\.com|@google\.com|\+1[-.\s]?\(?\d{3}\)?/i.test(combined),
     'ZERO personal email, phone, LinkedIn, or corporate affiliation PII'
+  );
+
+  // Part A permanent scientific precision guards:
+  // 1) Theorem 2 two-step recovery: never claim two histograms alone recover exact/absolute death rates
+  const cohortSrc = fs.readFileSync(
+    path.join(webRoot, 'src/components/CohortParadoxSection.tsx'),
+    'utf8'
+  );
+  const leanAtlasSrc = fs.readFileSync(
+    path.join(webRoot, 'src/engine/leanAtlas.ts'),
+    'utf8'
+  );
+  check(
+    !/separates the histograms and lets .* recover every rate/i.test(combined) &&
+      !/two (?:autopsy )?(?:repeat )?histograms alone[^.\n]{0,90}(?:exact|absolute|total|every) death/i.test(
+        combined
+      ) &&
+      !/histograms alone[^.\n]{0,60}recover every rate/i.test(combined),
+    'Theorem 2 guard: ZERO false claims that two histograms alone recover exact/absolute death rates'
+  );
+  check(
+    /relative death/i.test(cohortSrc) &&
+      /one surviving-cell/i.test(cohortSrc) &&
+      /relative death-rate differences/i.test(leanAtlasSrc) &&
+      /one surviving-cell fraction/i.test(leanAtlasSrc),
+    'Theorem 2 guard: two-step distinction (histograms -> growth + relative death; +1 survival fraction -> exact absolute death) present in UI & atlas'
+  );
+
+  // 2) Lemma 2 strict log-concavity holds for expanded lengths k > k0 (linear at k0)
+  const lemma2 = LEAN_PROOF_GROUPS.find((g) => g.id === 'lemma-2-logconc');
+  check(
+    !/log of each state probability bends strictly downward/i.test(combined) &&
+      Boolean(lemma2) &&
+      lemma2.plainSummary.includes('k > k₀') &&
+      /straight line/i.test(lemma2.plainSummary),
+    'Lemma 2 guard: strict log-concavity accurately restricted to expanded lengths k > k₀ (straight line at k₀)'
   );
 }
 

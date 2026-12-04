@@ -20,51 +20,50 @@ type CopyState = 'idle' | 'copied' | 'failed';
 
 const VERIFY_COMMANDS: Record<VerifyTab, string> = {
   lean: [
-    '# Verify all 36 theorems in Lean 4 (v4.33.1, 0 sorry, standard axioms)',
+    '# Check all 36 proofs in Lean 4 (v4.33.1, 0 sorry, standard axioms)',
     'git clone https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions.git',
     'cd alzh-unsolved-solutions/huntington-somatic-cag-kinetics/lean',
     'lake exe cache get',
     'lake build',
   ].join('\n'),
   python: [
-    '# Run all 6/6 symbolic & 60-to-100-digit mpmath verification suites',
+    '# Run all 6/6 high-precision Python verification checks',
     'cd alzh-unsolved-solutions/huntington-somatic-cag-kinetics/analytical',
     'python3 verify_proof.py',
-    '# Checks: symbolic ODEs, 100-digit Algorithm 1, m=1 aliasing,',
-    '#         5-allele HD cohort paradox, Loewner DPI & Handsaker-2025 table',
   ].join('\n'),
 };
 
 const GLOSSARY_ITEMS = [
   {
-    term: 'CAG repeat',
-    def: 'A three-letter DNA pattern in the HTT gene. People with Huntington’s disease inherit 40 or more copies, and brain cells slowly add extra copies over decades.',
+    term: 'DNA repeat (CAG)',
+    def: 'A three-letter DNA pattern in the Huntington gene. People with the condition inherit 40 or more copies, and brain cells slowly add extra copies over decades.',
   },
   {
     term: 'Autopsy snapshot',
-    def: 'A single post-mortem count of repeat lengths in surviving brain cells at donor age T, plus the fraction of cells still alive S(T).',
+    def: 'A single after-death count of repeat lengths in surviving brain cells at one age, plus the share of cells still alive.',
   },
   {
-    term: 'Aliasing',
-    def: 'When two different sets of biological rates (fast growth + fast death vs. slow growth + slow death) produce the exact same autopsy data.',
+    term: 'Hidden overlap (aliasing)',
+    def: 'When two different diseases (fast growth + fast death vs. slow growth + slow death) leave the exact same autopsy picture.',
   },
   {
-    term: 'Residence-time gap (Δm_k)',
-    def: 'How much longer a surviving cell at age T₂ has stayed at repeat length k compared to age T₁. At 150 CAG this gap shrinks to just 5.7 hours.',
+    term: 'Timing gap (5.7 hours at 150 repeats)',
+    def: 'How much longer a surviving cell at age 60 has spent at a repeat length compared to age 45. Past 150 repeats this gap shrinks to hours.',
   },
   {
-    term: 'Loewner DPI (I_snap ⪯ I_path)',
-    def: 'A statistical law proving that cross-sectional autopsy snapshots can never beat watching live cell trajectories over time.',
+    term: 'Smooth models',
+    def: 'Fitting a smooth curve across nearby repeat lengths instead of trying to count one single repeat length at a time.',
   },
   {
-    term: 'Lean 4 (0 sorry)',
-    def: 'A computer proof checker that verifies every logical step of our 36 theorems from first axioms with zero skipped steps.',
+    term: 'Machine-checked proof (Lean 4)',
+    def: 'A computer program that checks every math step from basic rules, leaving zero skipped steps (called 0 sorry).',
   },
 ];
 
 export function ReproducibilityAndFooter() {
   const [tab, setTab] = useState<VerifyTab>('lean');
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [mathOpen, setMathOpen] = useState(false);
   const [limitsOpen, setLimitsOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
 
@@ -89,11 +88,9 @@ export function ReproducibilityAndFooter() {
           <div className="repro-grid">
             {/* Left: Dark Console for Local Verification */}
             <div className="repro-console-col">
-              <p className="eyebrow mono">REPRODUCE LOCALLY · OPEN CODE</p>
-              <h2 className="section-title">Check the proofs on your own machine</h2>
+              <h2 className="section-title">Run the checks on your own computer</h2>
               <p className="section-intro">
-                Compile all 36 Lean 4 theorems from scratch or run all 6/6 arbitrary-precision
-                Python checks in minutes.
+                Compile all 36 proofs in Lean 4 or run the 6 Python numerical tests in minutes.
               </p>
 
               <div className="console-box">
@@ -109,7 +106,7 @@ export function ReproducibilityAndFooter() {
                         setCopyState('idle');
                       }}
                     >
-                      Lean 4 (36 theorems)
+                      Lean 4 (36 proofs)
                     </button>
                     <button
                       type="button"
@@ -121,7 +118,7 @@ export function ReproducibilityAndFooter() {
                         setCopyState('idle');
                       }}
                     >
-                      Python verify_proof.py (6/6)
+                      Python checks (6/6)
                     </button>
                   </div>
 
@@ -153,8 +150,76 @@ export function ReproducibilityAndFooter() {
               </div>
             </div>
 
-            {/* Right: Collapsible Honest Limits & Plain-English Glossary */}
+            {/* Right: Collapsible Technical Details, Honest Limits & Plain-English Words */}
             <div className="repro-drawers-col">
+              <div className="drawer-card">
+                <button
+                  type="button"
+                  className="drawer-trigger"
+                  aria-expanded={mathOpen}
+                  onClick={() => setMathOpen((v) => !v)}
+                >
+                  <span className="drawer-title-wrap">
+                    <DocIcon color="currentColor" />
+                    <span className="drawer-title">Technical math details</span>
+                  </span>
+                  <span className="drawer-icon mono" aria-hidden="true">
+                    {mathOpen ? '−' : '+'}
+                  </span>
+                </button>
+                {mathOpen && (
+                  <div className="drawer-body">
+                    <ul className="limits-list">
+                      <li>
+                        <strong>CTMC model:</strong> Each neuron evolves on repeat lengths{' '}
+                        <code className="inline-code">k ≥ k₀</code> with expansion rate{' '}
+                        <code className="inline-code">λ_k &gt; 0</code>, death hazard{' '}
+                        <code className="inline-code">μ_k ≥ 0</code>, and total exit rate{' '}
+                        <code className="inline-code">γ_k = λ_k + μ_k</code>.
+                      </li>
+                      <li>
+                        <strong>Theorem 1 (Single-age aliasing):</strong> Whenever{' '}
+                        <code className="inline-code">S_(k₀)(T) &lt; 1</code>, an exact continuous
+                        family of distinct models matches both{' '}
+                        <code className="inline-code">p_(k₀,T)</code> and{' '}
+                        <code className="inline-code">S_(k₀)(T)</code> identically (closed-form
+                        affine death in Thm 1(c); universal Karlin–Proschan family in Thm 1(b)).
+                      </li>
+                      <li>
+                        <strong>Theorem 2 (Two-step recovery &amp; Algorithm 1):</strong> Two
+                        conditioned repeat histograms{' '}
+                        <code className="inline-code">(p_(k₀,T₁), p_(k₀,T₂))</code> alone uniquely
+                        recover all <code className="inline-code">λ_k</code> and all relative death
+                        differences <code className="inline-code">μ_k − μ_(k₀)</code> up to one
+                        shared baseline shift <code className="inline-code">c</code>. Adding any
+                        single survival fraction <code className="inline-code">S_(k₁)(T₃)</code>{' '}
+                        sets <code className="inline-code">c = 0</code>, pinning every absolute{' '}
+                        <code className="inline-code">μ_k</code> via globally convergent 1D
+                        bisection (even with confluent poles or <code className="inline-code">μ_k = 0</code>)
+                        and recovering <code className="inline-code">S_(k₀)(T₂)</code> algebraically.
+                      </li>
+                      <li>
+                        <strong>Theorem 3 (5-group paradox):</strong> Decreasing-age cohorts{' '}
+                        <code className="inline-code">T₁ &gt; … &gt; T_r</code> admit an exact{' '}
+                        <code className="inline-code">γ₄₅ ↔ γ₄₆</code> swap matching all 5
+                        histograms and survival fractions identically.
+                      </li>
+                      <li>
+                        <strong>Theorems 4 &amp; 5 (150-repeat cliff &amp; Loewner DPI):</strong> In
+                        the calibrated Handsaker-2025 striatal MSN model,{' '}
+                        <code className="inline-code">Δm₁₅₀ = 5.7 hr</code> (
+                        <code className="inline-code">κ_rel = 98.0</code>, collapsing as{' '}
+                        <code className="inline-code">O(γ_k⁻²)</code>), and the Loewner DPI{' '}
+                        <code className="inline-code">I_snap ⪯ I_path</code> yields{' '}
+                        <code className="inline-code">1.61×10⁹</code> vs.{' '}
+                        <code className="inline-code">180</code> cells/age (~9M× blowup at 150 CAG,
+                        ~17M× at 170 CAG).
+                      </li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+
               <div className="drawer-card">
                 <button
                   type="button"
@@ -164,7 +229,7 @@ export function ReproducibilityAndFooter() {
                 >
                   <span className="drawer-title-wrap">
                     <AlertIcon />
-                    <span className="drawer-title">Honest limits &amp; model scope</span>
+                    <span className="drawer-title">Honest limits</span>
                   </span>
                   <span className="drawer-icon mono" aria-hidden="true">
                     {limitsOpen ? '−' : '+'}
@@ -174,27 +239,27 @@ export function ReproducibilityAndFooter() {
                   <div className="drawer-body">
                     <ul className="limits-list">
                       <li>
-                        <strong>Illustrative simulations only:</strong> Every curve and cohort on
-                        this page is generated live from our mechanistic CTMC equations (no patient
-                        records or new clinical data).
+                        <strong>Simulated examples only:</strong> Every chart on this page is
+                        computed live from our math equations — no patient records or new clinical
+                        data.
                       </li>
                       <li>
-                        <strong>One-step forward jumps:</strong> The proved model tracks unit
-                        expansions (<code className="inline-code">k → k + 1</code>) and cell death (
-                        <code className="inline-code">k → Δ</code>) with constant-in-time rates.
-                        Repeat contractions or multi-step jumps need extended models.
+                        <strong>One-step forward jumps:</strong> The proved model tracks single-step
+                        repeat growth (<code className="inline-code">k → k + 1</code>) and cell
+                        death with steady rates. Repeat contractions or multi-step jumps need larger
+                        models.
                       </li>
                       <li>
-                        <strong>Donor-to-donor variation:</strong> Real donors carry DNA-repair
-                        modifier genes (like <em>MSH3</em> or <em>FAN1</em>) that shift rates across
-                        people. Our theorems cover exact noiseless population distributions; finite
-                        cohorts also need smooth pooling above 150 CAG.
+                        <strong>Differences between people:</strong> DNA-repair genes (like{' '}
+                        <em>MSH3</em> or <em>FAN1</em>) change repeat growth rates across people.
+                        Our theorems cover exact population curves; real finite studies also need
+                        smooth curve fitting above ~150 repeats.
                       </li>
                       <li>
-                        <strong>Formalization boundary:</strong> Lean 4 verifies all 36 core
-                        theorems (Lemmas 1–4, 6; Theorems 1–4; Corollary 3.1). General-gap Chebyshev
-                        multisets (Lemma 5) and Fisher-matrix DPI bounds (Theorem 5) are proved
-                        analytically and checked in <code className="inline-code">verify_proof.py</code>.
+                        <strong>What Lean 4 checks:</strong> Lean 4 checks all 36 core theorems
+                        (Lemmas 1–4, 6; Theorems 1–4; Corollary 3.1; 0 sorry). General-gap Lemma 5
+                        and Fisher-matrix Theorem 5 are proved on paper and tested in{' '}
+                        <code className="inline-code">verify_proof.py</code>.
                       </li>
                     </ul>
                   </div>

@@ -43,21 +43,21 @@ export function App() {
                 className={`nav-link${activeNav === 'cohort-paradox' ? ' active' : ''}`}
                 onClick={() => setActiveNav('cohort-paradox')}
               >
-                Cohort Paradox
+                5-Group Paradox
               </a>
               <a
                 href="#residence-cliff"
                 className={`nav-link${activeNav === 'residence-cliff' ? ' active' : ''}`}
                 onClick={() => setActiveNav('residence-cliff')}
               >
-                150-CAG Cliff
+                150-Repeat Cliff
               </a>
               <a
                 href="#lean-atlas"
                 className={`nav-link${activeNav === 'lean-atlas' ? ' active' : ''}`}
                 onClick={() => setActiveNav('lean-atlas')}
               >
-                Lean 4 Proofs
+                Math Proofs
               </a>
             </nav>
           </div>
@@ -79,7 +79,7 @@ export function App() {
               className="header-ext"
             >
               <DocIcon />
-              <span>Zenodo DOI</span>
+              <span>Paper DOI</span>
             </a>
             <a
               href={GITHUB_REPO_URL}
@@ -98,14 +98,14 @@ export function App() {
               className="mobile-nav-link"
               onClick={() => setActiveNav('cohort-paradox')}
             >
-              Paradox
+              5-Group
             </a>
             <a
               href="#residence-cliff"
               className="mobile-nav-link"
               onClick={() => setActiveNav('residence-cliff')}
             >
-              150-CAG
+              150-Cliff
             </a>
             <a
               href={ZENODO_CONCEPT_DOI_URL}
@@ -129,19 +129,19 @@ export function App() {
       </header>
 
       <main>
-        {/* Above-the-Fold Hero + Theorem 1 Viral Visual Workbench */}
+        {/* Hero + Module 1: The Autopsy Illusion */}
         <AutopsyIllusionWorkbench />
 
-        {/* Module 2: Theorem 3 5-Allele Cohort Paradox & Theorem 2 Two-Age Shatter */}
+        {/* Module 2: The 5-Group Paradox & Adding a Second Age */}
         <CohortParadoxSection />
 
-        {/* Module 3: 5.7-Hour Residence-Time Cliff & 10^7x Loewner DPI Collapse */}
+        {/* Module 3: The 5.7-Hour Cliff at 150 Repeats */}
         <ConditioningCliffSection />
 
-        {/* Module 4: 36-Theorem Machine-Checked Lean 4 Proof Atlas */}
+        {/* Module 4: 36 Machine-Checked Math Proofs */}
         <LeanProofAtlasSection />
 
-        {/* Module 5: Local Reproducibility Console, Honest Limits, Glossary & Footer */}
+        {/* Module 5: Reproduce Locally, Technical Details, Honest Limits, Words & Footer */}
         <ReproducibilityAndFooter />
       </main>
     </div>
