@@ -6,22 +6,99 @@
     <title>CAG Kinetics — Why One Brain Autopsy Can Hide Two Different Diseases</title>
     <meta
       name="description"
-      content="Interactive Huntington's disease brain-cell explorer: see why one autopsy snapshot or 5 autopsy groups can hide two different diseases, how two ages break the tie, and why repeats above 150 vanish too fast to measure directly."
+      content="Simulated Huntington's disease brain-cell model (no patient data): see why one autopsy hides distinct kinetics, how two ages plus one survival fraction recover exact rates, and browse 36 Lean 4 theorems."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://huntington-kinetics.pages.dev/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CAG Kinetics — Huntington's Somatic Expansion Explorer" />
     <meta property="og:url" content="https://huntington-kinetics.pages.dev/" />
     <meta property="og:title" content="CAG Kinetics — Why One Brain Autopsy Can Hide Two Different Diseases" />
     <meta
       property="og:description"
-      content="Slide to change the hidden Huntington's disease model and watch two different diseases leave the exact same brain autopsy picture. Backed by 36 machine-checked math proofs."
+      content="Slide to change the simulated Huntington's disease model (no patient data) and watch two different kinetics leave the exact same autopsy snapshot. Backed by 36 Lean 4 proofs (0 sorry)."
+    />
+    <meta property="og:image" content="https://huntington-kinetics.pages.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CAG Kinetics simulator showing two distinct Huntington's disease kinetic models yielding an identical single-age autopsy histogram."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CAG Kinetics — Why One Brain Autopsy Can Hide Two Different Diseases" />
     <meta
       name="twitter:description"
-      content="Interactive visual explorer for Huntington's DNA repeat growth and brain-cell loss, backed by 36 machine-checked math proofs."
+      content="Interactive simulated model (no patient data) for Huntington's somatic CAG expansion and brain-cell loss, backed by 36 machine-checked Lean 4 theorems."
     />
-    <link rel="canonical" href="https://huntington-kinetics.pages.dev/" />
+    <meta name="twitter:image" content="https://huntington-kinetics.pages.dev/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="CAG Kinetics simulator showing two distinct Huntington's disease kinetic models yielding an identical single-age autopsy histogram."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://huntington-kinetics.pages.dev/#website",
+            "url": "https://huntington-kinetics.pages.dev/",
+            "name": "CAG Kinetics — Why One Brain Autopsy Can Hide Two Different Diseases",
+            "description": "Interactive simulated model (no patient data) for Huntington's somatic CAG repeat expansion and neuronal loss, backed by 36 Lean 4 theorems.",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://orcid.org/0009-0003-9851-042X"
+            }
+          },
+          {
+            "@type": ["WebApplication", "SoftwareApplication"],
+            "@id": "https://huntington-kinetics.pages.dev/#app",
+            "name": "CAG Kinetics — Huntington's Somatic Expansion Explorer",
+            "url": "https://huntington-kinetics.pages.dev/",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Any",
+            "description": "Explore single-age autopsy non-identifiability (Theorem 1), two-age plus survival-fraction rate recovery (Theorem 2), and 36 Lean 4 theorems (0 sorry) in a simulated model with no patient data.",
+            "image": "https://huntington-kinetics.pages.dev/og-image.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions",
+            "sameAs": [
+              "https://doi.org/10.5281/zenodo.24708715"
+            ],
+            "author": {
+              "@id": "https://orcid.org/0009-0003-9851-042X"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.24708715",
+            "name": "Joint Identifiability, Aliasing, and Statistical Conditioning of Accelerating Somatic CAG Expansion and Threshold Neuronal Loss from Cross-Sectional Snapshots",
+            "headline": "Joint Identifiability, Aliasing, and Statistical Conditioning of Accelerating Somatic CAG Expansion and Threshold Neuronal Loss from Cross-Sectional Snapshots",
+            "url": "https://doi.org/10.5281/zenodo.24708715",
+            "sameAs": "https://doi.org/10.5281/zenodo.24708715",
+            "identifier": "https://doi.org/10.5281/zenodo.24708715",
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions",
+            "author": {
+              "@id": "https://orcid.org/0009-0003-9851-042X"
+            },
+            "isPartOf": {
+              "@id": "https://huntington-kinetics.pages.dev/#website"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://orcid.org/0009-0003-9851-042X",
+            "name": "Chimdindu Denalex Orakwue",
+            "sameAs": "https://orcid.org/0009-0003-9851-042X",
+            "url": "https://research-index-4t5.pages.dev/"
+          }
+        ]
+      }
+    </script>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -35,7 +112,28 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:760px;margin:2rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#14181f">
+        <h1>Why one brain autopsy can hide two different diseases</h1>
+        <p>
+          In Huntington's disease, a DNA repeat grows longer inside brain cells until they die.
+          Because we only examine human brain tissue once after death, a fast-growing, fast-dying
+          disease can leave the exact same autopsy snapshot as a slow one. All charts here use a
+          simulated math model with no patient data.
+        </p>
+        <ul>
+          <li>Theorem 1 (single-age non-identifiability): one autopsy snapshot cannot separate fast rates from slow ones.</li>
+          <li>Theorem 2 (two-part recovery): two age histograms alone recover all growth speeds (λ_k) and relative death-rate differences (μ_k − μ_(k₀)). Adding one surviving-cell fraction recovers exact absolute death rates (μ_k).</li>
+          <li>Lemma 2 (strict log-concavity): log state probabilities bend strictly downward for expanded repeat lengths k &gt; k₀. At k₀ they form a straight line.</li>
+          <li>Formal proofs: 36 Lean 4 theorems checked with 0 sorry. Simulated model with no patient data.</li>
+        </ul>
+        <nav aria-label="Related resources">
+          <a href="https://research-index-4t5.pages.dev/">Research Hub</a> ·
+          <a href="https://doi.org/10.5281/zenodo.24708715">Zenodo Paper (Concept DOI)</a> ·
+          <a href="https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions">GitHub Repository</a>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

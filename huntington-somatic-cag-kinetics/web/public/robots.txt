@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huntington-kinetics.pages.dev/sitemap.xml
