@@ -342,10 +342,52 @@ console.log('\n=== 4. Lean 4 Atlas, DOI, Simulated-Data & Zero-PII Integrity ===
   );
   const thm2IndexPlain = normalizeMarkup(thm2IndexLine);
   check(
-    /positive age/i.test(thm2IndexPlain) &&
+    /same starting repeat length k₀/i.test(thm2IndexPlain) &&
+      /distinct positive ages 0 < T₁ < T₂/i.test(thm2IndexPlain) &&
+      /positive age/i.test(thm2IndexPlain) &&
       thm2IndexPlain.includes('T₃ > 0') &&
       thm2IndexPlain.includes('k₁ ≥ k₀'),
-    'Theorem 2(b) guard: index.html Theorem 2 summary includes positive-age (T₃ > 0) and k₁ ≥ k₀ bounds'
+    'Theorem 2(b) guard: index.html Theorem 2 summary includes same starting repeat length k₀, distinct positive ages 0 < T₁ < T₂, positive-age (T₃ > 0), and k₁ ≥ k₀ bounds'
+  );
+
+  // 1c) Age-40 solver tooltip branch guard: at T₁ = T₂ = 40 yr, tooltip must state Theorem 2 does not apply
+  const solverTipStart = cohortSrc.indexOf('Live Theorem 2 Solver (2 Histograms + 1 Survival Count)');
+  const solverTipEnd = cohortSrc.indexOf('/>', solverTipStart);
+  const solverTipSlice =
+    solverTipStart >= 0 && solverTipEnd > solverTipStart
+      ? cohortSrc.slice(solverTipStart, solverTipEnd)
+      : '';
+  check(
+    solverTipSlice.includes('secondAge === 40') &&
+      solverTipSlice.includes('distinct positive ages (0 < T₁ < T₂)') &&
+      solverTipSlice.includes('T₁ = T₂ = 40 yr') &&
+      solverTipSlice.includes('does not apply (solver error: N/A)') &&
+      !solverTipSlice.includes("max error ${secondAge === 40 ? 'N/A'"),
+    'Theorem 2 Age-40 tooltip guard: CohortParadoxSection.tsx branches solver tooltip on secondAge === 40 and states distinct positive ages / does not apply at T₁ = T₂ = 40'
+  );
+
+  // 1d) Structured JSON-LD license guard: ScholarlyArticle = CC BY 4.0, WebApplication = MIT
+  const jsonLdMatch = indexHtmlSrc.match(
+    /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i
+  );
+  let scholarlyLicense = '';
+  let webAppLicense = '';
+  if (jsonLdMatch) {
+    const ld = JSON.parse(jsonLdMatch[1]);
+    const graph = Array.isArray(ld['@graph']) ? ld['@graph'] : [ld];
+    const hasType = (node, target) => {
+      const t = node?.['@type'];
+      return Array.isArray(t) ? t.includes(target) : t === target;
+    };
+    const scholarlyNode = graph.find((n) => hasType(n, 'ScholarlyArticle'));
+    const webAppNode = graph.find((n) => hasType(n, 'WebApplication'));
+    scholarlyLicense = scholarlyNode?.license ?? '';
+    webAppLicense = webAppNode?.license ?? '';
+  }
+  check(
+    scholarlyLicense === 'https://creativecommons.org/licenses/by/4.0/' &&
+      webAppLicense === 'https://opensource.org/licenses/MIT',
+    `JSON-LD license guard: ScholarlyArticle=${scholarlyLicense} (CC BY 4.0), WebApplication=${webAppLicense} (MIT)`
   );
   const reproPlain = normalizeMarkup(reproSrc);
   const reproThm2Start = reproPlain.indexOf('Theorem 2 (Two-step recovery');

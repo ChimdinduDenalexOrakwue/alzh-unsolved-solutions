@@ -807,7 +807,11 @@ export function CohortParadoxSection() {
                     align="right"
                     ariaLabel="What inputs does the live Theorem 2 solver use?"
                     title="Live Theorem 2 Solver (2 Histograms + 1 Survival Count)"
-                    content={`Inputs: both repeat histograms at positive ages 40 & ${secondAge} plus one surviving-cell fraction S₄₄(T₁) at positive age T₁ = ${Math.min(40, secondAge)} yr (k₁ = 44 ≥ k₀ = 44). Two histograms at ages 0 < T₁ < T₂ alone uniquely pin all growth speeds λ_k and relative death differences μ_k − μ₄₄; adding one survival fraction S_(k₁)(T₃) at a positive age (T₃ > 0) and starting repeat length at least k₀ (k₁ ≥ k₀) removes the baseline death shift c, recovering all exact absolute death rates μ_k (max error ${secondAge === 40 ? 'N/A' : shatter.recoveredMaxRateErr.toExponential(1)}) and the second survival count (rel err ${secondAge === 40 ? 'N/A' : shatter.recoveredS2Err.toExponential(1)}).`}
+                    content={
+                      secondAge === 40
+                        ? 'Theorem 2 requires two distinct positive ages (0 < T₁ < T₂) for the same starting repeat length k₀. Because both observations are currently set to Age 40 (T₁ = T₂ = 40 yr), the two snapshots are identical and Theorem 2 recovery does not apply (solver error: N/A). Move the slider to any age other than 40 to run live recovery.'
+                        : `Inputs: both repeat histograms for the same starting repeat length k₀ = 44 at distinct positive ages ${Math.min(40, secondAge)} & ${Math.max(40, secondAge)} yr plus one surviving-cell fraction S₄₄(T₁) at positive age T₁ = ${Math.min(40, secondAge)} yr (k₁ = 44 ≥ k₀ = 44). Two histograms for the same starting length k₀ = 44 at distinct positive ages 0 < T₁ < T₂ alone uniquely pin all growth speeds λ_k and relative death differences μ_k − μ₄₄; adding one survival fraction S_(k₁)(T₃) at a positive age (T₃ > 0) and starting repeat length at least k₀ (k₁ ≥ k₀) removes the baseline death shift c, recovering all exact absolute death rates μ_k (max error ${shatter.recoveredMaxRateErr.toExponential(1)}) and the second survival count (rel err ${shatter.recoveredS2Err.toExponential(1)}).`
+                    }
                   />
                 </div>
               </div>
