@@ -46,9 +46,9 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
   {
     id: 'single-snapshot',
     number: '1',
-    title: 'Single Autopsy Illusion',
+    title: 'Single Autopsy',
     summary:
-      'Once any brain cell can die, one autopsy snapshot can never tell fast growth and fast death apart from a slower disease.',
+      'If any cells die, one age never separates growth from loss.',
     theoremCount: 12,
   },
   {
@@ -56,7 +56,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '2',
     title: 'Two-Age Recovery',
     summary:
-      'Two positive ages for the same starting repeat lock in all growth speeds and relative death differences. Add one survival count at a positive age and at least that starting repeat to lock in exact total death rates too.',
+      'Two positive ages pin growth and relative death; one survival count at a positive age and at least that starting repeat pins total death.',
     theoremCount: 9,
   },
   {
@@ -64,7 +64,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '3',
     title: '5-Group Paradox',
     summary:
-      'Mixing autopsy groups where longer repeats die younger still hides two different diseases — until you add a second age.',
+      'Decreasing-age cohorts still alias until one allele has two ages.',
     theoremCount: 10,
   },
   {
@@ -72,7 +72,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '4',
     title: '150-Repeat Cliff',
     summary:
-      'Near 150 repeats, cells stay for days instead of years. The age signal shrinks to hours, making single-repeat autopsy counts millions of times harder.',
+      'Residence time shrinks to days and age signal to hours.',
     theoremCount: 5,
   },
 ];

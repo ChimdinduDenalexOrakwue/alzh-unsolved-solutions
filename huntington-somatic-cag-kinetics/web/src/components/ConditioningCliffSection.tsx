@@ -70,13 +70,13 @@ export function ConditioningCliffSection() {
   const tauPath = useMemo(() => buildPath((i) => plotPoints[i].tauYr), [plotPoints]);
   const constPath = useMemo(() => buildPath((i) => plotPoints[i].dmConstYr), [plotPoints]);
 
-  // Right SVG: Plain Visual Comparison Bar (log10 cells/age from 10^1 to 10^11)
+  // Right SVG: Cell-Count Comparison Bar (log10 cells/age from 10^1 to 10^11)
   const wR = 540;
-  const hR = 250;
-  const rPadL = 148;
+  const hR = 236;
+  const rPadL = 96;
   const rPadR = 20;
   const rPadT = 26;
-  const rPadB = 40;
+  const rPadB = 38;
   const rPlotW = wR - rPadL - rPadR;
   const rPlotH = hR - rPadT - rPadB;
 
@@ -89,25 +89,22 @@ export function ConditioningCliffSection() {
 
   const bars = [
     {
-      label: 'Tracking live cells',
-      sub: 'Watching cell speed over time',
+      label: 'Live speed',
       val: pt.mPathGam,
       color: '#16735B',
       y: rPadT + 14,
     },
     {
-      label: 'Live cell death rate',
-      sub: 'Watching cells die over time',
+      label: 'Live death',
       val: pt.mPathMu,
       color: '#2457C5',
-      y: rPadT + 68,
+      y: rPadT + 66,
     },
     {
-      label: 'Autopsy snapshots',
-      sub: 'Single-length count at 2 ages',
+      label: 'Autopsy',
       val: pt.mLocalGam,
       color: '#C84B31',
-      y: rPadT + 122,
+      y: rPadT + 118,
     },
   ];
 
@@ -119,26 +116,18 @@ export function ConditioningCliffSection() {
       <div className="container">
         <div className="section-head-row">
           <div className="section-head-copy">
-            <h2 className="section-title">Why late-stage repeats vanish too fast to measure</h2>
-            <p className="section-intro">
-              Once a DNA repeat grows past 150 copies, brain cells rush past each length in just
-              days. That tiny age signal makes single-repeat autopsy counts millions of times harder
-              — so smooth curves are required above ~150 repeats.
-            </p>
+            <h2 className="section-title">The 150-repeat cliff</h2>
           </div>
-          <span className="sim-pill mono">
-            Simulated brain-cell model · no patient data
-          </span>
         </div>
 
         <div className="workbench-plate">
-          {/* Plain DNA Repeat Length Scrubber */}
+          {/* DNA Repeat Length Scrubber */}
           <div className="control-bar">
             <div className="dial-group">
               <div className="dial-header">
                 <span className="dial-label-wrap">
                   <label htmlFor="cag-scrubber" className="control-label">
-                    DNA repeat length: <span className="mono">{selectedCag} repeats</span>
+                    CAG length: <span className="mono">{selectedCag}</span>
                   </label>
                   <InfoTooltip
                     ariaLabel="Technical details for the 150-repeat speed cliff"
@@ -147,7 +136,7 @@ export function ConditioningCliffSection() {
                   />
                 </span>
                 <span className="dial-readout mono">
-                  {formatMultiplier(pt.inflationRatio)} harder via autopsy
+                  {formatMultiplier(pt.inflationRatio)}
                 </span>
               </div>
               <input
@@ -161,8 +150,8 @@ export function ConditioningCliffSection() {
                 onChange={(e) => setSelectedCag(parseInt(e.target.value, 10))}
               />
               <div className="slider-endpoints">
-                <span>43 repeats (slow early stage)</span>
-                <span>170 repeats (fast late stage)</span>
+                <span>43</span>
+                <span>170</span>
               </div>
             </div>
 
@@ -174,38 +163,32 @@ export function ConditioningCliffSection() {
                   className={`cag-pill mono${selectedCag === k ? ' active' : ''}${k === 150 ? ' cliff-pill' : ''}`}
                   onClick={() => setSelectedCag(k)}
                 >
-                  {k === 150 ? '150 · Cliff' : `${k}`}
+                  {k}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Live 4-Cell Plain-English Readout Bar */}
+          {/* Live 4-Cell Readout Bar */}
           <div className="kpi-ledger">
             <div className="kpi-cell">
-              <span className="kpi-label">Average stay at {selectedCag} repeats</span>
+              <span className="kpi-label">Mean stay</span>
               <span className="kpi-val mono">{formatDuration(pt.tauYr)}</span>
-              <span className="kpi-sub">Before growing or dying</span>
             </div>
             <div className="kpi-cell kpi-cell-highlight">
-              <span className="kpi-label">Timing gap (Age 45 vs. 60)</span>
+              <span className="kpi-label">Age gap (45 vs 60)</span>
               <span className="kpi-val mono">{formatDuration(pt.dmYr)}</span>
-              <span className="kpi-sub">Age signal left in autopsy</span>
             </div>
             <div className="kpi-cell">
-              <span className="kpi-label">Tracking live cells</span>
+              <span className="kpi-label">Live tracking</span>
               <span className="kpi-val mono kpi-pine">
                 {formatPlainCells(pt.mPathGam)} cells/age
               </span>
-              <span className="kpi-sub">Needed for 10% accuracy</span>
             </div>
             <div className="kpi-cell">
-              <span className="kpi-label">Autopsy snapshots</span>
+              <span className="kpi-label">Autopsy snapshot</span>
               <span className="kpi-val mono kpi-verm">
                 {formatPlainCells(pt.mLocalGam)} cells/age
-              </span>
-              <span className="kpi-sub">
-                {formatMultiplier(pt.inflationRatio)} harder than live tracking
               </span>
             </div>
           </div>
@@ -215,9 +198,9 @@ export function ConditioningCliffSection() {
             {/* LEFT: Speed Cliff */}
             <div className="chart-panel">
               <div className="chart-panel-head">
-                <h3 className="panel-title">1. Cells flash through long repeats</h3>
+                <h3 className="panel-title">Residence time &amp; age gap</h3>
                 <span className="delta-badge mono shifted">
-                  {formatDuration(pt.dmYr)} gap
+                  {formatDuration(pt.dmYr)}
                 </span>
               </div>
 
@@ -251,9 +234,9 @@ export function ConditioningCliffSection() {
                   fill="#A63923"
                   fontSize="8.5"
                   fontWeight="600"
-                  fontFamily="IBM Plex Sans, sans-serif"
+                  fontFamily="JetBrains Mono, monospace"
                 >
-                  150+ repeats →
+                  150+ →
                 </text>
 
                 {[
@@ -357,34 +340,34 @@ export function ConditioningCliffSection() {
                   fontSize="9"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  DNA repeat length (log time scale)
+                  CAG repeats
                 </text>
               </svg>
 
               <div className="chart-legend">
                 <span className="legend-item">
-                  <span className="swatch swatch-verm-solid" /> Timing gap (Age 45 vs. 60)
+                  <span className="swatch swatch-verm-solid" /> Age gap
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-pine-solid" /> Average stay time
+                  <span className="swatch swatch-pine-solid" /> Mean stay
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-muted-dash" /> Steady-speed baseline
+                  <span className="swatch swatch-muted-dash" /> Constant rate
                 </span>
               </div>
             </div>
 
-            {/* RIGHT: Visual Cell-Count Comparison Bar */}
+            {/* RIGHT: Cell-Count Comparison Bar */}
             <div className="chart-panel">
               <div className="chart-panel-head">
                 <h3 className="panel-title">
-                  2. Cells needed per age at {selectedCag} repeats
+                  Cells / age ({selectedCag} CAG)
                 </h3>
                 <InfoTooltip
                   align="right"
                   ariaLabel="Math details on why autopsy counts blow up (Theorem 5)"
                   title="Information Loss Law (Theorem 5 · Loewner DPI)"
-                  content="By the Loewner Data Processing Inequality (I_snap ⪯ I_path), static autopsy snapshots can never carry more statistical information than tracking live cell paths. At 150 repeats, a single-length autopsy needs 1.61 billion cells/age vs. 180 cells/age for live tracking (~9 million× harder; ~17 million× at 170 repeats)."
+                  content="By the Loewner Data Processing Inequality (I_snap ⪯ I_path), static autopsy snapshots can never carry more statistical information than tracking live cell paths. At 150 repeats, a single-length autopsy needs 1.61 billion cells/age vs. 180 cells/age for live tracking (~9 million× harder; ~17 million× at 170 repeats), so smooth pooling across repeat lengths is required above ~150 CAG."
                 />
               </div>
 
@@ -411,7 +394,7 @@ export function ConditioningCliffSection() {
                   fontWeight="600"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Typical lab (10k–100k)
+                  Lab (10k–100k)
                 </text>
 
                 {[
@@ -455,7 +438,7 @@ export function ConditioningCliffSection() {
                     <g key={bar.label}>
                       <text
                         x={rPadL - 10}
-                        y={bar.y + 13}
+                        y={bar.y + 19}
                         textAnchor="end"
                         fill="#14181F"
                         fontSize="10.2"
@@ -463,16 +446,6 @@ export function ConditioningCliffSection() {
                         fontFamily="IBM Plex Sans, sans-serif"
                       >
                         {bar.label}
-                      </text>
-                      <text
-                        x={rPadL - 10}
-                        y={bar.y + 26}
-                        textAnchor="end"
-                        fill="#5F6877"
-                        fontSize="8.5"
-                        fontFamily="IBM Plex Sans, sans-serif"
-                      >
-                        {bar.sub}
                       </text>
                       <rect
                         x={rPadL}
@@ -514,17 +487,9 @@ export function ConditioningCliffSection() {
                   fontSize="9"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Cells needed per donor age (log scale)
+                  Cells / age (log)
                 </text>
               </svg>
-
-              <div className="chart-legend">
-                <span className="legend-note">
-                  <strong>Why smooth models are required:</strong> Above ~150 repeats, studies must
-                  group nearby lengths or fit smooth curves (~9 million× harder at 150, up to ~17
-                  million× at 170).
-                </span>
-              </div>
             </div>
           </div>
         </div>

@@ -64,27 +64,23 @@ export function LeanProofAtlasSection() {
         <div className="section-head-row">
           <div className="section-head-copy">
             <h2 className="section-title section-title-with-tip">
-              36 machine-checked math proofs — zero gaps{' '}
+              Lean 4 proofs{' '}
               <InfoTooltip
                 ariaLabel="What does Lean 4 machine-checked verification mean?"
                 title="Checked Line by Line in Lean 4"
                 content="Every theorem in HuntingtonCAG.lean (5,360 lines, Lean 4 v4.33.1) is checked by a computer proof verifier using only standard math axioms (propext, Classical.choice, Quot.sound), with zero unproven steps (0 sorry)."
               />
             </h2>
-            <p className="section-intro">
-              A computer proof checker verified every logical step of all four results from basic
-              rules, with zero skipped steps.
-            </p>
           </div>
 
           <div className="lean-cert-strip mono">
-            <span className="cert-pill cert-pill-pine">{LEAN_TOTAL_THEOREMS} Proofs</span>
-            <span className="cert-pill">{LEAN_TOTAL_LINES.toLocaleString()} Lines</span>
-            <span className="cert-pill">0 Unproven Steps</span>
+            <span className="cert-pill cert-pill-pine">{LEAN_TOTAL_THEOREMS} theorems</span>
+            <span className="cert-pill">{LEAN_TOTAL_LINES.toLocaleString()} lines</span>
+            <span className="cert-pill">0 sorry</span>
           </div>
         </div>
 
-        {/* 4 Clean Plain-English Summary Cards */}
+        {/* 4 Summary Cards */}
         <div className="proof-summary-grid">
           {PROOF_CATEGORY_SUMMARIES.map((card) => (
             <button
@@ -97,14 +93,14 @@ export function LeanProofAtlasSection() {
                 <h3 className="proof-summary-title">
                   {card.number}. {card.title}
                 </h3>
-                <span className="proof-summary-count mono">{card.theoremCount} proofs</span>
+                <span className="proof-summary-count mono">{card.theoremCount}</span>
               </div>
               <p className="proof-summary-text">{card.summary}</p>
             </button>
           ))}
         </div>
 
-        {/* Clean Expandable Searchable 36-Theorem Table */}
+        {/* Expandable Searchable 36-Theorem Table */}
         <div className="proof-browser-panel">
           <button
             type="button"
@@ -113,9 +109,9 @@ export function LeanProofAtlasSection() {
             onClick={() => setBrowseOpen((v) => !v)}
           >
             <span className="proof-browser-toggle-left">
-              <strong>Browse all 36 Lean 4 proofs</strong>
+              <strong>Browse all 36 Lean 4 theorems</strong>
               <span className="proof-browser-sub mono">
-                5,360 lines · 0 unproven steps (0 sorry) · standard axioms only · GitHub source links
+                HuntingtonCAG.lean · 0 sorry
               </span>
             </span>
             <span className="drawer-icon mono" aria-hidden="true">

@@ -801,6 +801,11 @@ section[id] {
   flex-wrap: wrap;
 }
 
+.invariance-strip-compact {
+  justify-content: flex-end;
+  padding: 9px 18px;
+}
+
 .shatter-strip {
   background: var(--cobalt-tint);
   border-top-color: var(--cobalt-border);

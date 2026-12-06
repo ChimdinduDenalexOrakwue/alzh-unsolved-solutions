@@ -125,17 +125,15 @@ export function AutopsyIllusionWorkbench() {
   return (
     <section id="autopsy-illusion" className="hero-workbench-section">
       <div className="container">
-        {/* Clean Plain-English Masthead */}
+        {/* Masthead */}
         <div className="masthead-row">
           <div className="masthead-copy">
             <h1 className="hero-title">
-              Why one brain autopsy can hide two different diseases
+              One brain autopsy can hide two diseases
             </h1>
             <p className="hero-subtitle">
-              In Huntington&apos;s disease, a DNA repeat grows longer inside brain cells until they
-              die. Because we can only examine human brain tissue once (after death), a
-              fast-growing, fast-dying disease can leave the{' '}
-              <strong>exact same autopsy picture</strong> as a slow one.
+              In Huntington&apos;s disease, fast expansion with fast cell loss leaves an{' '}
+              <strong>identical single-age snapshot</strong>.
             </p>
           </div>
           <div className="masthead-meta">
@@ -145,16 +143,16 @@ export function AutopsyIllusionWorkbench() {
 
         {/* Interactive Autopsy Illusion Workbench */}
         <div className="workbench-plate">
-          {/* Plain-English Tactile Control Bar */}
+          {/* Control Bar */}
           <div className="control-bar">
             <div className="dial-group">
               <div className="dial-header">
                 <span className="dial-label-wrap">
                   <label htmlFor="thm1-dial" className="control-label">
-                    Slide to change the hidden disease
+                    Hidden kinetics
                   </label>
                   <InfoTooltip
-                    ariaLabel="Math details for the hidden disease slider"
+                    ariaLabel="Math details for the hidden kinetics slider"
                     title="Math Behind This Slider (Theorem 1)"
                     content={`Shifts both repeat growth speed (λ_k) and cell death rate (μ_k) together using Theorem 1 (c = ${cVal.toFixed(3)} yr⁻¹${preset === 'threshold' ? `, steep threshold s = ${((cVal / THEOREM1_C_MAX) * 0.92).toFixed(2)}` : ''}). The browser solves both continuous-time Markov chains live from scratch—and both leave the exact same autopsy snapshot.`}
                   />
@@ -178,8 +176,8 @@ export function AutopsyIllusionWorkbench() {
                 }}
               />
               <div className="slider-endpoints">
-                <span>Slower growth &amp; milder death</span>
-                <span>Faster growth &amp; steeper death</span>
+                <span>Slow</span>
+                <span>Fast</span>
               </div>
             </div>
 
@@ -197,7 +195,7 @@ export function AutopsyIllusionWorkbench() {
                 aria-pressed={preset === 'threshold'}
                 onClick={handleToggleThreshold}
               >
-                Steep Threshold
+                Threshold
               </button>
               <button
                 type="button"
@@ -213,14 +211,14 @@ export function AutopsyIllusionWorkbench() {
 
           {/* Dual Live Charts */}
           <div className="dual-chart-grid">
-            {/* LEFT CHART: What is really happening in the brain */}
+            {/* LEFT CHART: True rates */}
             <div className="chart-panel">
               <div className="chart-panel-head">
-                <h2 className="panel-title">1. What is really happening in the brain</h2>
+                <h2 className="panel-title">True rates</h2>
                 <span className={`delta-badge mono${isShifted ? ' shifted' : ''}`}>
                   {isShifted
-                    ? `Growth +${lamPctDiff}% · Death ${data.muRatioAtTail.toFixed(1)}×`
-                    : 'Same disease'}
+                    ? `λ +${lamPctDiff}% · μ ${data.muRatioAtTail.toFixed(1)}×`
+                    : 'Baseline'}
                 </span>
               </div>
 
@@ -228,7 +226,7 @@ export function AutopsyIllusionWorkbench() {
                 viewBox={`0 0 ${leftW} ${leftH}`}
                 className="chart-svg"
                 role="img"
-                aria-label="Chart of repeat growth speed and cell death rate inside the brain comparing the slower baseline disease against the faster hidden disease"
+                aria-label="Chart of repeat growth speed and cell death rate inside the brain comparing the baseline model against the shifted hidden model"
               >
                 {/* Y-axis gridlines */}
                 {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
@@ -276,7 +274,7 @@ export function AutopsyIllusionWorkbench() {
                   fillOpacity="0.14"
                 />
 
-                {/* Slower baseline curves (dashed) */}
+                {/* Baseline curves (dashed) */}
                 <path
                   d={linePath((i) => data.points[i].muBase)}
                   fill="none"
@@ -294,7 +292,7 @@ export function AutopsyIllusionWorkbench() {
                   opacity="0.72"
                 />
 
-                {/* Hidden shifted disease curves (solid bold) */}
+                {/* Shifted curves (solid bold) */}
                 <path
                   d={linePath((i) => data.points[i].muShift)}
                   fill="none"
@@ -346,28 +344,28 @@ export function AutopsyIllusionWorkbench() {
                   fontSize="9.2"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  DNA repeat length (rate per year)
+                  CAG repeats (yr⁻¹)
                 </text>
               </svg>
 
               <div className="chart-legend">
                 <span className="legend-item">
-                  <span className="swatch swatch-pine-solid" /> Repeat growth speed
+                  <span className="swatch swatch-pine-solid" /> Growth λ
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-verm-solid" /> Cell death rate
+                  <span className="swatch swatch-verm-solid" /> Death μ
                 </span>
                 <span className="legend-item legend-muted">
-                  <span className="swatch swatch-muted-dash" /> Original slow curve
+                  <span className="swatch swatch-muted-dash" /> Baseline
                 </span>
               </div>
             </div>
 
-            {/* RIGHT CHART: What the autopsy shows */}
+            {/* RIGHT CHART: Autopsy snapshot */}
             <div className="chart-panel">
               <div className="chart-panel-head">
-                <h2 className="panel-title">2. What the autopsy shows (Age {data.T})</h2>
-                <span className="match-badge">100% Identical Autopsy</span>
+                <h2 className="panel-title">Autopsy (Age {data.T})</h2>
+                <span className="match-badge">Identical</span>
               </div>
 
               <svg
@@ -404,7 +402,7 @@ export function AutopsyIllusionWorkbench() {
                   );
                 })}
 
-                {/* Bars: Faster disease cobalt fill + Slower disease crisp dashed outline */}
+                {/* Bars */}
                 {data.points.map((pt, i) => {
                   const cx = padL + (i + 0.5) * barSlotW;
                   const hBase = histBottom - yHist(pt.pBase);
@@ -448,7 +446,7 @@ export function AutopsyIllusionWorkbench() {
                   );
                 })}
 
-                {/* Plain Surviving Neurons Gauge */}
+                {/* Surviving Neurons Gauge */}
                 <text
                   x={survBarX}
                   y={survY - 6}
@@ -457,8 +455,7 @@ export function AutopsyIllusionWorkbench() {
                   fontWeight="600"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Surviving neurons: {(data.SBase * 100).toFixed(2)}% vs.{' '}
-                  {(data.SShift * 100).toFixed(2)}%
+                  Alive: {(data.SBase * 100).toFixed(2)}% vs. {(data.SShift * 100).toFixed(2)}%
                 </text>
                 <rect
                   x={survBarX}
@@ -494,24 +491,20 @@ export function AutopsyIllusionWorkbench() {
 
               <div className="chart-legend">
                 <span className="legend-item">
-                  <span className="swatch swatch-cobalt-fill" /> Surviving cells by DNA length
+                  <span className="swatch swatch-cobalt-fill" /> Shifted
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-ink-dash" /> Original disease (exact match)
+                  <span className="swatch swatch-ink-dash" /> Baseline
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Clean Plain-English Proof Strip */}
-          <div className="invariance-strip">
-            <p className="takeaway-line">
-              <strong>Move the slider.</strong> The left curves change sharply while the autopsy on
-              the right stays frozen.
-            </p>
+          {/* Live Invariance Metrics Strip */}
+          <div className="invariance-strip invariance-strip-compact">
             <div className="invariance-metrics">
               <div className="metric-pill">
-                <span className="metric-pill-label">Histogram diff:</span>
+                <span className="metric-pill-label mono">Δp</span>
                 <span className="metric-pill-val mono">{formatPlainPct(data.maxHistDiff)}</span>
                 <InfoTooltip
                   align="right"
@@ -521,7 +514,7 @@ export function AutopsyIllusionWorkbench() {
                 />
               </div>
               <div className="metric-pill">
-                <span className="metric-pill-label">Survival diff:</span>
+                <span className="metric-pill-label mono">ΔS</span>
                 <span className="metric-pill-val mono">{formatPlainPct(data.survDiff)}</span>
                 <InfoTooltip
                   align="right"

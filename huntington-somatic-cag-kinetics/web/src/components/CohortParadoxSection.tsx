@@ -90,13 +90,12 @@ export function CohortParadoxSection() {
         <div className="section-head-row">
           <div className="section-head-copy">
             <h2 className="section-title">
-              Why mixing 5 autopsy groups still fails — and how two ages fix it
+              5-group paradox &amp; two-age recovery
             </h2>
           </div>
-          <span className="sim-pill mono">Simulated 5-group example · no patient data</span>
         </div>
 
-        {/* Visual 2-Mode Toggle */}
+        {/* 2-Mode Toggle */}
         <div className="mode-toggle-bar">
           <div className="segmented-tabs mode-tabs" role="tablist" aria-label="Choose view">
             <button
@@ -106,7 +105,7 @@ export function CohortParadoxSection() {
               className={`seg-btn${mode === 'paradox' ? ' active' : ''}`}
               onClick={() => setMode('paradox')}
             >
-              The 5-Group Paradox (Problem)
+              5-Group Paradox
             </button>
             <button
               type="button"
@@ -118,36 +117,32 @@ export function CohortParadoxSection() {
                 setMode('shatter');
               }}
             >
-              Add a Second Age (Our Fix)
+              Two-Age Recovery
             </button>
           </div>
         </div>
 
-        {/* Crisp 1-Sentence Plain Explanation for the Active Mode */}
         {mode === 'paradox' ? (
           <p className="mode-lead">
-            People born with longer DNA repeats tend to die younger. Even combining 5 autopsy
-            groups at different ages still hides which cells grow fast and which die fast.
+            Longer inherited repeats die younger — five age groups still alias.
           </p>
         ) : (
           <p className="mode-lead">
-            Compare the <strong>same</strong> starting repeat length at{' '}
-            <strong>two different positive ages</strong> — the hidden models split right away. Two
-            ages give all growth speeds and relative death differences. Add{' '}
-            <strong>one surviving-cell count</strong> at a positive age (and at least that starting
-            repeat length) to lock in exact total death rates too.
+            Same starting repeat at <strong>two distinct positive ages</strong> pins growth speeds
+            and relative death differences. Adding <strong>one surviving-cell count</strong> at a
+            positive age (and at least that starting repeat length) pins exact absolute death rates.
           </p>
         )}
 
         {mode === 'paradox' ? (
           <div className="workbench-plate">
-            {/* Plain Slider Bar */}
+            {/* Slider Bar */}
             <div className="control-bar">
               <div className="dial-group">
                 <div className="dial-header">
                   <span className="dial-label-wrap">
                     <label htmlFor="cohort-dial" className="control-label">
-                      Slide to swap the hidden disease rates
+                      Rate swap
                     </label>
                     <InfoTooltip
                       ariaLabel="Math details for the 5-group hidden swap"
@@ -155,7 +150,7 @@ export function CohortParadoxSection() {
                       content={`At 100%, Model B swaps exit rates γ₄₅ ↔ γ₄₆ (2Λ ↔ 4Λ, with Λ = ${paradox.lambdaScale.toFixed(4)} yr⁻¹ and ρ = ${paradox.rho.toFixed(4)}) and tunes upstream rates so all 5 autopsy groups match to < 1e-14.`}
                     />
                   </span>
-                  <span className="dial-readout mono">{Math.round(swapStrength * 100)}% swap</span>
+                  <span className="dial-readout mono">{Math.round(swapStrength * 100)}%</span>
                 </div>
                 <input
                   id="cohort-dial"
@@ -168,8 +163,8 @@ export function CohortParadoxSection() {
                   onChange={(e) => setSwapStrength(parseFloat(e.target.value))}
                 />
                 <div className="slider-endpoints">
-                  <span>Same disease</span>
-                  <span>Full hidden swap</span>
+                  <span>0%</span>
+                  <span>100%</span>
                 </div>
               </div>
 
@@ -179,14 +174,14 @@ export function CohortParadoxSection() {
                   className="secondary-btn compact-btn"
                   onClick={() => setSwapStrength(0)}
                 >
-                  Reset (0%)
+                  0%
                 </button>
                 <button
                   type="button"
                   className="secondary-btn compact-btn"
                   onClick={() => setSwapStrength(1)}
                 >
-                  Full Swap (100%)
+                  100%
                 </button>
               </div>
             </div>
@@ -195,11 +190,11 @@ export function CohortParadoxSection() {
               {/* LEFT: Diverging Hidden Rates */}
               <div className="chart-panel">
                 <div className="chart-panel-head">
-                  <h3 className="panel-title">1. Hidden growth &amp; death rates diverge</h3>
+                  <h3 className="panel-title">Hidden rates</h3>
                   <span className={`delta-badge mono${swapStrength > 0.02 ? ' shifted' : ''}`}>
                     {swapStrength > 0.02
-                      ? `Growth ${lamRatio44.toFixed(1)}× · Death ${muRatio45.toFixed(1)}×`
-                      : 'No swap active'}
+                      ? `λ ${lamRatio44.toFixed(1)}× · μ ${muRatio45.toFixed(1)}×`
+                      : '0%'}
                   </span>
                 </div>
 
@@ -227,7 +222,7 @@ export function CohortParadoxSection() {
                     fontWeight="600"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    Hidden swap zone (44–46)
+                    Swap (44–46)
                   </text>
 
                   {[0, 0.5, 1].map((frac) => {
@@ -317,36 +312,34 @@ export function CohortParadoxSection() {
                     fontSize="9"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    DNA repeat length (rate per year)
+                    CAG repeats (yr⁻¹)
                   </text>
                 </svg>
 
                 <div className="chart-legend">
                   <span className="legend-item">
-                    <span className="swatch swatch-cobalt-solid" /> Disease A death
+                    <span className="swatch swatch-cobalt-solid" /> A μ
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-verm-solid" /> Disease B death
+                    <span className="swatch swatch-verm-solid" /> B μ
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-pine-light" /> Disease A growth
+                    <span className="swatch swatch-pine-light" /> A λ
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-pine-solid" /> Disease B growth
+                    <span className="swatch swatch-pine-solid" /> B λ
                   </span>
                 </div>
               </div>
 
-              {/* RIGHT: All 5 Groups Stay 100% Identical */}
+              {/* RIGHT: All 5 Groups */}
               <div className="chart-panel">
                 <div className="chart-panel-head">
-                  <h3 className="panel-title">
-                    2. All 5 autopsy groups stay identical
-                  </h3>
-                  <span className="match-badge">5/5 Identical</span>
+                  <h3 className="panel-title">All 5 groups</h3>
+                  <span className="match-badge">5/5 match</span>
                 </div>
 
-                {/* Visual 5-Card Strip */}
+                {/* 5-Card Strip */}
                 <div
                   className="cohort-slice-grid"
                   role="tablist"
@@ -361,13 +354,12 @@ export function CohortParadoxSection() {
                       className={`cohort-slice-btn${idx === selectedSliceIdx ? ' active' : ''}`}
                       onClick={() => setSelectedSliceIdx(idx)}
                     >
-                      <span className="slice-allele">
-                        {sl.allele} repeats · Age {sl.age}
+                      <span className="slice-allele mono">
+                        {sl.allele} · {sl.age}y
                       </span>
                       <span className="slice-surv mono">
-                        Alive {(sl.SA * 100).toFixed(1)}%
+                        S {(sl.SA * 100).toFixed(1)}%
                       </span>
-                      <span className="slice-diff">100% Match</span>
                     </button>
                   ))}
                 </div>
@@ -376,7 +368,7 @@ export function CohortParadoxSection() {
                   viewBox={`0 0 ${wHist} ${hHist}`}
                   className="chart-svg"
                   role="img"
-                  aria-label={`Autopsy bar chart for starting length ${activeSlice.allele} repeats at age ${activeSlice.age} showing exact overlap between Disease A and Disease B`}
+                  aria-label={`Autopsy bar chart for starting length ${activeSlice.allele} repeats at age ${activeSlice.age} showing exact overlap between Model A and Model B`}
                 >
                   {[0, 0.5, 1].map((frac) => {
                     const val = frac * yMaxSlice;
@@ -453,39 +445,35 @@ export function CohortParadoxSection() {
                     fontSize="9"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    Surviving cells in {activeSlice.allele}-repeat group (Age {activeSlice.age})
+                    CAG repeats ({activeSlice.allele} · Age {activeSlice.age})
                   </text>
                 </svg>
 
                 <div className="chart-legend">
                   <span className="legend-item">
-                    <span className="swatch swatch-cobalt-fill" /> Disease A autopsy
+                    <span className="swatch swatch-cobalt-fill" /> Model A
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-verm-dash" /> Disease B autopsy (100% match)
+                    <span className="swatch swatch-verm-dash" /> Model B
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="invariance-strip">
-              <p className="takeaway-line">
-                <strong>All 5 groups stay locked together.</strong> Open{' '}
-                <button
-                  type="button"
-                  className="inline-switch-link"
-                  onClick={() => {
-                    if (swapStrength < 0.1) setSwapStrength(1.0);
-                    setMode('shatter');
-                  }}
-                >
-                  Add a Second Age →
-                </button>{' '}
-                to watch them split apart.
-              </p>
+              <button
+                type="button"
+                className="inline-switch-link"
+                onClick={() => {
+                  if (swapStrength < 0.1) setSwapStrength(1.0);
+                  setMode('shatter');
+                }}
+              >
+                Test second age →
+              </button>
               <div className="invariance-metrics">
                 <div className="metric-pill">
-                  <span className="metric-pill-label">Max histogram diff:</span>
+                  <span className="metric-pill-label mono">Max Δp</span>
                   <span className="metric-pill-val mono">
                     {formatPlainPct(paradox.overallMaxHistDiff)}
                   </span>
@@ -497,7 +485,7 @@ export function CohortParadoxSection() {
                   />
                 </div>
                 <div className="metric-pill">
-                  <span className="metric-pill-label">Max survival diff:</span>
+                  <span className="metric-pill-label mono">Max ΔS</span>
                   <span className="metric-pill-val mono">
                     {formatPlainPct(paradox.overallMaxSurvDiff)}
                   </span>
@@ -512,14 +500,14 @@ export function CohortParadoxSection() {
             </div>
           </div>
         ) : (
-          /* TAB 2: Add a Second Age (Theorem 2 Two-Step Exact Recovery) */
+          /* TAB 2: Two-Age Recovery (Theorem 2 Two-Step Exact Recovery) */
           <div className="workbench-plate">
             <div className="control-bar">
               <div className="dial-group">
                 <div className="dial-header">
                   <span className="dial-label-wrap">
                     <label htmlFor="second-age-slider" className="control-label">
-                      Pick a second age for the 44-repeat group
+                      Second age (44 CAG)
                     </label>
                     <InfoTooltip
                       ariaLabel="How two ages recover growth speeds and death rates (Theorem 2)"
@@ -528,7 +516,7 @@ export function CohortParadoxSection() {
                     />
                   </span>
                   <span className="dial-readout mono">
-                    Age {secondAge} vs. Age 40
+                    Age {secondAge} vs. 40
                   </span>
                 </div>
                 <input
@@ -542,8 +530,8 @@ export function CohortParadoxSection() {
                   onChange={(e) => setSecondAge(parseInt(e.target.value, 10))}
                 />
                 <div className="slider-endpoints">
-                  <span>Younger (Age 6)</span>
-                  <span>Older (Age 72)</span>
+                  <span>Age 6</span>
+                  <span>Age 72</span>
                 </div>
               </div>
 
@@ -553,21 +541,21 @@ export function CohortParadoxSection() {
                   className={`secondary-btn compact-btn${secondAge === 8 ? ' active-outline' : ''}`}
                   onClick={() => setSecondAge(8)}
                 >
-                  Age 8
+                  8y
                 </button>
                 <button
                   type="button"
                   className={`secondary-btn compact-btn${secondAge === 15 ? ' active-outline' : ''}`}
                   onClick={() => setSecondAge(15)}
                 >
-                  Age 15
+                  15y
                 </button>
                 <button
                   type="button"
                   className={`secondary-btn compact-btn${secondAge === 65 ? ' active-outline' : ''}`}
                   onClick={() => setSecondAge(65)}
                 >
-                  Age 65
+                  65y
                 </button>
               </div>
             </div>
@@ -576,15 +564,15 @@ export function CohortParadoxSection() {
               {/* Left: Original Age 40 */}
               <div className="chart-panel">
                 <div className="chart-panel-head">
-                  <h3 className="panel-title">1. Original autopsy (Age 40)</h3>
-                  <span className="match-badge">100% Match</span>
+                  <h3 className="panel-title">Age 40</h3>
+                  <span className="match-badge">Match</span>
                 </div>
 
                 <svg
                   viewBox={`0 0 ${wDual} ${hDual}`}
                   className="chart-svg"
                   role="img"
-                  aria-label="Autopsy chart for 44-repeat group at age 40 where Disease A and Disease B still overlap identically"
+                  aria-label="Autopsy chart for 44-repeat group at age 40 where Model A and Model B still overlap identically"
                 >
                   {[0, 0.5, 1].map((frac) => {
                     const val = frac * yMaxT1;
@@ -655,27 +643,25 @@ export function CohortParadoxSection() {
                 </svg>
 
                 <div className="chart-legend">
-                  <span className="legend-item">
-                    Surviving cells: {(shatter.SA_T1 * 100).toFixed(1)}% vs.{' '}
+                  <span className="legend-item mono">
+                    Alive: {(shatter.SA_T1 * 100).toFixed(1)}% vs.{' '}
                     {(shatter.SB_T1 * 100).toFixed(1)}%
                   </span>
                 </div>
               </div>
 
-              {/* Right: Added Second Age (Visibly Split Apart!) */}
+              {/* Right: Second Age */}
               <div className="chart-panel chart-panel-accent">
                 <div className="chart-panel-head">
                   <h3 className="panel-title">
-                    {secondAge === 40
-                      ? '2. Same age — move slider away from 40'
-                      : `2. Added second age (Age ${secondAge}) — models split!`}
+                    {secondAge === 40 ? 'Age 40 (same)' : `Age ${secondAge}`}
                   </h3>
                   <span
                     className={`delta-badge mono${shatter.maxDiffT2 > 0.002 ? ' shifted' : ''}`}
                   >
                     {secondAge === 40
-                      ? '0.00% gap'
-                      : `Gap at ${shatter.peakSplitCag} repeats (${shatter.peakSplitRatio.toFixed(1)}×)`}
+                      ? '0.00%'
+                      : `${shatter.peakSplitCag} CAG (${shatter.peakSplitRatio.toFixed(1)}×)`}
                   </span>
                 </div>
 
@@ -683,7 +669,7 @@ export function CohortParadoxSection() {
                   viewBox={`0 0 ${wDual} ${hDual}`}
                   className="chart-svg"
                   role="img"
-                  aria-label={`Autopsy chart for 44-repeat group at age ${secondAge} showing Disease A and Disease B visibly separating`}
+                  aria-label={`Autopsy chart for 44-repeat group at age ${secondAge} showing Model A and Model B separating`}
                 >
                   {[0, 0.5, 1].map((frac) => {
                     const val = frac * yMaxT2;
@@ -762,13 +748,11 @@ export function CohortParadoxSection() {
                 </svg>
 
                 <div className="chart-legend">
-                  <span className="legend-item">
-                    <span className="swatch swatch-cobalt-solid" /> Disease A (
-                    {(shatter.SA_T2 * 100).toFixed(1)}% alive)
+                  <span className="legend-item mono">
+                    <span className="swatch swatch-cobalt-solid" /> A ({(shatter.SA_T2 * 100).toFixed(1)}%)
                   </span>
-                  <span className="legend-item">
-                    <span className="swatch swatch-verm-solid" /> Disease B (
-                    {(shatter.SB_T2 * 100).toFixed(1)}% alive)
+                  <span className="legend-item mono">
+                    <span className="swatch swatch-verm-solid" /> B ({(shatter.SB_T2 * 100).toFixed(1)}%)
                   </span>
                 </div>
               </div>
@@ -778,28 +762,23 @@ export function CohortParadoxSection() {
             <div className="invariance-strip shatter-strip">
               <p className="takeaway-line">
                 {secondAge === 40 ? (
-                  <>
-                    <strong>Pick a different age.</strong> Two autopsies at age 40 give no new time
-                    signal.
-                  </>
+                  <>Identical ages (40 = 40) carry no second time signal.</>
                 ) : (
                   <>
-                    <strong>Two ages break the tie.</strong> Two histograms alone lock in all growth
-                    speeds and relative death differences. Adding one surviving-cell count at a
-                    positive age (and at least that starting repeat length) pins down exact total
-                    death rates too.
+                    Two positive ages pin growth &amp; relative death; one surviving-cell count at a
+                    positive age pins exact absolute death.
                   </>
                 )}
               </p>
               <div className="invariance-metrics">
                 <div className="metric-pill">
-                  <span className="metric-pill-label">Biggest split:</span>
+                  <span className="metric-pill-label mono">Max split</span>
                   <span className="metric-pill-val mono">
                     {(shatter.maxDiffT2 * 100).toFixed(1)}%
                   </span>
                 </div>
                 <div className="metric-pill">
-                  <span className="metric-pill-label">Solver error (2 ages + 1 survival):</span>
+                  <span className="metric-pill-label mono">Solver err</span>
                   <span className="metric-pill-val mono">
                     {secondAge === 40 ? 'N/A' : shatter.recoveredMaxRateErr.toExponential(1)}
                   </span>

@@ -36,28 +36,28 @@ export function App() {
                 className={`nav-link${activeNav === 'autopsy-illusion' ? ' active' : ''}`}
                 onClick={() => setActiveNav('autopsy-illusion')}
               >
-                Autopsy Illusion
+                Aliasing
               </a>
               <a
                 href="#cohort-paradox"
                 className={`nav-link${activeNav === 'cohort-paradox' ? ' active' : ''}`}
                 onClick={() => setActiveNav('cohort-paradox')}
               >
-                5-Group Paradox
+                5-Group
               </a>
               <a
                 href="#residence-cliff"
                 className={`nav-link${activeNav === 'residence-cliff' ? ' active' : ''}`}
                 onClick={() => setActiveNav('residence-cliff')}
               >
-                150-Repeat Cliff
+                150-Cliff
               </a>
               <a
                 href="#lean-atlas"
                 className={`nav-link${activeNav === 'lean-atlas' ? ' active' : ''}`}
                 onClick={() => setActiveNav('lean-atlas')}
               >
-                Math Proofs
+                Proofs
               </a>
             </nav>
           </div>
@@ -70,7 +70,7 @@ export function App() {
               className="header-ext"
             >
               <GridIcon />
-              <span>Research Hub</span>
+              <span>Hub</span>
             </a>
             <a
               href={ZENODO_CONCEPT_DOI_URL}
@@ -79,7 +79,7 @@ export function App() {
               className="header-ext"
             >
               <DocIcon />
-              <span>Paper DOI</span>
+              <span>Paper</span>
             </a>
             <a
               href={GITHUB_REPO_URL}

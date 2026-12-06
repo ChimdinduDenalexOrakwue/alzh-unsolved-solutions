@@ -9,7 +9,7 @@ import {
   GridIcon,
 } from './Icons.tsx';
 
-export const RESEARCH_HUB_URL = 'https://research-index-4t5.pages.dev';
+export const RESEARCH_HUB_URL = 'https://denalex-computational-science.pages.dev';
 export const GITHUB_REPO_URL =
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics';
 export const ZENODO_CONCEPT_DOI_URL = 'https://doi.org/10.5281/zenodo.24708715';
@@ -20,14 +20,11 @@ type CopyState = 'idle' | 'copied' | 'failed';
 
 const VERIFY_COMMANDS: Record<VerifyTab, string> = {
   lean: [
-    '# Check all 36 proofs in Lean 4 (v4.33.1, 0 sorry, standard axioms)',
     'git clone https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions.git',
     'cd alzh-unsolved-solutions/huntington-somatic-cag-kinetics/lean',
-    'lake exe cache get',
-    'lake build',
+    'lake exe cache get && lake build',
   ].join('\n'),
   python: [
-    '# Run all 6/6 high-precision Python verification checks',
     'cd alzh-unsolved-solutions/huntington-somatic-cag-kinetics/analytical',
     'python3 verify_proof.py',
   ].join('\n'),
@@ -88,10 +85,7 @@ export function ReproducibilityAndFooter() {
           <div className="repro-grid">
             {/* Left: Dark Console for Local Verification */}
             <div className="repro-console-col">
-              <h2 className="section-title">Run the checks on your own computer</h2>
-              <p className="section-intro">
-                Compile all 36 proofs in Lean 4 or run the 6 Python numerical tests in minutes.
-              </p>
+              <h2 className="section-title">Verify locally</h2>
 
               <div className="console-box">
                 <div className="console-tabs-bar">
@@ -106,7 +100,7 @@ export function ReproducibilityAndFooter() {
                         setCopyState('idle');
                       }}
                     >
-                      Lean 4 (36 proofs)
+                      Lean 4 (36)
                     </button>
                     <button
                       type="button"
@@ -118,7 +112,7 @@ export function ReproducibilityAndFooter() {
                         setCopyState('idle');
                       }}
                     >
-                      Python checks (6/6)
+                      Python (6/6)
                     </button>
                   </div>
 
@@ -161,7 +155,7 @@ export function ReproducibilityAndFooter() {
                 >
                   <span className="drawer-title-wrap">
                     <DocIcon color="currentColor" />
-                    <span className="drawer-title">Technical math details</span>
+                    <span className="drawer-title">Technical details</span>
                   </span>
                   <span className="drawer-icon mono" aria-hidden="true">
                     {mathOpen ? '−' : '+'}
@@ -234,7 +228,7 @@ export function ReproducibilityAndFooter() {
                 >
                   <span className="drawer-title-wrap">
                     <AlertIcon />
-                    <span className="drawer-title">Honest limits</span>
+                    <span className="drawer-title">Limits</span>
                   </span>
                   <span className="drawer-icon mono" aria-hidden="true">
                     {limitsOpen ? '−' : '+'}
@@ -280,7 +274,7 @@ export function ReproducibilityAndFooter() {
                 >
                   <span className="drawer-title-wrap">
                     <BookIcon />
-                    <span className="drawer-title">Words you&apos;ll see</span>
+                    <span className="drawer-title">Glossary</span>
                   </span>
                   <span className="drawer-icon mono" aria-hidden="true">
                     {glossaryOpen ? '−' : '+'}
@@ -323,7 +317,7 @@ export function ReproducibilityAndFooter() {
               <span className="footer-dot" aria-hidden="true">
                 ·
               </span>
-              <span>MIT / CC-BY 4.0</span>
+              <span>MIT / CC BY 4.0</span>
             </div>
 
             <div className="footer-links">
@@ -354,7 +348,7 @@ export function ReproducibilityAndFooter() {
                 className="footer-icon-link"
               >
                 <GridIcon color="currentColor" />
-                <span>Research Hub</span>
+                <span>Hub</span>
               </a>
             </div>
           </div>
