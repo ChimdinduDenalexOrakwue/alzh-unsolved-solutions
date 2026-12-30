@@ -6,6 +6,7 @@ import {
 } from '../engine/models.ts';
 import { PauseIcon, PlayIcon } from './Icons.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
+import { VideoExplainer } from './VideoExplainer.tsx';
 
 function formatExactSci(val: number): string {
   return val < 1e-12 ? '0.00e+00' : val.toExponential(2);
@@ -129,17 +130,30 @@ export function AutopsyIllusionWorkbench() {
         <div className="masthead-row">
           <div className="masthead-copy">
             <h1 className="hero-title">
-              One brain autopsy can hide two diseases
+              One autopsy can hide two{' '}
+              <span style={{ whiteSpace: 'nowrap' }}>
+                diseases{' '}
+                <InfoTooltip
+                  ariaLabel="Why one autopsy snapshot cannot separate growth speed from cell death"
+                  title="Why one autopsy snapshot isn't enough"
+                  content="In Huntington's disease, a three-letter DNA repeat (CAG) slowly grows longer inside brain cells until they die. Because human brain tissue is only examined once after death, fast repeat growth paired with fast cell death can leave the exact same autopsy snapshot as slow growth paired with slow death. Every chart here runs a live simulated math model with no patient data."
+                />
+              </span>
             </h1>
-            <p className="hero-subtitle">
-              In Huntington&apos;s disease, fast expansion with fast cell loss leaves an{' '}
-              <strong>identical single-age snapshot</strong>.
-            </p>
           </div>
           <div className="masthead-meta">
-            <span className="sim-pill mono">Simulated model · no patient data</span>
+            <span className="sim-pill mono">Simulated model</span>
           </div>
         </div>
+
+        {/* Visual Explainer Video */}
+        <VideoExplainer
+          slug="huntington_kinetics"
+          title="What a Single DNA Snapshot Can—and Cannot—Prove"
+          duration="2:38"
+          version="a7e5d804"
+          variant="inline"
+        />
 
         {/* Interactive Autopsy Illusion Workbench */}
         <div className="workbench-plate">
@@ -149,12 +163,12 @@ export function AutopsyIllusionWorkbench() {
               <div className="dial-header">
                 <span className="dial-label-wrap">
                   <label htmlFor="thm1-dial" className="control-label">
-                    Hidden kinetics
+                    Speed shift
                   </label>
                   <InfoTooltip
-                    ariaLabel="Math details for the hidden kinetics slider"
+                    ariaLabel="How the speed shift slider changes both growth and death rates"
                     title="Math Behind This Slider (Theorem 1)"
-                    content={`Shifts both repeat growth speed (λ_k) and cell death rate (μ_k) together using Theorem 1 (c = ${cVal.toFixed(3)} yr⁻¹${preset === 'threshold' ? `, steep threshold s = ${((cVal / THEOREM1_C_MAX) * 0.92).toFixed(2)}` : ''}). The browser solves both continuous-time Markov chains live from scratch—and both leave the exact same autopsy snapshot.`}
+                    content={`Shifts both DNA repeat growth speed (λ) and brain-cell death rate (μ) together using our Theorem 1 formula (shift c = ${cVal.toFixed(3)} per year${preset === 'threshold' ? `, steep cliff ${((cVal / THEOREM1_C_MAX) * 0.92).toFixed(2)}` : ''}). Your browser solves both disease models from scratch in real time—yet both leave the exact same autopsy snapshot.`}
                   />
                 </span>
               </div>
@@ -193,6 +207,7 @@ export function AutopsyIllusionWorkbench() {
                 type="button"
                 className={`secondary-btn${preset === 'threshold' ? ' active-solid' : ''}`}
                 aria-pressed={preset === 'threshold'}
+                title="Switch to a model where cells die sharply once repeats cross a threshold"
                 onClick={handleToggleThreshold}
               >
                 Threshold
@@ -214,7 +229,14 @@ export function AutopsyIllusionWorkbench() {
             {/* LEFT CHART: True rates */}
             <div className="chart-panel">
               <div className="chart-panel-head">
-                <h2 className="panel-title">True rates</h2>
+                <h2 className="panel-title">
+                  Hidden rates{' '}
+                  <InfoTooltip
+                    ariaLabel="About repeat growth and cell death curves"
+                    title="Growth (λ) & Death (μ) per year"
+                    content="Green shows how fast DNA repeats grow by one copy per year (λ). Red shows how fast brain cells die each year (μ). Dashed lines mark the slower baseline disease, while solid lines show the faster hidden twin."
+                  />
+                </h2>
                 <span className={`delta-badge mono${isShifted ? ' shifted' : ''}`}>
                   {isShifted
                     ? `λ +${lamPctDiff}% · μ ${data.muRatioAtTail.toFixed(1)}×`
@@ -344,16 +366,16 @@ export function AutopsyIllusionWorkbench() {
                   fontSize="9.2"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  CAG repeats (yr⁻¹)
+                  Repeats
                 </text>
               </svg>
 
               <div className="chart-legend">
                 <span className="legend-item">
-                  <span className="swatch swatch-pine-solid" /> Growth λ
+                  <span className="swatch swatch-pine-solid" /> Growth (λ)
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-verm-solid" /> Death μ
+                  <span className="swatch swatch-verm-solid" /> Death (μ)
                 </span>
                 <span className="legend-item legend-muted">
                   <span className="swatch swatch-muted-dash" /> Baseline
@@ -455,7 +477,7 @@ export function AutopsyIllusionWorkbench() {
                   fontWeight="600"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Alive: {(data.SBase * 100).toFixed(2)}% vs. {(data.SShift * 100).toFixed(2)}%
+                  Alive {(data.SBase * 100).toFixed(2)}% = {(data.SShift * 100).toFixed(2)}%
                 </text>
                 <rect
                   x={survBarX}
@@ -491,7 +513,7 @@ export function AutopsyIllusionWorkbench() {
 
               <div className="chart-legend">
                 <span className="legend-item">
-                  <span className="swatch swatch-cobalt-fill" /> Shifted
+                  <span className="swatch swatch-cobalt-fill" /> Faster twin
                 </span>
                 <span className="legend-item">
                   <span className="swatch swatch-ink-dash" /> Baseline
@@ -504,23 +526,23 @@ export function AutopsyIllusionWorkbench() {
           <div className="invariance-strip invariance-strip-compact">
             <div className="invariance-metrics">
               <div className="metric-pill">
-                <span className="metric-pill-label mono">Δp</span>
+                <span className="metric-pill-label mono">Bar diff</span>
                 <span className="metric-pill-val mono">{formatPlainPct(data.maxHistDiff)}</span>
                 <InfoTooltip
                   align="right"
-                  ariaLabel="Exact numerical histogram difference"
-                  title="Exact Numerical Check"
-                  content={`Live float64 max |p′(k) − p(k)| = ${formatExactSci(data.maxHistDiff)} (raw: ${data.maxHistDiff.toExponential(2)}), computed directly from the CTMC equations for starting length k₀ = 42 at T = ${data.T} yr.`}
+                  ariaLabel="Exact numerical difference between the two autopsy bar charts"
+                  title="Exact Autopsy Bar Check"
+                  content={`Largest difference between the two diseases across every bar in the autopsy chart: ${formatExactSci(data.maxHistDiff)} (raw ${data.maxHistDiff.toExponential(2)}), solved live for cells starting at 42 repeats and measured at age ${data.T}.`}
                 />
               </div>
               <div className="metric-pill">
-                <span className="metric-pill-label mono">ΔS</span>
+                <span className="metric-pill-label mono">Alive diff</span>
                 <span className="metric-pill-val mono">{formatPlainPct(data.survDiff)}</span>
                 <InfoTooltip
                   align="right"
-                  ariaLabel="Exact numerical survival difference"
-                  title="Exact Survival Check"
-                  content={`Live float64 |S′(${data.T}) − S(${data.T})| = ${formatExactSci(data.survDiff)} (raw: ${data.survDiff.toExponential(2)}). Both diseases leave S₄₂(${data.T} yr) = ${(data.SBase * 100).toFixed(3)}%.`}
+                  ariaLabel="Exact numerical difference in surviving brain cells"
+                  title="Exact Cell Survival Check"
+                  content={`Difference in the share of surviving brain cells at age ${data.T}: ${formatExactSci(data.survDiff)} (raw ${data.survDiff.toExponential(2)}). Both diseases leave exactly ${(data.SBase * 100).toFixed(2)}% of brain cells alive.`}
                 />
               </div>
             </div>

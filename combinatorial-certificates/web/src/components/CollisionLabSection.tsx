@@ -1,7 +1,16 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import data from '../data/combinatoricsData.json';
 import { analyzePair, sanitizeDnaInput } from '../engine/deletionBalls.ts';
 import { InfoTooltip } from './InfoTooltip.tsx';
+import { VideoExplainer } from './VideoExplainer.tsx';
+
+const SHORT_PRESET_LABELS: Record<string, string> = {
+  'n6-safe': 'n=6 Safe',
+  'n6-collide': 'n=6 Match',
+  'n8-safe': 'n=8 Safe',
+  'n8-collide': 'n=8 Match',
+  'n10-safe': 'n=10 Safe',
+};
 
 interface CollisionLabSectionProps {
   strandA: string;
@@ -41,6 +50,7 @@ function StrandStrip({
           <span
             key={`${idx}-${base}`}
             className={`base-tile mono${isDel ? ' base-deleted' : ''}`}
+            title={`Position ${idx}: ${base}`}
             style={
               isDel
                 ? undefined
@@ -68,6 +78,7 @@ export function CollisionLabSection({
   onChangeStrandB,
   onSelectPreset,
 }: CollisionLabSectionProps) {
+  const [showSubseqs, setShowSubseqs] = useState(true);
   const analysis = useMemo(() => analyzePair(strandA, strandB), [strandA, strandB]);
   const firstCollision = analysis.collisions[0] ?? null;
 
@@ -98,79 +109,34 @@ export function CollisionLabSection({
       <div className="container">
         <div className="hero-top">
           <div className="hero-copy">
-            <h1 className="hero-title">DNA two-deletion bounds and checked proofs</h1>
-            <p className="hero-lead">
-              Drop two bases from a DNA strand and distinct words can shrink to the same string.
-              Every code size, SDP limit, and hitting set below has a checked proof.{' '}
+            <h1 className="hero-title">
+              DNA Deletion Bounds{' '}
               <InfoTooltip
-                ariaLabel="About the paper and proof archive"
-                title="Preprint & Archive"
-                content="Machine-Checkable Dual Bounds and Constructive Records for DNA Two-Deletion Codes and Universal Hitting Sets (Concept DOI 10.5281/zenodo.24711884; Release v0.2.0-comb-certificates)."
+                ariaLabel="About DNA two-deletion codes and checked proofs"
+                title="Storing Data in DNA Without Ambiguity"
+                content="When digital data is stored in DNA strands, synthesis and reading can drop letters at random. If two different strands can shrink to the exact same shorter string after losing two letters, a reader can no longer tell them apart. This explorer lets you test deletion collisions directly and inspect machine-checkable math bounds on DNA storage capacity and universal hitting sets."
               />
-            </p>
-          </div>
-
-          <div className="kpi-strip" aria-label="Verified summary bounds">
-            <div className="kpi-card">
-              <div className="kpi-head">
-                <span className="kpi-value mono kpi-cobalt">D₄(6, 2) ≤ 30</span>
-                <InfoTooltip
-                  ariaLabel="Theorem 1 proof details"
-                  title="Theorem 1 · 133/133 SDP Duals"
-                  content="4 Case-A 10-block S₄×C₂ cut-SDPs (2,806 4-mer cuts) plus 129 Case-B residual θ′ dual factor matrices covering all 4,096 subsets of O_{a³b³}. Worst bound 30.9602 < 31; Higham forward-error margin δ/ε_PD ≥ 56× at δ = 10⁻⁸."
-                />
-              </div>
-              <div className="kpi-sub">133 SDP duals · gap [28, 30]</div>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-head">
-                <span className="kpi-value mono kpi-cobalt">D₄(7, 2) ≤ 86</span>
-                <InfoTooltip
-                  ariaLabel="Theorem 2 proof details"
-                  title="Theorem 2 · Canonical 10-Block θ′"
-                  content="Canonical 10-block S₄×C₂ Schrijver θ′ certificate on 15,084 core words (max block 974). Rigorous bound 86.6018 < 87 (down from LP 87.65); Higham margin 232×, Gershgorin 1,778×."
-                />
-              </div>
-              <div className="kpi-sub">10-block θ′ SDP · LP was 87.65</div>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-head">
-                <span className="kpi-value mono kpi-pine">162 · 436 · 1,148</span>
-                <InfoTooltip
-                  ariaLabel="Constructive codebook records"
-                  title="Verified Codebook Records (n = 8, 9, 10)"
-                  content="Disjoint 2-deletion codebooks verified by exact subsequence enumeration: D₄(8,2) ≥ 162 (+2 over prior 160), D₄(9,2) ≥ 436 (unrestricted LP ≤ 775), and D₄(10,2) ≥ 1,148."
-                />
-              </div>
-              <div className="kpi-sub">New DNA records (n = 8, 9, 10)</div>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-head">
-                <span className="kpi-value mono">10 exact · 26 Farkas</span>
-                <InfoTooltip
-                  ariaLabel="UHS certificate summary"
-                  title="UHS Optima, Duals & Support Checks"
-                  content="10 non-Mykkeltveit exact UHS optima proved without symmetry breaking, 26 exact rational Fraction Farkas duals, 6 infinite Mykkeltveit families, and 244/244 bundled support-cut checks (229 HiGHS MILPs + 15 graph checks)."
-                  align="right"
-                />
-              </div>
-              <div className="kpi-sub">UHS proofs · 244 support checks</div>
-            </div>
+            </h1>
           </div>
         </div>
+
+        {/* Explainer Cinema Stage */}
+        <VideoExplainer
+          slug="dna_storage_bounds"
+          title="How Much Data Can You Pack Into DNA Without Typos?"
+          durationLabel="2:45"
+          version="d1dcfda6"
+        />
 
         {/* Interactive DNA 2-Deletion Collision Tester */}
         <div className="panel lab-panel">
           <div className="panel-header">
             <div className="panel-title-group">
-              <h2 className="panel-title">2-Deletion Collision Tester</h2>
+              <h2 className="panel-title">Collision Tester</h2>
               <InfoTooltip
                 ariaLabel="2-deletion ball rule"
-                title="Exact Two-Deletion Rule"
-                content="Two length-n strands can sit in the same two-deletion codebook if and only if their sets B₂(u) and B₂(v) of length-(n−2) subsequences have empty intersection. Runs exact enumeration matching verify.py."
+                title="When Two Strands Collide"
+                content="Two DNA strands of length n can sit in the same two-deletion codebook only if dropping any 2 letters from Strand A never produces the same shorter string as dropping 2 letters from Strand B."
               />
             </div>
 
@@ -184,7 +150,7 @@ export function CollisionLabSection({
                   }`}
                   onClick={() => onSelectPreset(preset.id, preset.strandA, preset.strandB)}
                 >
-                  {preset.label}
+                  {SHORT_PRESET_LABELS[preset.id] ?? preset.label}
                 </button>
               ))}
             </div>
@@ -198,7 +164,7 @@ export function CollisionLabSection({
                     Strand A
                   </label>
                   <span className="field-meta mono">
-                    n = {analysis.strandA.length} · |B₂| = {analysis.valid ? analysis.ballA.length : '—'}
+                    |B₂|={analysis.valid ? analysis.ballA.length : '—'}
                   </span>
                 </div>
                 <input
@@ -224,7 +190,7 @@ export function CollisionLabSection({
                     Strand B
                   </label>
                   <span className="field-meta mono">
-                    n = {analysis.strandB.length} · |B₂| = {analysis.valid ? analysis.ballB.length : '—'}
+                    |B₂|={analysis.valid ? analysis.ballB.length : '—'}
                   </span>
                 </div>
                 <input
@@ -258,13 +224,13 @@ export function CollisionLabSection({
                   <>
                     <span className="verdict-badge mono">
                       {hasCollision
-                        ? `${sharedCount} shared ${analysis.subLen}-mer${sharedCount > 1 ? 's' : ''}`
-                        : `0 shared ${analysis.subLen}-mers`}
+                        ? `${sharedCount} shared`
+                        : '0 shared'}
                     </span>
                     <span className="verdict-text">
-                      {hasCollision ? 'Collision · cannot share a codebook' : 'Disjoint balls · valid code pair'}
+                      {hasCollision ? 'Collision' : 'Valid pair'}
                     </span>
-                    <span className="verdict-hd mono">Hamming d = {analysis.hammingDistance}</span>
+                    <span className="verdict-hd mono">d={analysis.hammingDistance}</span>
                   </>
                 ) : (
                   <span className="verdict-text">{analysis.error}</span>
@@ -399,62 +365,82 @@ export function CollisionLabSection({
           </div>
 
           {analysis.valid && (
-            <div className="subseq-columns">
-              <div className="subseq-box">
-                <div className="subseq-head">
-                  <span className="subseq-title">
-                    Strand A length-{analysis.subLen} strings
-                  </span>
-                  <span className="mono subseq-count">{analysis.ballA.length} distinct</span>
-                </div>
-                <div className="chip-grid">
-                  {sortedBallA.map((item) => {
-                    const hit = analysis.collisionSet.has(item.subseq);
-                    return (
-                      <span
-                        key={item.subseq}
-                        className={`subseq-chip mono${hit ? ' chip-collision' : ''}`}
-                        title={`Delete indices ${item.delPair[0]} and ${item.delPair[1]}`}
-                      >
-                        {item.subseq}
-                        {hit && (
-                          <span className="chip-del">
-                            −{item.delPair[0]},{item.delPair[1]}
-                          </span>
-                        )}
-                      </span>
-                    );
-                  })}
-                </div>
+            <div className="subseq-toggle-wrap">
+              <div
+                className="subseq-head"
+                style={{
+                  padding: showSubseqs ? '12px 18px 0' : '12px 18px 14px',
+                  marginBottom: 0,
+                }}
+              >
+                <span className="subseq-title mono">
+                  {hasCollision
+                    ? `Matches: ${analysis.collisions.slice(0, 4).map((c) => c.subseq).join(', ')}${analysis.collisions.length > 4 ? '…' : ''}`
+                    : `${analysis.ballA.length} vs ${analysis.ballB.length} disjoint ${analysis.subLen}-mers`}
+                </span>
+                <button
+                  type="button"
+                  className="pill-btn mono"
+                  aria-expanded={showSubseqs}
+                  onClick={() => setShowSubseqs((v) => !v)}
+                >
+                  {showSubseqs ? 'Hide strings' : `All ${analysis.ballA.length + analysis.ballB.length} strings`}
+                </button>
               </div>
 
-              <div className="subseq-box">
-                <div className="subseq-head">
-                  <span className="subseq-title">
-                    Strand B length-{analysis.subLen} strings
-                  </span>
-                  <span className="mono subseq-count">{analysis.ballB.length} distinct</span>
-                </div>
-                <div className="chip-grid">
-                  {sortedBallB.map((item) => {
-                    const hit = analysis.collisionSet.has(item.subseq);
-                    return (
-                      <span
-                        key={item.subseq}
-                        className={`subseq-chip mono${hit ? ' chip-collision' : ''}`}
-                        title={`Delete indices ${item.delPair[0]} and ${item.delPair[1]}`}
-                      >
-                        {item.subseq}
-                        {hit && (
-                          <span className="chip-del">
-                            −{item.delPair[0]},{item.delPair[1]}
+              {showSubseqs && (
+                <div className="subseq-columns">
+                  <div className="subseq-box">
+                    <div className="subseq-head">
+                      <span className="subseq-title">Strand A ({analysis.ballA.length})</span>
+                    </div>
+                    <div className="chip-grid">
+                      {sortedBallA.map((item) => {
+                        const hit = analysis.collisionSet.has(item.subseq);
+                        return (
+                          <span
+                            key={item.subseq}
+                            className={`subseq-chip mono${hit ? ' chip-collision' : ''}`}
+                            title={`Delete indices ${item.delPair[0]} and ${item.delPair[1]}`}
+                          >
+                            {item.subseq}
+                            {hit && (
+                              <span className="chip-del">
+                                −{item.delPair[0]},{item.delPair[1]}
+                              </span>
+                            )}
                           </span>
-                        )}
-                      </span>
-                    );
-                  })}
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="subseq-box">
+                    <div className="subseq-head">
+                      <span className="subseq-title">Strand B ({analysis.ballB.length})</span>
+                    </div>
+                    <div className="chip-grid">
+                      {sortedBallB.map((item) => {
+                        const hit = analysis.collisionSet.has(item.subseq);
+                        return (
+                          <span
+                            key={item.subseq}
+                            className={`subseq-chip mono${hit ? ' chip-collision' : ''}`}
+                            title={`Delete indices ${item.delPair[0]} and ${item.delPair[1]}`}
+                          >
+                            {item.subseq}
+                            {hit && (
+                              <span className="chip-del">
+                                −{item.delPair[0]},{item.delPair[1]}
+                              </span>
+                            )}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
         </div>

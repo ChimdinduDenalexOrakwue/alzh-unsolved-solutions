@@ -3,7 +3,8 @@ import data from './data/combinatoricsData.json';
 import { CertificateLedgerSection } from './components/CertificateLedgerSection.tsx';
 import { CollisionLabSection } from './components/CollisionLabSection.tsx';
 import { DnaFrontierSection } from './components/DnaFrontierSection.tsx';
-import { CombBrandEmblem, DocIcon, GitHubIcon, GridIcon } from './components/Icons.tsx';
+import { CombBrandEmblem, DocIcon, GitHubIcon } from './components/Icons.tsx';
+import { ProjectSwitcher } from './components/ProjectSwitcher.tsx';
 import { VerifyAndFooterSection } from './components/VerifyAndFooterSection.tsx';
 
 type ActiveNav = 'collision-lab' | 'dna-frontier' | 'proof-ledger' | 'verify';
@@ -37,14 +38,20 @@ export function App() {
       <header className="site-header">
         <div className="container header-inner">
           <div className="header-left">
-            <a
-              href="#collision-lab"
-              className="brand-link"
-              onClick={() => setActiveNav('collision-lab')}
-            >
-              <CombBrandEmblem />
-              <span>Combinatorial Certificates</span>
-            </a>
+            <div className="header-brand-group">
+              <a href={data.metadata.researchHubUrl} className="header-hub-link">
+                ← All Research
+              </a>
+              <span className="header-hub-divider" aria-hidden="true" />
+              <a
+                href="#collision-lab"
+                className="brand-link"
+                onClick={() => setActiveNav('collision-lab')}
+              >
+                <CombBrandEmblem />
+                <span>DNA &amp; UHS Proofs</span>
+              </a>
+            </div>
 
             <nav className="nav-links" aria-label="Primary navigation">
               <a
@@ -52,21 +59,21 @@ export function App() {
                 className={`nav-link${activeNav === 'collision-lab' ? ' active' : ''}`}
                 onClick={() => setActiveNav('collision-lab')}
               >
-                Collision Lab
+                Lab
               </a>
               <a
                 href="#dna-frontier"
                 className={`nav-link${activeNav === 'dna-frontier' ? ' active' : ''}`}
                 onClick={() => setActiveNav('dna-frontier')}
               >
-                DNA Frontier
+                Bounds
               </a>
               <a
                 href="#proof-ledger"
                 className={`nav-link${activeNav === 'proof-ledger' ? ' active' : ''}`}
                 onClick={() => setActiveNav('proof-ledger')}
               >
-                Proof Ledger
+                Ledger
               </a>
               <a
                 href="#verify"
@@ -79,15 +86,7 @@ export function App() {
           </div>
 
           <div className="header-right">
-            <a
-              href={data.metadata.researchHubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="header-ext"
-            >
-              <GridIcon />
-              <span>Research Hub</span>
-            </a>
+            <ProjectSwitcher currentId="combinatorics" />
             <a
               href={data.metadata.conceptDoiUrl}
               target="_blank"
@@ -95,7 +94,7 @@ export function App() {
               className="header-ext"
             >
               <DocIcon />
-              <span>Paper DOI</span>
+              <span>DOI</span>
             </a>
             <a
               href={data.metadata.repoUrl}
@@ -110,27 +109,13 @@ export function App() {
 
           <div className="mobile-header-links">
             <a
-              href="#dna-frontier"
-              className="mobile-nav-link"
-              onClick={() => setActiveNav('dna-frontier')}
+              href={data.metadata.researchHubUrl}
+              className="mobile-hub-link"
+              aria-label="All Research Hub"
             >
-              Frontier
+              ← Hub
             </a>
-            <a
-              href="#proof-ledger"
-              className="mobile-nav-link"
-              onClick={() => setActiveNav('proof-ledger')}
-            >
-              Ledger
-            </a>
-            <a
-              href={data.metadata.conceptDoiUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-nav-link"
-            >
-              DOI
-            </a>
+            <ProjectSwitcher currentId="combinatorics" compact />
             <a
               href={data.metadata.repoUrl}
               target="_blank"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import data from '../data/combinatoricsData.json';
-import { CheckIcon, ClipboardIcon, DocIcon, GitHubIcon, GridIcon } from './Icons.tsx';
+import { CheckIcon, ClipboardIcon, DocIcon, GitHubIcon, OrcidIcon } from './Icons.tsx';
+import { FooterSuiteNav } from './ProjectSwitcher.tsx';
 
 type VerifyTab = 'witnesses' | 'sdp';
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -45,14 +46,14 @@ export function VerifyAndFooterSection() {
           <div className="verify-grid">
             <div className="verify-col">
               <div className="section-head verify-head">
-                <h2 className="section-title">Verify locally</h2>
+                <h2 className="section-title">Verify</h2>
                 <a
                   href={data.metadata.releaseUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="release-pill mono"
                 >
-                  Release {data.metadata.releaseTag} ↗
+                  v0.2.0 ↗
                 </a>
               </div>
 
@@ -69,7 +70,7 @@ export function VerifyAndFooterSection() {
                         setCopyState('idle');
                       }}
                     >
-                      verify.py &amp; 244 cuts
+                      Witnesses
                     </button>
                     <button
                       type="button"
@@ -81,7 +82,7 @@ export function VerifyAndFooterSection() {
                         setCopyState('idle');
                       }}
                     >
-                      134 SDP duals (n=6, 7)
+                      SDP Proofs
                     </button>
                   </div>
 
@@ -115,35 +116,35 @@ export function VerifyAndFooterSection() {
 
             <div className="notes-col">
               <details className="notes-drawer">
-                <summary className="notes-summary">Technical notes &amp; scope</summary>
+                <summary className="notes-summary">Notes</summary>
                 <div className="notes-body">
                   <ul className="notes-list">
                     <li>
-                      <strong>Core reduction:</strong> Monochromatic words and strict 2-deletion
-                      ball dominance preserve <code className="inline-code">D₄(n,2) = 4 + α(G_n^core)</code>{' '}
-                      (<code className="inline-code">3,216</code> vertices at n=6;{' '}
-                      <code className="inline-code">15,084</code> at n=7).
+                      <strong>Shrinking the search graph without losing accuracy:</strong> All-same-letter
+                      strands (like <code className="inline-code">AAAAAA</code>) always fit cleanly, and
+                      redundant strands whose deletion sets sit inside another strand’s can be dropped
+                      safely. That shrinks the exact problem to <code className="inline-code">3,216</code>{' '}
+                      core strands at length 6 and <code className="inline-code">15,084</code> at length 7.
                     </li>
                     <li>
-                      <strong>Higham forward-error envelopes:</strong> All 134 SDP duals pass{' '}
-                      <code className="inline-code">float64</code> Cholesky checks at{' '}
-                      <code className="inline-code">δ = 10⁻⁸</code> bounding{' '}
-                      <code className="inline-code">|L Lᵀ − (S − δI)|</code> with{' '}
-                      <code className="inline-code">|L||L|ᵀ</code> matmul and shift roundoff; all
-                      129 Case-B factors also pass zero-shift Gram replay (<code className="inline-code">F Fᵀ ⪰ 0</code>).
+                      <strong>Floating-point rounding safety bounds:</strong> Every one of the 134 matrix
+                      upper-bound proofs is re-checked in 64-bit Cholesky arithmetic with a{' '}
+                      <code className="inline-code">10⁻⁸</code> safety cushion that stays 56× to 5,574×
+                      larger than worst-case rounding error. All 129 Case-B proofs also pass an unshifted
+                      direct-factor check.
                     </li>
                     <li>
-                      <strong>UHS formulations:</strong> Single-sided DAG-potential MILP tightens
-                      cycle LP bounds by exact factor <code className="inline-code">2(w−1)/w</code>;
-                      all 10 exact non-Mykkeltveit optima are verified without symmetry breaking;
-                      26 rational Farkas duals use exact <code className="inline-code">Fraction</code>{' '}
-                      arithmetic plus standalone HiGHS infeasibility checks.
+                      <strong>Exact universal hitting set proofs:</strong> Tighter integer-program constraints
+                      sharpen standard cycle bounds by <code className="inline-code">2(w−1)/w</code>. All 10
+                      exact answers are proved directly without symmetry assumptions, and all 26 lower-bound
+                      proofs use exact Python fractions (zero rounding error) backed by independent HiGHS
+                      solver checks.
                     </li>
                     <li>
-                      <strong>Open gaps:</strong> Remaining intervals such as{' '}
+                      <strong>What stays open:</strong> Exact values inside remaining gaps such as{' '}
                       <code className="inline-code">D₄(6,2) ∈ [28, 30]</code>,{' '}
                       <code className="inline-code">D₄(7,2) ∈ [64, 86]</code>, and{' '}
-                      <code className="inline-code">(2,8,20) ∈ [37, 41]</code> stay open.
+                      <code className="inline-code">(2,8,20) ∈ [37, 41]</code> remain open math problems.
                     </li>
                   </ul>
                 </div>
@@ -155,59 +156,38 @@ export function VerifyAndFooterSection() {
 
       <footer className="site-footer">
         <div className="container">
-          <div className="footer-row">
-            <div className="footer-author">
-              <strong>{data.metadata.author}</strong>
-              <span className="footer-dot" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href={data.metadata.orcidUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-inline-link mono"
-              >
-                ORCID {data.metadata.orcid}
-              </a>
-              <span className="footer-dot" aria-hidden="true">
-                ·
-              </span>
-              <span>
-                {data.metadata.codeLicense} / {data.metadata.paperLicense}
-              </span>
-            </div>
-
-            <div className="footer-links">
-              <a
-                href={data.metadata.conceptDoiUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-icon-link mono"
-              >
-                <DocIcon color="currentColor" />
-                <span>DOI {data.metadata.conceptDoi}</span>
-              </a>
-              <span className="footer-vrule" aria-hidden="true" />
-              <a
-                href={data.metadata.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-icon-link"
-              >
-                <GitHubIcon />
-                <span>GitHub</span>
-              </a>
-              <span className="footer-vrule" aria-hidden="true" />
-              <a
-                href={data.metadata.researchHubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-icon-link"
-              >
-                <GridIcon color="currentColor" />
-                <span>Research Hub</span>
-              </a>
-            </div>
+          <FooterSuiteNav currentId="combinatorics" />
+          <div className="footer-ants-row">
+            <a
+              href={data.metadata.conceptDoiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-icon-link"
+            >
+              <DocIcon color="currentColor" />
+              <span>Paper</span>
+            </a>
+            <span className="footer-vrule" aria-hidden="true" />
+            <a
+              href={data.metadata.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-icon-link"
+            >
+              <GitHubIcon />
+              <span>GitHub</span>
+            </a>
+            <span className="footer-vrule" aria-hidden="true" />
+            <a
+              href={data.metadata.orcidUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-icon-link"
+              title={`ORCID ${data.metadata.orcid} — ${data.metadata.author}`}
+            >
+              <OrcidIcon />
+              <span>ORCID</span>
+            </a>
           </div>
         </div>
       </footer>

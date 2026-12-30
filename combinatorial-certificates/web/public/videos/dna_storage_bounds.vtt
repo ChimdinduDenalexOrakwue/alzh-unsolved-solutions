@@ -1,0 +1,147 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.908
+Every book ever written could fit
+inside a single teaspoon of DNA.
+
+00:00:05.908 --> 00:00:09.631
+Yet chemical readers often drop letters.
+
+00:00:09.631 --> 00:00:13.040
+How much data can we pack safely into DNA?
+
+00:00:13.760 --> 00:00:18.472
+DNA writes digital files using four
+chemical letters: A, C, G, and T.
+
+00:00:18.472 --> 00:00:22.402
+With four choices per slot, the pool of
+
+00:00:22.402 --> 00:00:25.120
+possible strands grows huge very fast.
+
+00:00:25.820 --> 00:00:30.945
+The danger comes from how DNA readers
+stumble: they drop letters completely.
+
+00:00:30.945 --> 00:00:36.280
+One deletion typo shifts every
+remaining letter out of alignment.
+
+00:00:37.000 --> 00:00:42.047
+Drop two letters from two totally
+different strands, and disaster strikes.
+
+00:00:42.047 --> 00:00:45.374
+Both collapse into the exact same shorter
+
+00:00:45.374 --> 00:00:48.410
+string, hiding which message was written.
+
+00:00:49.560 --> 00:00:54.701
+To stop collisions, surround each
+chosen codeword with a safety bubble.
+
+00:00:54.701 --> 00:00:57.328
+Inside sits every shorter
+string reachable by
+
+00:00:57.328 --> 00:01:00.440
+two deletions, and no
+two bubbles may overlap.
+
+00:01:01.160 --> 00:01:05.299
+Unlike identical marbles, DNA
+safety bubbles vary wildly in size!
+
+00:01:05.299 --> 00:01:08.759
+Six plain A's collapse to just one shorter
+
+00:01:08.759 --> 00:01:12.470
+string, while mixed letters
+scatter into fifteen.
+
+00:01:13.720 --> 00:01:19.331
+Listing safe, separated strands proves
+a lower floor you can actually build.
+
+00:01:19.331 --> 00:01:23.255
+Checking every combo
+by brute force to prove
+
+00:01:23.255 --> 00:01:26.900
+an upper ceiling would
+outlast the universe.
+
+00:01:27.620 --> 00:01:30.542
+Mathematicians flip the
+puzzle by placing smooth
+
+00:01:30.542 --> 00:01:34.139
+weights across conflicting
+groups of strands.
+
+00:01:34.139 --> 00:01:36.246
+Since any valid code picks at most one per
+
+00:01:36.246 --> 00:01:39.595
+group, summing weights
+clamps a firm ceiling.
+
+00:01:41.095 --> 00:01:45.598
+Best of all, you never have
+to trust a hidden black box.
+
+00:01:45.598 --> 00:01:49.267
+Each compact weight
+proof acts like an open
+
+00:01:49.267 --> 00:01:51.905
+receipt any computer
+can verify in seconds.
+
+00:01:52.625 --> 00:01:57.196
+Now zoom into a twin puzzle
+built for continuous DNA streams.
+
+00:01:57.196 --> 00:02:00.645
+As a window slides
+along an endless strand,
+
+00:02:00.645 --> 00:02:03.815
+how small can a pattern watchlist be?
+
+00:02:04.515 --> 00:02:08.911
+That tiny watchlist is called
+a universal hitting set.
+
+00:02:08.911 --> 00:02:13.516
+Slide the window anywhere
+along any DNA stream,
+
+00:02:13.516 --> 00:02:17.465
+and a golden pattern always intercepts it.
+
+00:02:18.185 --> 00:02:20.879
+Every strand dodging your watchlist traces
+
+00:02:20.879 --> 00:02:23.268
+a closed loop inside a pattern graph.
+
+00:02:23.268 --> 00:02:26.927
+Placing golden sentinel
+patterns slices through
+
+00:02:26.927 --> 00:02:29.715
+every cycle, leaving zero escape routes.
+
+00:02:31.115 --> 00:02:33.831
+Packing lopsided safety
+bubbles and slicing
+
+00:02:33.831 --> 00:02:36.190
+every hidden cycle in sequence space.
+
+00:02:36.190 --> 00:02:42.105
+Clean, checkable geometry setting
+the true limits of molecular memory.

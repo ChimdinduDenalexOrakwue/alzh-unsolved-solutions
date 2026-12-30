@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   LEAN_FILE_BASE_URL,
   LEAN_PROOF_GROUPS,
-  LEAN_TOTAL_LINES,
   LEAN_TOTAL_THEOREMS,
   PROOF_CATEGORY_SUMMARIES,
   type ProofCategory,
@@ -11,10 +10,10 @@ import { InfoTooltip } from './InfoTooltip.tsx';
 
 const FILTER_TABS: ReadonlyArray<{ id: ProofCategory; label: string }> = [
   { id: 'all', label: 'All' },
-  { id: 'single-snapshot', label: '1. Single Autopsy' },
-  { id: 'two-age', label: '2. Two-Age Recovery' },
-  { id: 'cohort-paradox', label: '3. 5-Group Paradox' },
-  { id: 'conditioning', label: '4. 150-Repeat Cliff' },
+  { id: 'single-snapshot', label: 'Single Autopsy' },
+  { id: 'two-age', label: 'Two-Age Recovery' },
+  { id: 'cohort-paradox', label: 'Multi-Group Paradox' },
+  { id: 'conditioning', label: 'Speed Cliff' },
 ];
 
 export function LeanProofAtlasSection() {
@@ -66,16 +65,15 @@ export function LeanProofAtlasSection() {
             <h2 className="section-title section-title-with-tip">
               Lean 4 proofs{' '}
               <InfoTooltip
-                ariaLabel="What does Lean 4 machine-checked verification mean?"
+                ariaLabel="What Lean 4 machine-checked verification means"
                 title="Checked Line by Line in Lean 4"
-                content="Every theorem in HuntingtonCAG.lean (5,360 lines, Lean 4 v4.33.1) is checked by a computer proof verifier using only standard math axioms (propext, Classical.choice, Quot.sound), with zero unproven steps (0 sorry)."
+                content="All 36 theorems in HuntingtonCAG.lean (5,360 lines, Lean 4 v4.33.1) were checked line by line by a computer proof verifier using only standard mathematical rules, leaving zero skipped or unproven steps (0 sorry)."
               />
             </h2>
           </div>
 
           <div className="lean-cert-strip mono">
             <span className="cert-pill cert-pill-pine">{LEAN_TOTAL_THEOREMS} theorems</span>
-            <span className="cert-pill">{LEAN_TOTAL_LINES.toLocaleString()} lines</span>
             <span className="cert-pill">0 sorry</span>
           </div>
         </div>
@@ -83,20 +81,31 @@ export function LeanProofAtlasSection() {
         {/* 4 Summary Cards */}
         <div className="proof-summary-grid">
           {PROOF_CATEGORY_SUMMARIES.map((card) => (
-            <button
+            <div
               key={card.id}
-              type="button"
               className={`proof-summary-card cat-accent-${card.id}`}
+              role="button"
+              tabIndex={0}
               onClick={() => openCategory(card.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openCategory(card.id);
+                }
+              }}
             >
               <div className="proof-summary-top">
                 <h3 className="proof-summary-title">
-                  {card.number}. {card.title}
+                  {card.title}{' '}
+                  <InfoTooltip
+                    ariaLabel={`Summary of ${card.title}`}
+                    title={`${card.title} (${card.theoremCount} theorems)`}
+                    content={card.summary}
+                  />
                 </h3>
                 <span className="proof-summary-count mono">{card.theoremCount}</span>
               </div>
-              <p className="proof-summary-text">{card.summary}</p>
-            </button>
+            </div>
           ))}
         </div>
 
@@ -109,10 +118,7 @@ export function LeanProofAtlasSection() {
             onClick={() => setBrowseOpen((v) => !v)}
           >
             <span className="proof-browser-toggle-left">
-              <strong>Browse all 36 Lean 4 theorems</strong>
-              <span className="proof-browser-sub mono">
-                HuntingtonCAG.lean · 0 sorry
-              </span>
+              <strong>All 36 proofs</strong>
             </span>
             <span className="drawer-icon mono" aria-hidden="true">
               {browseOpen ? '−' : '+'}

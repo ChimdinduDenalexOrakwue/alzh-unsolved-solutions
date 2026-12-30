@@ -89,15 +89,17 @@ export function CohortParadoxSection() {
       <div className="container">
         <div className="section-head-row">
           <div className="section-head-copy">
-            <h2 className="section-title">
-              5-group paradox &amp; two-age recovery
+            <h2 className="section-title section-title-with-tip">
+              {mode === 'shatter' ? 'Two-age recovery' : 'Multi-group paradox'}{' '}
+              <InfoTooltip
+                ariaLabel="How five age groups still overlap and how two ages separate them"
+                title="5-Group Paradox & Two-Age Recovery"
+                content="Even across five groups where longer inherited repeats lead to younger death (from 40 repeats at age 60 down to 44 repeats at age 40), two different disease speeds can still match every autopsy snapshot. Measuring the same starting repeat at two distinct positive ages (0 < T₁ < T₂) separates growth speeds and relative death differences; adding one surviving-cell fraction at a positive age pins down exact death rates."
+              />
             </h2>
           </div>
-        </div>
 
-        {/* 2-Mode Toggle */}
-        <div className="mode-toggle-bar">
-          <div className="segmented-tabs mode-tabs" role="tablist" aria-label="Choose view">
+          <div className="segmented-tabs mode-tabs" role="tablist" aria-label="Choose simulation">
             <button
               type="button"
               role="tab"
@@ -105,7 +107,7 @@ export function CohortParadoxSection() {
               className={`seg-btn${mode === 'paradox' ? ' active' : ''}`}
               onClick={() => setMode('paradox')}
             >
-              5-Group Paradox
+              5-Group
             </button>
             <button
               type="button"
@@ -117,22 +119,10 @@ export function CohortParadoxSection() {
                 setMode('shatter');
               }}
             >
-              Two-Age Recovery
+              Two-Age
             </button>
           </div>
         </div>
-
-        {mode === 'paradox' ? (
-          <p className="mode-lead">
-            Longer inherited repeats die younger — five age groups still alias.
-          </p>
-        ) : (
-          <p className="mode-lead">
-            Same starting repeat at <strong>two distinct positive ages</strong> pins growth speeds
-            and relative death differences. Adding <strong>one surviving-cell count</strong> at a
-            positive age (and at least that starting repeat length) pins exact absolute death rates.
-          </p>
-        )}
 
         {mode === 'paradox' ? (
           <div className="workbench-plate">
@@ -142,12 +132,12 @@ export function CohortParadoxSection() {
                 <div className="dial-header">
                   <span className="dial-label-wrap">
                     <label htmlFor="cohort-dial" className="control-label">
-                      Rate swap
+                      Hidden swap
                     </label>
                     <InfoTooltip
-                      ariaLabel="Math details for the 5-group hidden swap"
+                      ariaLabel="How Disease B swaps exit speeds while matching all five autopsy groups"
                       title="Theorem 3(b1): 5-Group Hidden Swap"
-                      content={`At 100%, Model B swaps exit rates γ₄₅ ↔ γ₄₆ (2Λ ↔ 4Λ, with Λ = ${paradox.lambdaScale.toFixed(4)} yr⁻¹ and ρ = ${paradox.rho.toFixed(4)}) and tunes upstream rates so all 5 autopsy groups match to < 1e-14.`}
+                      content={`At 100%, Disease B swaps how fast cells leave repeat lengths 45 and 46 (using scale Λ = ${paradox.lambdaScale.toFixed(4)} per year) and adjusts earlier steps so that all five autopsy groups still match to better than 1 part in 100 trillion.`}
                     />
                   </span>
                   <span className="dial-readout mono">{Math.round(swapStrength * 100)}%</span>
@@ -162,10 +152,6 @@ export function CohortParadoxSection() {
                   value={swapStrength}
                   onChange={(e) => setSwapStrength(parseFloat(e.target.value))}
                 />
-                <div className="slider-endpoints">
-                  <span>0%</span>
-                  <span>100%</span>
-                </div>
               </div>
 
               <div className="preset-actions">
@@ -222,7 +208,7 @@ export function CohortParadoxSection() {
                     fontWeight="600"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    Swap (44–46)
+                    Swap zone
                   </text>
 
                   {[0, 0.5, 1].map((frac) => {
@@ -312,22 +298,22 @@ export function CohortParadoxSection() {
                     fontSize="9"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    CAG repeats (yr⁻¹)
+                    Repeats
                   </text>
                 </svg>
 
                 <div className="chart-legend">
                   <span className="legend-item">
-                    <span className="swatch swatch-cobalt-solid" /> A μ
+                    <span className="swatch swatch-cobalt-solid" /> A death
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-verm-solid" /> B μ
+                    <span className="swatch swatch-verm-solid" /> B death
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-pine-light" /> A λ
+                    <span className="swatch swatch-pine-light" /> A growth
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-pine-solid" /> B λ
+                    <span className="swatch swatch-pine-solid" /> B growth
                   </span>
                 </div>
               </div>
@@ -335,7 +321,7 @@ export function CohortParadoxSection() {
               {/* RIGHT: All 5 Groups */}
               <div className="chart-panel">
                 <div className="chart-panel-head">
-                  <h3 className="panel-title">All 5 groups</h3>
+                  <h3 className="panel-title">5 autopsy groups</h3>
                   <span className="match-badge">5/5 match</span>
                 </div>
 
@@ -355,10 +341,10 @@ export function CohortParadoxSection() {
                       onClick={() => setSelectedSliceIdx(idx)}
                     >
                       <span className="slice-allele mono">
-                        {sl.allele} · {sl.age}y
+                        {sl.allele}·{sl.age}y
                       </span>
                       <span className="slice-surv mono">
-                        S {(sl.SA * 100).toFixed(1)}%
+                        {(sl.SA * 100).toFixed(1)}%
                       </span>
                     </button>
                   ))}
@@ -445,16 +431,16 @@ export function CohortParadoxSection() {
                     fontSize="9"
                     fontFamily="IBM Plex Sans, sans-serif"
                   >
-                    CAG repeats ({activeSlice.allele} · Age {activeSlice.age})
+                    Repeats ({activeSlice.allele} · {activeSlice.age}y)
                   </text>
                 </svg>
 
                 <div className="chart-legend">
                   <span className="legend-item">
-                    <span className="swatch swatch-cobalt-fill" /> Model A
+                    <span className="swatch swatch-cobalt-fill" /> Disease A
                   </span>
                   <span className="legend-item">
-                    <span className="swatch swatch-verm-dash" /> Model B
+                    <span className="swatch swatch-verm-dash" /> Disease B
                   </span>
                 </div>
               </div>
@@ -469,31 +455,31 @@ export function CohortParadoxSection() {
                   setMode('shatter');
                 }}
               >
-                Test second age →
+                Test a 2nd age →
               </button>
               <div className="invariance-metrics">
                 <div className="metric-pill">
-                  <span className="metric-pill-label mono">Max Δp</span>
+                  <span className="metric-pill-label mono">Bar diff</span>
                   <span className="metric-pill-val mono">
                     {formatPlainPct(paradox.overallMaxHistDiff)}
                   </span>
                   <InfoTooltip
                     align="right"
-                    ariaLabel="Exact numerical 5-group histogram difference"
+                    ariaLabel="Exact 5-group autopsy bar difference"
                     title="Exact 5-Group Match"
-                    content={`Max |p_B − p_A| across all 5 simulated groups: ${formatExactSci(paradox.overallMaxHistDiff)} (raw: ${paradox.overallMaxHistDiff.toExponential(2)}).`}
+                    content={`Largest bar difference between Disease A and Disease B across all five simulated autopsy groups: ${formatExactSci(paradox.overallMaxHistDiff)} (raw ${paradox.overallMaxHistDiff.toExponential(2)}).`}
                   />
                 </div>
                 <div className="metric-pill">
-                  <span className="metric-pill-label mono">Max ΔS</span>
+                  <span className="metric-pill-label mono">Alive diff</span>
                   <span className="metric-pill-val mono">
                     {formatPlainPct(paradox.overallMaxSurvDiff)}
                   </span>
                   <InfoTooltip
                     align="right"
-                    ariaLabel="Exact numerical 5-group survival difference"
+                    ariaLabel="Exact 5-group cell survival difference"
                     title="Exact Survival Match"
-                    content={`Max |S_B − S_A| across all 5 simulated groups: ${formatExactSci(paradox.overallMaxSurvDiff)} (raw: ${paradox.overallMaxSurvDiff.toExponential(2)}).`}
+                    content={`Largest difference in surviving brain cells between Disease A and Disease B across all five groups: ${formatExactSci(paradox.overallMaxSurvDiff)} (raw ${paradox.overallMaxSurvDiff.toExponential(2)}).`}
                   />
                 </div>
               </div>
@@ -507,12 +493,12 @@ export function CohortParadoxSection() {
                 <div className="dial-header">
                   <span className="dial-label-wrap">
                     <label htmlFor="second-age-slider" className="control-label">
-                      Second age (44 CAG)
+                      Second age (44 repeats)
                     </label>
                     <InfoTooltip
                       ariaLabel="How two ages recover growth speeds and death rates (Theorem 2)"
                       title="Theorem 2: Exact Two-Step Recovery"
-                      content="Step 1 — Two autopsy repeat histograms alone (p_(k₀,T₁) and p_(k₀,T₂) at ages 0 < T₁ < T₂, zero survival counts) uniquely recover every repeat growth speed (λ_k) and every relative death-rate difference (μ_k − μ_(k₀)), up to one shared constant baseline death shift c. Step 2 — Adding one surviving-cell fraction at a positive age and a starting repeat length of at least k₀ (such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0) pins c = 0, locking in exact absolute death rates (μ_k) and algebraically recovering the second survival fraction (at age 0, survival is always 1 under every model)."
+                      content="First, two autopsy repeat histograms for the same starting repeat length k₀ at distinct positive ages (0 < T₁ < T₂, with zero survival counts) uniquely recover every growth speed (λ_k) and every relative death difference (μ_k − μ_(k₀)), up to one shared baseline death shift c. Second, adding just one surviving-cell fraction at a positive age and a starting repeat length of at least k₀—such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0—locks in c = 0, recovers exact absolute death rates, and predicts the second survival count (at age 0, survival is always 1 under every model)."
                     />
                   </span>
                   <span className="dial-readout mono">
@@ -778,18 +764,18 @@ export function CohortParadoxSection() {
                   </span>
                 </div>
                 <div className="metric-pill">
-                  <span className="metric-pill-label mono">Solver err</span>
+                  <span className="metric-pill-label mono">Recovery err</span>
                   <span className="metric-pill-val mono">
                     {secondAge === 40 ? 'N/A' : shatter.recoveredMaxRateErr.toExponential(1)}
                   </span>
                   <InfoTooltip
                     align="right"
-                    ariaLabel="What inputs does the live Theorem 2 solver use?"
+                    ariaLabel="What inputs the live Theorem 2 solver uses"
                     title="Live Theorem 2 Solver (2 Histograms + 1 Survival Count)"
                     content={
                       secondAge === 40
-                        ? 'Theorem 2 requires two distinct positive ages (0 < T₁ < T₂) for the same starting repeat length k₀. Because both observations are currently set to Age 40 (T₁ = T₂ = 40 yr), the two snapshots are identical and Theorem 2 recovery does not apply (solver error: N/A). Move the slider to any age other than 40 to run live recovery.'
-                        : `Inputs: both repeat histograms for the same starting repeat length k₀ = 44 at distinct positive ages ${Math.min(40, secondAge)} & ${Math.max(40, secondAge)} yr plus one surviving-cell fraction S₄₄(T₁) at positive age T₁ = ${Math.min(40, secondAge)} yr (k₁ = 44 ≥ k₀ = 44). Two histograms for the same starting length k₀ = 44 at distinct positive ages 0 < T₁ < T₂ alone uniquely pin all growth speeds λ_k and relative death differences μ_k − μ₄₄; adding one survival fraction S_(k₁)(T₃) at a positive age (T₃ > 0) and starting repeat length at least k₀ (k₁ ≥ k₀) removes the baseline death shift c, recovering all exact absolute death rates μ_k (max error ${shatter.recoveredMaxRateErr.toExponential(1)}) and the second survival count (rel err ${shatter.recoveredS2Err.toExponential(1)}).`
+                        ? 'Theorem 2 requires two distinct positive ages (0 < T₁ < T₂) for the same starting repeat length k₀. Because both snapshots are currently set to Age 40 (T₁ = T₂ = 40 yr), they show the exact same moment and Theorem 2 recovery does not apply (solver error: N/A). Move the slider to any other age to watch live recovery.'
+                        : `Solved live from two repeat histograms for starting length k₀ = 44 at distinct positive ages ${Math.min(40, secondAge)} and ${Math.max(40, secondAge)} yr (0 < T₁ < T₂), plus one surviving-cell fraction at positive age T₁ = ${Math.min(40, secondAge)} yr (k₁ = 44 ≥ k₀ = 44). The two histograms recover every growth speed and relative death difference, while one survival fraction S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0 pins exact absolute death rates (max rate error ${shatter.recoveredMaxRateErr.toExponential(1)}, second survival error ${shatter.recoveredS2Err.toExponential(1)}).`
                     }
                   />
                 </div>

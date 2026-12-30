@@ -48,7 +48,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '1',
     title: 'Single Autopsy',
     summary:
-      'If any cells die, one age never separates growth from loss.',
+      'As soon as any brain cells die, one autopsy age can never separate growth speed from cell death.',
     theoremCount: 12,
   },
   {
@@ -56,7 +56,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '2',
     title: 'Two-Age Recovery',
     summary:
-      'Two positive ages pin growth and relative death; one survival count at a positive age and at least that starting repeat pins total death.',
+      'Two snapshots at different positive ages pin down repeat growth and relative death; adding one survival count at a positive age and at least that starting repeat pins down exact death.',
     theoremCount: 9,
   },
   {
@@ -64,7 +64,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '3',
     title: '5-Group Paradox',
     summary:
-      'Decreasing-age cohorts still alias until one allele has two ages.',
+      'Even comparing five groups where longer repeats die younger still hides lookalike diseases, until one starting repeat is measured at two ages.',
     theoremCount: 10,
   },
   {
@@ -72,7 +72,7 @@ export const PROOF_CATEGORY_SUMMARIES: ReadonlyArray<ProofCategorySummary> = [
     number: '4',
     title: '150-Repeat Cliff',
     summary:
-      'Residence time shrinks to days and age signal to hours.',
+      'Past 150 repeats, cells stay at one length for only days and the age timing signal shrinks to hours.',
     theoremCount: 5,
   },
 ];
@@ -85,7 +85,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'Proves exact rate equations for how living brain cells move across repeat lengths, even when two lengths share the exact same exit rate.',
+      'Proves exact rate equations for how living brain cells move from one repeat length to the next, even when two lengths share the exact same exit speed.',
     lineRange: 'L461–L538',
     startLine: 461,
     endLine: 538,
@@ -103,7 +103,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'Shows every cell is counted as alive or dead in non-explosive models. Survival equals 100% if and only if zero cells die at every length.',
+      'Proves every brain cell is counted as either alive or dead. Survival stays at 100% if and only if zero cells die at every repeat length.',
     lineRange: 'L714–L868',
     startLine: 714,
     endLine: 868,
@@ -119,7 +119,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'Self-contained proof that blending a rising ratio with a downward-bending curve keeps the ratio rising. This powers our universal single-age match.',
+      'Self-contained proof that blending a rising rate curve with a downward-bending distribution keeps ratios rising—the engine behind our single-autopsy overlap.',
     lineRange: 'L1679–L1841',
     startLine: 1679,
     endLine: 1841,
@@ -132,7 +132,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'Exact formula when total exit rates rise in a straight line across repeat lengths, including the flat-rate limit c = 0.',
+      'Gives an exact formula when total exit rates rise in a straight line across repeat lengths, including the flat-rate special case.',
     lineRange: 'L1879–L1941',
     startLine: 1879,
     endLine: 1941,
@@ -145,7 +145,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'If 100% of brain cells survive (S = 1), one autopsy snapshot pins down every repeat growth speed uniquely with zero cell death.',
+      'If 100% of brain cells survive with zero death, a single autopsy snapshot uniquely pins down every repeat growth speed.',
     lineRange: 'L2013–L2073',
     startLine: 2013,
     endLine: 2073,
@@ -161,7 +161,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'single-snapshot',
     categoryLabel: 'Single Autopsy Illusion',
     plainSummary:
-      'Once even one neuron can die (S < 1), a full continuous curve of different disease models yields the exact same autopsy snapshot and survival fraction.',
+      'Once even a tiny fraction of brain cells can die, an entire continuous curve of different disease models leaves the exact same autopsy bars and survival rate.',
     lineRange: 'L2086–L2621',
     startLine: 2086,
     endLine: 2621,
@@ -172,12 +172,12 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
   },
   {
     id: 'lemma-2-logconc',
-    label: 'Log-Concavity of Expanded Repeat Waves',
+    label: 'Downward Curvature of Expanded Repeat Waves',
     paperRef: 'Lemma 2',
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'For every expanded repeat length (k > k₀), the log of the state probability bends strictly downward over time (at the starting length k₀ it is a straight line). That curvature is why two ages lock onto one solution.',
+      'For every expanded repeat length (k > k₀), the log of the cell count bends strictly downward over time, whereas at the starting length k₀ it forms a straight line. That curvature is why two ages lock onto one solution.',
     lineRange: 'L1020–L1078',
     startLine: 1020,
     endLine: 1078,
@@ -193,7 +193,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'At two donor ages T₁ < T₂, raising a repeat exit rate strictly lowers its T₂-to-T₁ ratio. Every step therefore has at most one solution.',
+      'Across two donor ages T₁ < T₂, speeding up a repeat length\'s exit rate strictly shrinks its later-to-earlier ratio, ensuring each step has at most one solution.',
     lineRange: 'L1577–L1612',
     startLine: 1577,
     endLine: 1612,
@@ -209,7 +209,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'Two autopsy repeat histograms alone (at ages 0 < T₁ < T₂, zero survival counts) uniquely recover every repeat growth speed (λ_k) and all relative death-rate differences (μ_k − μ_(k₀)), up to one shared constant baseline death shift c.',
+      'Two autopsy repeat histograms alone (at distinct positive ages 0 < T₁ < T₂, with zero survival counts) uniquely recover every growth speed (λ_k) and all relative death-rate differences (μ_k − μ_(k₀)), leaving only one shared baseline death shift.',
     lineRange: 'L2629–L2747',
     startLine: 2629,
     endLine: 2747,
@@ -220,12 +220,12 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
   },
   {
     id: 'thm-2bc-global',
-    label: 'One Survival Count Pins Exact Total Death Rates',
+    label: 'One Survival Count Pins Exact Death Rates',
     paperRef: 'Theorem 2(b)–(c)',
     category: 'two-age',
     categoryLabel: 'Two-Age Recovery',
     plainSummary:
-      'Adding just one surviving-cell fraction at a positive age and a starting repeat length of at least k₀ (such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0) pins down the exact absolute death rates (μ_k) too, and gives an exact formula for the missing second survival count (at age 0, survival is always 1).',
+      'Adding just one surviving-cell fraction at a positive age and a starting repeat length of at least k₀ (such as S_(k₀)(T₁), or any single S_(k₁)(T₃) with k₁ ≥ k₀ and T₃ > 0) eliminates that baseline shift, pinning exact death rates and giving a direct formula for the missing second survival count (at age 0, survival is always 1).',
     lineRange: 'L2753–L2806',
     startLine: 2753,
     endLine: 2806,
@@ -242,7 +242,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'cohort-paradox',
     categoryLabel: '5-Group Paradox',
     plainSummary:
-      'Comparing a shorter starting repeat at a younger or equal age against a longer starting repeat gives a strictly rising ratio, unlocking adjacent-group recovery.',
+      'Comparing a shorter starting repeat at a younger or equal age against a longer starting repeat produces a strictly rising ratio, enabling recovery across neighboring repeat groups.',
     lineRange: 'L1614–L1674',
     startLine: 1614,
     endLine: 1674,
@@ -255,7 +255,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'cohort-paradox',
     categoryLabel: '5-Group Paradox',
     plainSummary:
-      'Adjacent starting repeats at non-decreasing ages identify the whole tail, and backward steps uniquely fill missing lengths whenever gaps stay at 2 repeats or less (with survival counts).',
+      'Adjacent starting repeats where age does not go backward pin down the whole tail, and stepping backward uniquely fills gaps of up to two repeats when survival counts are known.',
     lineRange: 'L2813–L3114',
     startLine: 2813,
     endLine: 3114,
@@ -273,7 +273,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'cohort-paradox',
     categoryLabel: '5-Group Paradox',
     plainSummary:
-      'For any group set where longer starting repeats die younger, an exact exit-rate swap hides two distinct models behind identical snapshots and survival counts in every group.',
+      'Whenever longer inherited repeats are only observed at younger ages, an exact exit-rate swap hides two distinct disease speeds behind identical histograms and survival counts in every group.',
     lineRange: 'L3750–L4193',
     startLine: 3750,
     endLine: 4193,
@@ -286,7 +286,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'cohort-paradox',
     categoryLabel: '5-Group Paradox',
     plainSummary:
-      'Skipping two or more repeats between two snapshots, or dropping one survival count across adjacent starting lengths, still allows hidden non-explosive lookalikes.',
+      'Skipping two or more repeats between snapshots, or dropping one survival count across adjacent starting repeats, still leaves room for hidden lookalike models.',
     lineRange: 'L4588–L5013',
     startLine: 4588,
     endLine: 5013,
@@ -303,7 +303,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'cohort-paradox',
     categoryLabel: '5-Group Paradox',
     plainSummary:
-      'Exact rule for two full snapshots (histogram plus survival count): they uniquely identify every rate if and only if they test one starting length at two ages, or adjacent lengths with non-decreasing age.',
+      'Gives the exact yes-or-no rule for any two full snapshots (bars plus survival): they uniquely identify every rate if and only if they measure one starting repeat at two ages, or adjacent repeats without age going backward.',
     lineRange: 'L5020–L5065',
     startLine: 5020,
     endLine: 5065,
@@ -316,7 +316,7 @@ export const LEAN_PROOF_GROUPS: ReadonlyArray<LeanProofGroup> = [
     category: 'conditioning',
     categoryLabel: '150-Repeat Cliff',
     plainSummary:
-      'Proves the exact 2×2 sensitivity determinant (−Δm_k), the flat-rate formula (T₂ − T₁)/(k − k₀ + 1), and why the timing gap collapses as O(γ_k⁻²) at high exit rates.',
+      'Proves the exact sensitivity formula behind the age timing gap, derives the steady-speed case, and shows why timing precision collapses rapidly once exit rates accelerate past 150 repeats.',
     lineRange: 'L5076–L5358',
     startLine: 5076,
     endLine: 5358,

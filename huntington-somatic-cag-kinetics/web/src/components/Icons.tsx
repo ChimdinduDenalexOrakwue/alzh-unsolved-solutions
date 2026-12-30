@@ -54,8 +54,13 @@ export function InfoIcon() {
   return (
     <svg className="info-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
-      <line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-      <circle cx="8" cy="4.8" r="0.65" fill="currentColor" />
+      <path
+        d="M6.2 6.2a1.9 1.9 0 0 1 3.55.85c0 1.05-1.15 1.35-1.55 1.85-.15.18-.2.42-.2.75"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="8" cy="11.6" r="0.7" fill="currentColor" />
     </svg>
   );
 }

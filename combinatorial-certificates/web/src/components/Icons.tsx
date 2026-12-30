@@ -31,9 +31,14 @@ export function CombBrandEmblem() {
 export function InfoIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="8" cy="4.9" r="0.85" fill="currentColor" />
-      <path d="M8 7.2V11.3" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
+      <path
+        d="M6.15 6.1C6.15 5.05 6.98 4.35 8.05 4.35C9.12 4.35 9.85 5 9.85 5.95C9.85 6.8 9.28 7.22 8.58 7.64C8.16 7.9 8 8.22 8 8.75V9.1"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="8" cy="11.35" r="0.78" fill="currentColor" />
     </svg>
   );
 }
@@ -88,6 +93,22 @@ export function CheckIcon() {
   return (
     <svg width="13.5" height="13.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8.4L6.4 11.7L13.2 4.6" stroke="currentColor" strokeWidth="1.65" />
+    </svg>
+  );
+}
+
+export function OrcidIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.6" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="5.4" cy="5.2" r="0.7" fill="currentColor" />
+      <line x1="5.4" y1="6.8" x2="5.4" y2="10.8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      <path
+        d="M7.6 10.8V6.8H9.2C10.5 6.8 11.3 7.55 11.3 8.8C11.3 10.05 10.5 10.8 9.2 10.8H7.6Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="miter"
+      />
     </svg>
   );
 }

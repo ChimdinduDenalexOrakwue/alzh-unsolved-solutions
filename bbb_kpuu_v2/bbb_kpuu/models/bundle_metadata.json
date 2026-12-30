@@ -1,0 +1,137 @@
+{
+  "schema_version": "bbb_kpuu_v3_bundle_1.1",
+  "serialization_format": "bbb_kpuu_portable_ensemble_v1 (pure-NumPy arrays, NumPy 1.26.x + 2.x & sklearn-version independent, zero PCG64/sklearn pickles)",
+  "generated_utc": "2026-12-07T09:27:11.490785+00:00",
+  "bundle_file": "outputs_v3/model_bundle/v3_deploy_bundle.joblib",
+  "bundle_size_mb": 1.7,
+  "feature_mode": "ecfp4_2048_plus_phys",
+  "n_features": 2062,
+  "phys_keys": [
+    "mw",
+    "clogp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rotatable_bonds",
+    "aromatic_rings",
+    "fsp3",
+    "pka_acid",
+    "pka_base",
+    "f_neutral_74",
+    "f_cation_74",
+    "f_anion_74",
+    "f_zwitterion_74"
+  ],
+  "estimator": "EM-Tobit VotingRegressor(0.30 StandardScaler+Ridge + 0.35 ExtraTrees + 0.35 HistGB)",
+  "trained_n_wt_rat": 663,
+  "pi90_half_width_log10": 0.916,
+  "standalone_bundle_conformal_90pct": {
+    "nested_5fold_oof_coverage": 0.905,
+    "nested_5fold_mean_half_width_log10": 0.916,
+    "full_sample_conformal_half_width_log10": 0.9079,
+    "per_fold_half_widths_log10": [
+      0.9073,
+      0.9084,
+      0.9153,
+      0.8809,
+      0.9679
+    ],
+    "ensemble_424d_reference_half_width_log10": 0.7991
+  },
+  "standalone_bundle_5fold_tanimoto_le_040_cv": {
+    "n": 663,
+    "r2": 0.3681,
+    "rmse": 0.5381,
+    "mae": 0.4208,
+    "bias": -0.0212,
+    "pearson_r": 0.6112,
+    "spearman_rho": 0.5545,
+    "within_2fold_pct": 44.19,
+    "within_3fold_pct": 66.67,
+    "pred_std": 0.3684,
+    "true_std": 0.6769
+  },
+  "cv_audit_protocol": "Strict 5-fold <=0.40 Tanimoto CV using outer-fold-purged (<=0.40 Tanimoto) micro_pka_fold_{f}.csv (zero full-corpus pKa leakage)",
+  "landmark_cns_sanity_checks": [
+    {
+      "name": "Diazepam",
+      "log10_kpuu": -0.0224,
+      "kpuu_linear": 0.9498,
+      "pka_acid": 14.0,
+      "pka_base": 4.74,
+      "ionization_class": "Neutral"
+    },
+    {
+      "name": "Caffeine",
+      "log10_kpuu": -0.0985,
+      "kpuu_linear": 0.7971,
+      "pka_acid": 14.0,
+      "pka_base": 1.7,
+      "ionization_class": "Neutral"
+    },
+    {
+      "name": "Haloperidol",
+      "log10_kpuu": -0.1446,
+      "kpuu_linear": 0.7168,
+      "pka_acid": 14.0,
+      "pka_base": 7.9,
+      "ionization_class": "Weak Base"
+    },
+    {
+      "name": "Morphine",
+      "log10_kpuu": -0.3828,
+      "kpuu_linear": 0.4142,
+      "pka_acid": 9.34,
+      "pka_base": 8.16,
+      "ionization_class": "Strong Base (cationic)"
+    },
+    {
+      "name": "Atenolol",
+      "log10_kpuu": -1.3202,
+      "kpuu_linear": 0.0478,
+      "pka_acid": 11.3,
+      "pka_base": 8.35,
+      "ionization_class": "Strong Base (cationic)"
+    },
+    {
+      "name": "Verapamil",
+      "log10_kpuu": -1.0582,
+      "kpuu_linear": 0.0875,
+      "pka_acid": 14.0,
+      "pka_base": 7.53,
+      "ionization_class": "Weak Base"
+    },
+    {
+      "name": "Loperamide",
+      "log10_kpuu": -1.551,
+      "kpuu_linear": 0.0281,
+      "pka_acid": 14.0,
+      "pka_base": 7.77,
+      "ionization_class": "Weak Base"
+    },
+    {
+      "name": "Donepezil",
+      "log10_kpuu": 0.1031,
+      "kpuu_linear": 1.2681,
+      "pka_acid": 14.0,
+      "pka_base": 7.9,
+      "ionization_class": "Weak Base"
+    },
+    {
+      "name": "Memantine",
+      "log10_kpuu": 0.4053,
+      "kpuu_linear": 2.5427,
+      "pka_acid": 14.0,
+      "pka_base": 9.31,
+      "ionization_class": "Strong Base (cationic)"
+    },
+    {
+      "name": "Gabapentin",
+      "log10_kpuu": -0.8509,
+      "kpuu_linear": 0.141,
+      "pka_acid": 4.48,
+      "pka_base": 9.54,
+      "ionization_class": "Zwitterion"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 name = "huntington_cag"
 keywords = ["math", "neurodegeneration", "identifiability"]
-defaultTargets = ["HuntingtonCAG"]
+defaultTargets = ["HuntingtonCAG", "HuntingtonCAGV3"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "HuntingtonCAG"
+
+[[lean_lib]]
+name = "HuntingtonCAGV3"

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbb-kpuu"
+version = "0.3.0"
+description = "Mechanistic blood-brain barrier unbound brain-to-plasma partition (Kp,uu,brain) prediction, micro-pKa speciation, and LeiCNS-PK3.0 CNS pharmacokinetic modeling"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Chimdindu Denalex Orakwue" },
+]
+keywords = [
+    "blood-brain-barrier",
+    "kpuu",
+    "pharmacokinetics",
+    "leicns-pk",
+    "transporters",
+    "efflux",
+    "alzheimers-disease",
+    "computational-chemistry",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "rdkit>=2024.3",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+full = [
+    "lightgbm>=4.3",
+    "xgboost>=2.1",
+    "catboost>=1.2",
+    "matplotlib>=3.9",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+bbb-kpuu = "bbb_kpuu.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bbb_kpuu*"]
+
+[tool.setuptools.package-data]
+bbb_kpuu = ["models/*.joblib", "models/*.json"]

@@ -4,16 +4,16 @@ import { InfoTooltip } from './InfoTooltip.tsx';
 
 function formatPlainCells(val: number): string {
   if (!Number.isFinite(val)) return '∞';
-  if (val >= 1e9) return `${(val / 1e9).toFixed(2)} billion`;
-  if (val >= 1e6) return `${(val / 1e6).toFixed(1)} million`;
+  if (val >= 1e9) return `${(val / 1e9).toFixed(2)}B`;
+  if (val >= 1e6) return `${(val / 1e6).toFixed(1)}M`;
   if (val >= 1e3) return Math.round(val).toLocaleString('en-US');
   return String(Math.round(val));
 }
 
 function formatMultiplier(ratio: number): string {
   if (!Number.isFinite(ratio)) return '∞';
-  if (ratio >= 2e6) return `~${Math.round(ratio / 1e6)} million×`;
-  if (ratio >= 1e6) return `~${(ratio / 1e6).toFixed(1)} million×`;
+  if (ratio >= 2e6) return `~${Math.round(ratio / 1e6)}M×`;
+  if (ratio >= 1e6) return `~${(ratio / 1e6).toFixed(1)}M×`;
   if (ratio >= 1e4) return `~${Math.round(ratio / 1e3)}k×`;
   if (ratio >= 1e3) return `~${(ratio / 1e3).toFixed(1)}k×`;
   return `${ratio.toFixed(1)}×`;
@@ -22,14 +22,14 @@ function formatMultiplier(ratio: number): string {
 function formatDuration(years: number): string {
   if (years >= 1) return `${years.toFixed(1)} yr`;
   const days = years * 365.25;
-  if (days >= 2) return `${days.toFixed(1)} days`;
+  if (days >= 2) return `${days.toFixed(1)} d`;
   const hours = days * 24;
-  return `${hours.toFixed(1)} hours`;
+  return `${hours.toFixed(1)} hr`;
 }
 
 const QUICK_CAGS = [43, 80, 120, 150, 160, 170] as const;
 
-export function ConditioningCliffSection() {
+export function ConditioningCliffSection({ embedded = false }: { embedded?: boolean }) {
   const [selectedCag, setSelectedCag] = useState<number>(150);
   const model = useMemo(() => getHandsakerModel(), []);
 
@@ -89,7 +89,7 @@ export function ConditioningCliffSection() {
 
   const bars = [
     {
-      label: 'Live speed',
+      label: 'Live growth',
       val: pt.mPathGam,
       color: '#16735B',
       y: rPadT + 14,
@@ -111,28 +111,20 @@ export function ConditioningCliffSection() {
   const practicalX1 = xLogN(1e4);
   const practicalX2 = xLogN(1e5);
 
-  return (
-    <section id="residence-cliff" className="band-section band-tinted">
-      <div className="container">
-        <div className="section-head-row">
-          <div className="section-head-copy">
-            <h2 className="section-title">The 150-repeat cliff</h2>
-          </div>
-        </div>
-
-        <div className="workbench-plate">
+  const plate = (
+    <div className="workbench-plate">
           {/* DNA Repeat Length Scrubber */}
           <div className="control-bar">
             <div className="dial-group">
               <div className="dial-header">
                 <span className="dial-label-wrap">
                   <label htmlFor="cag-scrubber" className="control-label">
-                    CAG length: <span className="mono">{selectedCag}</span>
+                    Repeat length: <span className="mono">{selectedCag}</span>
                   </label>
                   <InfoTooltip
-                    ariaLabel="Technical details for the 150-repeat speed cliff"
+                    ariaLabel="Details on the calibrated 150-repeat speed cliff"
                     title="Calibrated Brain-Cell Model (Theorems 4 & 5)"
-                    content={`Calibrated to the Handsaker-2025 striatal MSN model (k₀ = 42, ages 45 & 60 yr, 76.9% and 26.2% surviving cells). At k = ${selectedCag} CAG: λ = ${pt.lam.toFixed(2)} yr⁻¹, μ = ${pt.mu.toFixed(3)} yr⁻¹, relative condition number κ_rel = ${pt.relCond.toFixed(1)}, and timing gap Δm_k collapses as O(γ_k⁻²).`}
+                    content={`Calibrated to the 2025 Handsaker study of human striatal brain cells (starting at 42 repeats, with 76.9% of cells alive at age 45 and 26.2% alive at age 60). At ${selectedCag} repeats, cells grow at ${pt.lam.toFixed(2)} copies/year and die at ${pt.mu.toFixed(3)}/year—causing the age timing signal to collapse fast (sensitivity factor ${pt.relCond.toFixed(1)}).`}
                   />
                 </span>
                 <span className="dial-readout mono">
@@ -149,10 +141,6 @@ export function ConditioningCliffSection() {
                 value={selectedCag}
                 onChange={(e) => setSelectedCag(parseInt(e.target.value, 10))}
               />
-              <div className="slider-endpoints">
-                <span>43</span>
-                <span>170</span>
-              </div>
             </div>
 
             <div className="quick-cag-pills" role="group" aria-label="Jump to repeat lengths">
@@ -172,23 +160,48 @@ export function ConditioningCliffSection() {
           {/* Live 4-Cell Readout Bar */}
           <div className="kpi-ledger">
             <div className="kpi-cell">
-              <span className="kpi-label">Mean stay</span>
+              <span className="kpi-label">
+                Stay time{' '}
+                <InfoTooltip
+                  ariaLabel="What stay time means"
+                  content="Average time a brain cell stays at this exact repeat length before growing another copy or dying."
+                />
+              </span>
               <span className="kpi-val mono">{formatDuration(pt.tauYr)}</span>
             </div>
             <div className="kpi-cell kpi-cell-highlight">
-              <span className="kpi-label">Age gap (45 vs 60)</span>
+              <span className="kpi-label">
+                Age gap{' '}
+                <InfoTooltip
+                  ariaLabel="What age gap means"
+                  content="How much longer a cell stays at this repeat length in an age-60 snapshot compared with age 45. When this gap shrinks to hours, static autopsies lose timing information."
+                />
+              </span>
               <span className="kpi-val mono">{formatDuration(pt.dmYr)}</span>
             </div>
             <div className="kpi-cell">
-              <span className="kpi-label">Live tracking</span>
+              <span className="kpi-label">
+                Live cells{' '}
+                <InfoTooltip
+                  ariaLabel="Cells needed with live tracking"
+                  content="Brain cells needed per age if scientists could watch live cells evolve over time (only 180 cells per age at 150 repeats)."
+                />
+              </span>
               <span className="kpi-val mono kpi-pine">
-                {formatPlainCells(pt.mPathGam)} cells/age
+                {formatPlainCells(pt.mPathGam)}
               </span>
             </div>
             <div className="kpi-cell">
-              <span className="kpi-label">Autopsy snapshot</span>
+              <span className="kpi-label">
+                Autopsy cells{' '}
+                <InfoTooltip
+                  align="right"
+                  ariaLabel="Cells needed from static autopsies"
+                  content="Brain cells needed per age to pin down this single repeat length from static autopsy snapshots alone (1.61 billion cells per age at 150 repeats)."
+                />
+              </span>
               <span className="kpi-val mono kpi-verm">
-                {formatPlainCells(pt.mLocalGam)} cells/age
+                {formatPlainCells(pt.mLocalGam)}
               </span>
             </div>
           </div>
@@ -198,7 +211,7 @@ export function ConditioningCliffSection() {
             {/* LEFT: Speed Cliff */}
             <div className="chart-panel">
               <div className="chart-panel-head">
-                <h3 className="panel-title">Residence time &amp; age gap</h3>
+                <h3 className="panel-title">Stay &amp; age gap</h3>
                 <span className="delta-badge mono shifted">
                   {formatDuration(pt.dmYr)}
                 </span>
@@ -340,7 +353,7 @@ export function ConditioningCliffSection() {
                   fontSize="9"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  CAG repeats
+                  Repeats
                 </text>
               </svg>
 
@@ -349,10 +362,10 @@ export function ConditioningCliffSection() {
                   <span className="swatch swatch-verm-solid" /> Age gap
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-pine-solid" /> Mean stay
+                  <span className="swatch swatch-pine-solid" /> Stay time
                 </span>
                 <span className="legend-item">
-                  <span className="swatch swatch-muted-dash" /> Constant rate
+                  <span className="swatch swatch-muted-dash" /> Steady speed
                 </span>
               </div>
             </div>
@@ -361,13 +374,13 @@ export function ConditioningCliffSection() {
             <div className="chart-panel">
               <div className="chart-panel-head">
                 <h3 className="panel-title">
-                  Cells / age ({selectedCag} CAG)
+                  Cells needed ({selectedCag} CAG)
                 </h3>
                 <InfoTooltip
                   align="right"
-                  ariaLabel="Math details on why autopsy counts blow up (Theorem 5)"
-                  title="Information Loss Law (Theorem 5 · Loewner DPI)"
-                  content="By the Loewner Data Processing Inequality (I_snap ⪯ I_path), static autopsy snapshots can never carry more statistical information than tracking live cell paths. At 150 repeats, a single-length autopsy needs 1.61 billion cells/age vs. 180 cells/age for live tracking (~9 million× harder; ~17 million× at 170 repeats), so smooth pooling across repeat lengths is required above ~150 CAG."
+                  ariaLabel="Why autopsy cell counts explode past 150 repeats"
+                  title="Information Loss Law (Theorem 5)"
+                  content="A fundamental information law (the Data Processing Inequality) proves static autopsies can never beat watching live cells evolve. At 150 repeats, a single-length autopsy needs 1.61 billion cells per age versus 180 for live tracking (~9 million× harder, rising to ~17 million× at 170 repeats), so real studies must fit smooth curves across nearby repeat lengths."
                 />
               </div>
 
@@ -394,7 +407,7 @@ export function ConditioningCliffSection() {
                   fontWeight="600"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Lab (10k–100k)
+                  Typical lab
                 </text>
 
                 {[
@@ -487,12 +500,32 @@ export function ConditioningCliffSection() {
                   fontSize="9"
                   fontFamily="IBM Plex Sans, sans-serif"
                 >
-                  Cells / age (log)
+                  Cells needed (log scale)
                 </text>
               </svg>
             </div>
           </div>
         </div>
+  );
+
+  if (embedded) return plate;
+
+  return (
+    <section id="residence-cliff" className="band-section band-tinted">
+      <div className="container">
+        <div className="section-head-row">
+          <div className="section-head-copy">
+            <h2 className="section-title section-title-with-tip">
+              High-repeat speed cliff{' '}
+              <InfoTooltip
+                ariaLabel="Why autopsy sampling explodes past 150 repeats"
+                title="Why 150+ repeats break single-length autopsies"
+                content="Once a brain cell's CAG repeat passes about 150 copies, growth speeds up so fast that a cell stays at any single length for only days. The timing gap between age 45 and age 60 shrinks to just 5.7 hours, so measuring one repeat length from static autopsies takes ~1.61 billion cells per age versus 180 cells with live cell tracking."
+              />
+            </h2>
+          </div>
+        </div>
+        {plate}
       </div>
     </section>
   );

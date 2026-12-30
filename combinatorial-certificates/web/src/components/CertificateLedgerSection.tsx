@@ -154,11 +154,11 @@ export function CertificateLedgerSection() {
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">
-            <h2 className="section-title">Certificate and UHS ledger</h2>
+            <h2 className="section-title">Proof Ledger</h2>
             <InfoTooltip
               ariaLabel="Verification scope"
-              title="Independent Replay Architecture"
-              content="Every SDP dual passes float64 Cholesky verification with conservative Higham forward-error roundoff envelopes at δ = 10⁻⁸. Every UHS Farkas dual is checked in exact Python Fraction arithmetic plus standalone HiGHS MILP infeasibility checks."
+              title="How Every Proof Is Re-Checked"
+              content="Every DNA matrix proof is checked with strict floating-point rounding safety bounds (a small 10⁻⁸ cushion that far exceeds worst-case rounding error). Every universal hitting set proof uses exact rational fractions—zero rounding error—plus independent integer-solver checks."
             />
           </div>
 
@@ -170,7 +170,7 @@ export function CertificateLedgerSection() {
               className={`tab-btn${activeTab === 'sdp' ? ' active' : ''}`}
               onClick={() => setActiveTab('sdp')}
             >
-              SDP Duals &amp; Support Checks (134 + 244)
+              SDP Duals
             </button>
             <button
               type="button"
@@ -179,47 +179,22 @@ export function CertificateLedgerSection() {
               className={`tab-btn${activeTab === 'uhs' ? ' active' : ''}`}
               onClick={() => setActiveTab('uhs')}
             >
-              UHS Optima &amp; Farkas Duals (10 + 26)
+              Hitting Sets
             </button>
           </div>
         </div>
 
         {activeTab === 'sdp' ? (
           <div className="ledger-stack" role="tabpanel" aria-label="SDP duals and support checks">
-            <div className="stat-row-4">
-              <div className="mini-stat">
-                <span className="mini-stat-val mono kpi-cobalt">134 / 134</span>
-                <span className="mini-stat-lbl">SDP dual matrices</span>
-              </div>
-              <div className="mini-stat">
-                <span className="mini-stat-val mono">4,096 / 4,096</span>
-                <span className="mini-stat-lbl">
-                  O<sub>a³b³</sub> subsets (2¹²)
-                </span>
-              </div>
-              <div className="mini-stat">
-                <span className="mini-stat-val mono kpi-pine">244 / 244</span>
-                <span className="mini-stat-lbl">229 HiGHS MILPs + 15 graph</span>
-              </div>
-              <div className="mini-stat">
-                <span className="mini-stat-val mono">56× – 5,574×</span>
-                <span className="mini-stat-lbl">
-                  Higham margin δ / ε<sub>PD</sub>
-                </span>
-              </div>
-            </div>
-
             <div className="sdp-two-col">
               {/* Higham Forward-Error Positivity Margin Chart */}
               <div className="panel chart-panel">
                 <div className="subpanel-head">
-                  <h3 className="subpanel-title">
-                    Higham forward-error margins (δ / ε<sub>PD</sub>)
-                  </h3>
+                  <h3 className="subpanel-title">Positivity Margin</h3>
                   <InfoTooltip
                     ariaLabel="Higham forward-error margin explanation"
-                    title="Proposition 1 · Exact Positivity Margin"
-                    content="At shift δ = 10⁻⁸, a dual block is strictly positive definite in exact real arithmetic whenever spectral perturbation ε_PD = min(ε_∞, ε_F) < δ. Every single one of the 134 archived matrices exceeds 56× safety margin (0/134 failures)."
+                    title="Rounding Safety Margin"
+                    content="For a computer matrix proof to hold in exact real math, its safety cushion (10⁻⁸) must exceed the worst possible floating-point rounding error. All 134 archived proofs clear that bar by 56× to 5,574× with zero failures."
                   />
                 </div>
 
@@ -305,15 +280,15 @@ export function CertificateLedgerSection() {
                 <div className="chart-legend legend-compact">
                   <span className="legend-item">
                     <span className="legend-square sq-cobalt" />
-                    n=6 Case A (4)
+                    Case A
                   </span>
                   <span className="legend-item">
                     <span className="legend-square sq-sky" />
-                    n=6 Case B (129)
+                    Case B
                   </span>
                   <span className="legend-item">
                     <span className="legend-square sq-pine" />
-                    n=7 Global (1)
+                    n=7
                   </span>
                 </div>
               </div>
@@ -321,11 +296,11 @@ export function CertificateLedgerSection() {
               {/* 244 Support-Cut Checks Panel */}
               <div className="panel table-panel">
                 <div className="subpanel-head">
-                  <h3 className="subpanel-title">Bundled support-cut checks (244 / 244)</h3>
+                  <h3 className="subpanel-title">Support Checks</h3>
                   <InfoTooltip
                     ariaLabel="Support-cut verification method"
-                    title="18 Bundled Preprint Certificates"
-                    content="verify_preprint_certificates.py verifies 6 DNA codebooks, 10 UHS witnesses, and 2 odd-cycle Farkas duals. Every rhs = 1 cut is checked by Kahn acyclicity + longest-walk DP (15 checks); every rhs ≥ 2 cut is proved infeasible by HiGHS MILP (229 checks)."
+                    title="244 Independent Sub-Proof Checks"
+                    content="Our checker verifies all 18 bundled certificates (6 DNA codebooks, 10 exact hitting-set answers, and 2 fraction proofs), running 229 integer-solver checks and 15 exact graph checks for 244 total with zero skipped. For length n = 7, the 10 symmetry blocks have sizes 338 to 974 with a 232× rounding safety margin."
                     align="right"
                   />
                 </div>
@@ -334,10 +309,10 @@ export function CertificateLedgerSection() {
                   <table className="data-table">
                     <thead>
                       <tr>
-                        <th>Certificate</th>
-                        <th className="num">Exact LB</th>
-                        <th className="num">HiGHS MILP</th>
-                        <th className="num">Graph DP</th>
+                        <th>Tuple</th>
+                        <th className="num">LB</th>
+                        <th className="num">MILP</th>
+                        <th className="num">DP</th>
                         <th className="num">Total</th>
                       </tr>
                     </thead>
@@ -345,9 +320,7 @@ export function CertificateLedgerSection() {
                       {data.supportChecks.breakdown.map((row) => (
                         <tr key={row.file}>
                           <td className="mono">{row.tuple}</td>
-                          <td className="num mono">
-                            {row.exactRationalLb} (≥{row.exactIntLb})
-                          </td>
+                          <td className="num mono">≥{row.exactIntLb}</td>
                           <td className="num mono">{row.highsMilpChecks}</td>
                           <td className="num mono">{row.exactGraphChecks}</td>
                           <td className="num mono">
@@ -357,9 +330,9 @@ export function CertificateLedgerSection() {
                       ))}
                       <tr className="row-total">
                         <td>
-                          <strong>Total (18 certs)</strong>
+                          <strong>Total</strong>
                         </td>
-                        <td className="num mono">0 skipped</td>
+                        <td className="num mono">18</td>
                         <td className="num mono">
                           <strong>{data.counts.highsMilpChecks}</strong>
                         </td>
@@ -373,23 +346,19 @@ export function CertificateLedgerSection() {
                     </tbody>
                   </table>
                 </div>
-
-                <div className="n7-note mono">
-                  n=7 canonical 10-block dims: 338..974 · Gershgorin 1,778× · Higham 232×
-                </div>
               </div>
             </div>
 
             {/* SDP Dual Ledger Table (Compact by default, toggleable to all 14 strata) */}
             <div className="panel table-panel">
               <div className="subpanel-head">
-                <h3 className="subpanel-title">SDP dual archive (134 certificates)</h3>
+                <h3 className="subpanel-title">SDP Archive</h3>
                 <button
                   type="button"
                   className="pill-btn"
                   onClick={() => setShowAllStrata((v) => !v)}
                 >
-                  {showAllStrata ? 'Compact summary' : 'All 14 strata (m=0..12 + n=7)'}
+                  {showAllStrata ? 'Summary' : 'All 14 strata'}
                 </button>
               </div>
 
@@ -467,21 +436,21 @@ export function CertificateLedgerSection() {
                   className={`pill-btn${uhsSubView === 'exact' ? ' active' : ''}`}
                   onClick={() => setUhsSubView('exact')}
                 >
-                  10 Exact Optima
+                  Exact Optima
                 </button>
                 <button
                   type="button"
                   className={`pill-btn${uhsSubView === 'farkas' ? ' active' : ''}`}
                   onClick={() => setUhsSubView('farkas')}
                 >
-                  26 Farkas Duals
+                  Fraction Duals
                 </button>
                 <button
                   type="button"
                   className={`pill-btn${uhsSubView === 'records' ? ' active' : ''}`}
                   onClick={() => setUhsSubView('records')}
                 >
-                  DNA Records &amp; 6 Families
+                  DNA Records &amp; Families
                 </button>
               </div>
 
@@ -494,7 +463,7 @@ export function CertificateLedgerSection() {
                       className={`pill-btn${alphaFilter === flt ? ' active' : ''}`}
                       onClick={() => setAlphaFilter(flt)}
                     >
-                      {flt === 'all' ? 'All 26' : flt === 'dna' ? 'DNA (σ=4)' : 'Binary (σ=2)'}
+                      {flt === 'all' ? 'All' : flt === 'dna' ? 'DNA (σ=4)' : 'Binary (σ=2)'}
                     </button>
                   ))}
                 </div>
@@ -507,8 +476,8 @@ export function CertificateLedgerSection() {
                 <h3 className="subpanel-title">Cycle+Walk LP vs. Farkas duals &amp; exact optima</h3>
                 <InfoTooltip
                   ariaLabel="Cycle+Walk LP baseline details"
-                  title="Closing LP Integrality Gaps"
-                  content="Bars show excess above Mykkeltveit M(σ,k). Standard Cycle+Walk LP yields 44.33 on (2,7,3) (exact 56) and 346.00 on (4,5,3) (Farkas 100091/240 ≥ 418; cert header stores 10-round capped 296)."
+                  title="Closing the Lower-Bound Gap"
+                  content="Each bar shows how much larger the true hitting-set size is above the classic Mykkeltveit floor. Standard linear programming stalls at 44.33 on (2,7,3) (true minimum is 56) and 346 on (4,5,3), while our exact-fraction proof pushes (4,5,3) up to at least 418."
                   align="right"
                 />
               </div>
@@ -672,8 +641,8 @@ export function CertificateLedgerSection() {
                             {row.certHeaderLp !== null && (
                               <InfoTooltip
                                 ariaLabel="(4,5,3) LP note"
-                                title="(4,5,3) Full Cycle+Walk LP"
-                                content={`Full Cycle+Walk Base LP is 346.00 (beaten by +72 by Farkas 100091/240 ≥ 418). The legacy 10-round capped separation LP stored in cert_4_5_3.json header is ${row.certHeaderLp.toFixed(2)}.`}
+                                title="(4,5,3) Linear-Program Baseline"
+                                content={`The full linear-program baseline for (4,5,3) is 346, which our exact-fraction proof beats by +72 (100091/240 ≥ 418). An earlier 10-round capped baseline stored in the certificate header is ${row.certHeaderLp.toFixed(2)}.`}
                                 align="right"
                               />
                             )}
@@ -698,7 +667,7 @@ export function CertificateLedgerSection() {
               <div className="sdp-two-col">
                 <div className="panel table-panel">
                   <div className="subpanel-head">
-                    <h3 className="subpanel-title">DNA UHS records (−65 vs. SA · −118 vs. DOCKS)</h3>
+                    <h3 className="subpanel-title">DNA Hitting-Set Records</h3>
                   </div>
                   <div className="table-scroll">
                     <table className="data-table">
@@ -736,7 +705,7 @@ export function CertificateLedgerSection() {
 
                 <div className="panel table-panel">
                   <div className="subpanel-head">
-                    <h3 className="subpanel-title">6 infinite Mykkeltveit families</h3>
+                    <h3 className="subpanel-title">Infinite Mykkeltveit Families</h3>
                   </div>
                   <div className="table-scroll">
                     <table className="data-table">

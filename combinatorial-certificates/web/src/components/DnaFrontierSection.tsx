@@ -10,6 +10,15 @@ const Y_TICKS = [10, 30, 100, 300, 1000];
 const Y_MIN = 8;
 const Y_MAX = 1600;
 
+const PLAIN_BOUND_CLAUSE: Record<number, string> = {
+  5: 'where the exact maximum is known (12)',
+  6: 'with the upper limit proven by 133 checked matrix proofs',
+  7: 'with the upper limit proven by a 10-block symmetry matrix proof',
+  8: 'with the upper limit bounded by linear programming',
+  9: 'with the upper limit bounded by linear programming',
+  10: 'with the upper limit still open',
+};
+
 function yToSvg(val: number, plotTop: number, plotH: number): number {
   const logMin = Math.log10(Y_MIN);
   const logMax = Math.log10(Y_MAX);
@@ -54,31 +63,31 @@ export function DnaFrontierSection({ onLoadCodebookPair }: DnaFrontierSectionPro
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">
-            <h2 className="section-title">DNA two-deletion capacity frontier</h2>
+            <h2 className="section-title">DNA Code Bounds</h2>
             <InfoTooltip
               ariaLabel="Core graph reduction details"
-              title="Exact Core Reduction (Lemma 1)"
-              content="Removing monochromatic neighbors and strictly dominated deletion balls preserves D₄(n, 2) = 4 + α(G_n^core) exactly: 4,096 → 3,216 at n=6 and 16,384 → 15,084 at n=7."
+              title="DNA Capacity Bounds (n = 5 to 10)"
+              content={`Green circles show the largest verified DNA codebooks we built (lower limits), and blue squares show proven ceilings (upper limits). At length n = ${activeRow.n}, trimming all-same-letter and redundant strands leaves ${activeRow.coreVertices.toLocaleString()} core words (${activeRow.redundancy.toFixed(2)} redundancy bits), ${PLAIN_BOUND_CLAUSE[activeRow.n] ?? 'with the upper limit under active study'}.`}
             />
           </div>
-          <span className="section-meta mono">n = 5..10 · D₄(n, 2)</span>
+          <span className="section-meta mono">n = 5..10</span>
         </div>
 
         <div className="frontier-grid">
-          {/* SVG Frontier Chart */}
+          {/* SVG Bounds Chart */}
           <div className="panel chart-panel">
             <div className="chart-legend" aria-label="Chart legend">
               <span className="legend-item">
                 <span className="legend-dot dot-pine" />
-                Verified code (LB)
+                Code (LB)
               </span>
               <span className="legend-item">
                 <span className="legend-square sq-cobalt" />
-                Certified UB
+                Proof (UB)
               </span>
               <span className="legend-item">
                 <span className="legend-dash" />
-                Unrestricted LP
+                LP
               </span>
             </div>
 
@@ -288,12 +297,15 @@ export function DnaFrontierSection({ onLoadCodebookPair }: DnaFrontierSectionPro
                         <td className="num mono">
                           {row.lpUb !== null ? row.lpUb.toFixed(2) : '—'}
                           {row.orbitLpUb !== null && (
-                            <InfoTooltip
-                              ariaLabel="n=9 LP details"
-                              title="Unrestricted vs. Orbit LP (n=9)"
-                              content="Unrestricted hypergraph LP is 775.44 (so D₄(9,2) ≤ 775). Restricting to A₄×C₂-invariant codes tightens the orbit LP to 765.15."
-                              align="right"
-                            />
+                            <>
+                              {' '}
+                              <InfoTooltip
+                                ariaLabel="n=9 LP details"
+                                title="General vs. Symmetric Ceiling (n = 9)"
+                                content="A linear-program ceiling across all possible 9-letter codebooks gives 775.44, proving no codebook can exceed 775 strands. Restricting to symmetry-invariant codebooks tightens that ceiling to 765.15."
+                                align="right"
+                              />
+                            </>
                           )}
                         </td>
                         <td className="num mono">

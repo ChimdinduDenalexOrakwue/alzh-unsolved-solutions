@@ -69,6 +69,7 @@ export function InfoTooltip({
       el.style.top = `${Math.round(top)}px`;
     };
 
+    window.dispatchEvent(new CustomEvent('huntington-tooltip-open', { detail: tipId }));
     positionPopover();
     window.addEventListener('resize', positionPopover);
     window.addEventListener('scroll', positionPopover, { passive: true, capture: true });
@@ -76,10 +77,17 @@ export function InfoTooltip({
       window.removeEventListener('resize', positionPopover);
       window.removeEventListener('scroll', positionPopover, { capture: true });
     };
-  }, [open, align, content, title]);
+  }, [open, align, content, title, tipId]);
 
   useEffect(() => {
     if (!open) return;
+    const handleOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== tipId) {
+        setPinned(false);
+        setHovered(false);
+        setFocused(false);
+      }
+    };
     const handleOutside = (e: Event) => {
       const target = e.target as Node | null;
       const inWrap = target ? (wrapRef.current?.contains(target) ?? false) : false;
@@ -97,15 +105,17 @@ export function InfoTooltip({
         setFocused(false);
       }
     };
+    window.addEventListener('huntington-tooltip-open', handleOther);
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('touchstart', handleOutside, { passive: true });
     document.addEventListener('keydown', handleKey);
     return () => {
+      window.removeEventListener('huntington-tooltip-open', handleOther);
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('touchstart', handleOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [open]);
+  }, [open, tipId]);
 
   const triggerClass = [
     'info-trigger',

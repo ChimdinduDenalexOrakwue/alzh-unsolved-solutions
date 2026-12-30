@@ -10,7 +10,7 @@
     <title>Combinatorial Certificates — DNA Two-Deletion Bounds &amp; Universal Hitting Sets</title>
     <meta
       name="description"
-      content="Interactive DNA two-deletion collision tester, capacity frontier (n = 5..10), 134 Cholesky-checked SDP duals proving D₄(6,2) ≤ 30 and D₄(7,2) ≤ 86, 10 exact UHS optima, and 26 rational Farkas duals."
+      content="Interactive DNA two-deletion collision tester, capacity bounds (length 5 to 10), 134 checked matrix proofs showing D₄(6,2) ≤ 30 and D₄(7,2) ≤ 86, 10 exact hitting-set answers, and 26 exact-fraction lower bounds."
     />
     <meta
       name="robots"
@@ -26,7 +26,7 @@
     />
     <meta
       property="og:description"
-      content="Machine-checkable SDP duals (D₄(6,2) ≤ 30, D₄(7,2) ≤ 86), DNA two-deletion code records (162, 436, 1,148), 10 exact UHS optima, and 26 rational Farkas duals."
+      content="Computer-checked upper bounds for DNA storage (D₄(6,2) ≤ 30 and D₄(7,2) ≤ 86), verified codebook records (162, 436, 1,148), 10 exact hitting-set optima, and 26 exact-fraction proofs."
     />
     <meta
       property="og:image"
@@ -45,7 +45,7 @@
     />
     <meta
       name="twitter:description"
-      content="Machine-checkable SDP duals (D₄(6,2) ≤ 30, D₄(7,2) ≤ 86), DNA code records (162, 436, 1,148), 10 exact UHS optima, and 26 rational Farkas duals."
+      content="Computer-checked upper bounds for DNA storage (D₄(6,2) ≤ 30, D₄(7,2) ≤ 86), codebook records (162, 436, 1,148), 10 exact hitting-set optima, and 26 exact-fraction proofs."
     />
     <meta
       name="twitter:image"
@@ -64,7 +64,7 @@
             "@id": "https://combinatorial-certificates.pages.dev/#website",
             "url": "https://combinatorial-certificates.pages.dev/",
             "name": "Combinatorial Certificates — DNA Two-Deletion Bounds & Universal Hitting Sets",
-            "description": "Interactive explorer for machine-checkable DNA two-deletion code bounds, Cholesky-certified SDP duals, exact Universal Hitting Set optima, and rational Farkas duals.",
+            "description": "Interactive explorer for computer-checked DNA two-deletion code bounds, verified matrix proofs, exact Universal Hitting Set answers, and exact-fraction lower bounds.",
             "inLanguage": "en",
             "author": {
               "@id": "https://orcid.org/0009-0003-9851-042X"
@@ -77,7 +77,7 @@
             "url": "https://combinatorial-certificates.pages.dev/",
             "applicationCategory": "ScientificApplication",
             "operatingSystem": "Any",
-            "description": "Test DNA two-deletion ball collisions on length 6..10 strands, inspect the D₄(n,2) capacity frontier, and audit 134 SDP duals, 244 support-cut checks, 10 exact UHS optima, and 26 rational Farkas duals.",
+            "description": "Test DNA two-deletion collisions on strands of length 6 to 10, inspect D₄(n,2) capacity bounds, and check 134 matrix proofs, 244 support checks, 10 exact hitting-set optima, and 26 exact-fraction proofs.",
             "image": "https://combinatorial-certificates.pages.dev/og-image.png",
             "license": "https://opensource.org/licenses/MIT",
             "codeRepository": "https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions",
@@ -132,13 +132,14 @@
       <main style="max-width:760px;margin:2rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#14181f">
         <h1>DNA two-deletion bounds and checked proofs</h1>
         <p>
-          Machine-checkable dual bounds and constructive records for quaternary two-deletion-correcting DNA codes
-          D₄(n, 2) and universal k-mer hitting sets (UHS) on de Bruijn graphs.
+          Computer-checked upper bounds and verified codebook records for DNA strands that survive
+          two random letter deletions, paired with exact bounds for universal hitting sets (small
+          lists of short patterns guaranteed to touch every long sequence).
         </p>
         <ul>
-          <li>DNA upper bounds: D₄(6, 2) ≤ 30 via 133/133 SDP dual certificates (4 Case-A 10-block cut-SDPs + 129 Case-B residual θ′ factors, worst bound 30.9602 &lt; 31) and D₄(7, 2) ≤ 86 via a canonical 10-block S₄ × C₂ Schrijver θ′ certificate (86.6018 &lt; 87), totaling 134 Cholesky-checked SDP duals with Higham forward-error margins; unrestricted LP gives D₄(9, 2) ≤ 775.</li>
-          <li>DNA codebook records: verified disjoint 2-deletion codebooks of size 12 (n=5), 28 (n=6), 64 (n=7), 162 (n=8, +2 record), 436 (n=9), and 1,148 (n=10).</li>
-          <li>Universal hitting sets: 10 exact global optima without symmetry breaking (including (2,7,3) = 56 vs. Cycle+Walk LP 44.33, (4,4,2) = 159, (4,4,3) = 130, (2,9,2) = 286), 26 exact rational Farkas duals (including (4,5,3) ≥ 418 vs. Cycle+Walk LP 346), 6 infinite Mykkeltveit families, 244/244 bundled support-cut checks (229 HiGHS MILPs + 15 exact graph checks), and DNA UHS records saving 65 k-mers vs. prior SA (-118 vs. DOCKS).</li>
+          <li>DNA upper bounds: 133 checked matrix proofs show no 6-letter codebook can hold 31 strands (D₄(6, 2) ≤ 30, worst bound 30.9602), and a 10-block symmetry proof shows no 7-letter codebook can hold 87 strands (D₄(7, 2) ≤ 86, bound 86.6018), with strict floating-point rounding safety margins; linear programming gives D₄(9, 2) ≤ 775.</li>
+          <li>DNA codebook records: verified non-colliding two-deletion codebooks of size 12 (length 5), 28 (length 6), 64 (length 7), 162 (length 8, +2 over prior record), 436 (length 9), and 1,148 (length 10).</li>
+          <li>Universal hitting sets: 10 exact smallest-possible answers (including (2,7,3) = 56, (4,4,2) = 159, (4,4,3) = 130, and (2,9,2) = 286), 26 exact-fraction lower-bound proofs (including (4,5,3) ≥ 418), 6 infinite formulas, 244 checked sub-proofs, and DNA hitting-set records saving 65 patterns over prior search (−118 over DOCKS).</li>
         </ul>
         <nav aria-label="Related resources">
           <a href="https://denalex-computational-science.pages.dev/">Research Hub</a> ·

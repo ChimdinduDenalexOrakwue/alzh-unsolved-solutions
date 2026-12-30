@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { AutopsyIllusionWorkbench } from './components/AutopsyIllusionWorkbench.tsx';
 import { CohortParadoxSection } from './components/CohortParadoxSection.tsx';
 import { ConditioningCliffSection } from './components/ConditioningCliffSection.tsx';
-import { CagBrandEmblem, DocIcon, GitHubIcon, GridIcon } from './components/Icons.tsx';
+import { CagBrandEmblem, DocIcon, GitHubIcon } from './components/Icons.tsx';
 import { LeanProofAtlasSection } from './components/LeanProofAtlasSection.tsx';
+import { ProjectSwitcher } from './components/ProjectSwitcher.tsx';
 import {
   GITHUB_REPO_URL,
-  ReproducibilityAndFooter,
   RESEARCH_HUB_URL,
+  ReproducibilityAndFooter,
   ZENODO_CONCEPT_DOI_URL,
 } from './components/ReproducibilityAndFooter.tsx';
 
@@ -21,6 +22,11 @@ export function App() {
       <header className="site-header">
         <div className="container header-inner">
           <div className="header-left">
+            <a href={RESEARCH_HUB_URL} className="header-hub-link">
+              <span aria-hidden="true">←</span>
+              <span>All Research</span>
+            </a>
+            <span className="header-left-sep" aria-hidden="true" />
             <a
               href="#autopsy-illusion"
               className="brand-link"
@@ -36,21 +42,21 @@ export function App() {
                 className={`nav-link${activeNav === 'autopsy-illusion' ? ' active' : ''}`}
                 onClick={() => setActiveNav('autopsy-illusion')}
               >
-                Aliasing
+                Illusion
               </a>
               <a
                 href="#cohort-paradox"
                 className={`nav-link${activeNav === 'cohort-paradox' ? ' active' : ''}`}
                 onClick={() => setActiveNav('cohort-paradox')}
               >
-                5-Group
+                Multi-Group
               </a>
               <a
                 href="#residence-cliff"
                 className={`nav-link${activeNav === 'residence-cliff' ? ' active' : ''}`}
                 onClick={() => setActiveNav('residence-cliff')}
               >
-                150-Cliff
+                Speed Cliff
               </a>
               <a
                 href="#lean-atlas"
@@ -63,15 +69,8 @@ export function App() {
           </div>
 
           <div className="header-right">
-            <a
-              href={RESEARCH_HUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="header-ext"
-            >
-              <GridIcon />
-              <span>Hub</span>
-            </a>
+            <ProjectSwitcher currentId="huntington" />
+            <span className="header-sep" aria-hidden="true" />
             <a
               href={ZENODO_CONCEPT_DOI_URL}
               target="_blank"
@@ -93,28 +92,10 @@ export function App() {
           </div>
 
           <div className="mobile-header-links">
-            <a
-              href="#cohort-paradox"
-              className="mobile-nav-link"
-              onClick={() => setActiveNav('cohort-paradox')}
-            >
-              5-Group
+            <a href={RESEARCH_HUB_URL} className="mobile-hub-link" aria-label="All Research Hub">
+              ← Hub
             </a>
-            <a
-              href="#residence-cliff"
-              className="mobile-nav-link"
-              onClick={() => setActiveNav('residence-cliff')}
-            >
-              150-Cliff
-            </a>
-            <a
-              href={ZENODO_CONCEPT_DOI_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-nav-link"
-            >
-              DOI
-            </a>
+            <ProjectSwitcher currentId="huntington" compact />
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
@@ -132,7 +113,7 @@ export function App() {
         {/* Hero + Module 1: The Autopsy Illusion */}
         <AutopsyIllusionWorkbench />
 
-        {/* Module 2: The 5-Group Paradox & Adding a Second Age */}
+        {/* Module 2: 5-Group Paradox & Two-Age Recovery */}
         <CohortParadoxSection />
 
         {/* Module 3: The 5.7-Hour Cliff at 150 Repeats */}
