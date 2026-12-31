@@ -15,12 +15,12 @@ This folder holds our **Lean 4** math proofs showing what snapshot data can and 
 - **Untouched v2 core ([`HuntingtonCAG.lean`](./HuntingtonCAG.lean)):** Holds `5,360` lines, `36` full theorems, and `92` lemmas. It proves single-snapshot aliasing, the Cohort Paradox, exact 2-snapshot rules, and the `O(γ_k⁻²)` time drop.
 - **v3 extension files ([`HuntingtonCAGV3.lean`](./HuntingtonCAGV3.lean)):** Adds `5,721` lines, `49` active theorems (`47` full + `2` scope-caveated), and `17` lemmas across three files. They cover repeat shrinkage (`Contractions.lean`), best study ages and budgets (`OptimalDesign.lean`), and Fisher data-loss bounds (`GeneralDimDPI.lean`).
 
-### Scope Caveats on 2 Renamed v3 Lemmas (`@[deprecated]` Aliases Kept)
+### Scope Notes on 2 Algebraic v3 Lemmas (`@[deprecated]` Aliases Kept)
 
-After a code audit on December 30, 2026, two overstated v3 theorem names were renamed to match what they prove algebraically, while keeping `@[deprecated]` wrappers for old callers:
+Two v3 lemmas prove exact algebraic properties with bounded scope. Legacy `@[deprecated]` name aliases remain for backward compatibility:
 
-1. **`bdk_generator_matrix_determines_rates`** (replaces `@[deprecated] bdk_short_time_generator_identifiability` in `Contractions.lean`): extracts rates algebraically from equal generator matrices (`Q₁ = Q₂`), without a time variable `t` or derivative `q'(0⁺)`.
-2. **`ctmc_path_fisher_diag_formula_posDef`** (replaces `@[deprecated] theorem5_ctmc_path_fisher_diagonal` in `GeneralDimDPI.lean`): proves positivity and `Matrix.PosDef` of a postulated diagonal formula (`ctmcPathFisherDiag`), not derived from CTMC trajectory measures or bridged to the `[Fintype Ω]` DPI.
+1. **`bdk_generator_matrix_determines_rates`** (alias: `@[deprecated] bdk_short_time_generator_identifiability` in `Contractions.lean`): extracts rates algebraically from equal generator matrices (`Q₁ = Q₂`), without a time variable `t` or derivative `q'(0⁺)`.
+2. **`ctmc_path_fisher_diag_formula_posDef`** (alias: `@[deprecated] theorem5_ctmc_path_fisher_diagonal` in `GeneralDimDPI.lean`): proves positivity and `Matrix.PosDef` for a postulated diagonal formula (`ctmcPathFisherDiag`), rather than deriving it from CTMC trajectory measures or bridging it to the `[Fintype Ω]` DPI.
 
 | Module | Lines | Active `theorem` | `lemma` | Scope |
 | :--- | ---: | ---: | ---: | :--- |
