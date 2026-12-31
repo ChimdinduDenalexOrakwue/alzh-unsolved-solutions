@@ -51,10 +51,12 @@ Machine-checked Lean 4 formalization extending `HuntingtonCAG.lean` to arbitrary
     (`0 ≺ A ≼ B → B⁻¹ ≼ A⁻¹`) for arbitrary `d : ℕ`.
 11. `theorem5_cramer_rao_loewner_and_dpi`: General-`d` multivariate Cramér–Rao bound
     `Cov(θ̂) ≽ I_snap⁻¹ ≽ I_path⁻¹` in the Loewner order for arbitrary `d : ℕ`.
-12. `theorem5_ctmc_path_fisher_diagonal`: Exact `2d × 2d` diagonal positive-definite CTMC
-    path-space Fisher matrix for arbitrary `d` states and arbitrary `r` donor ages, yielding
-    Theorem 5(2)'s universal relative-variance lower bound
-    `Var(θ̂_k) / θ_k² ≥ (θ_k ∑_j M_j ∫_0^{T_j} q_{k₀,k}(t) dt)⁻¹`.
+12. `ctmc_path_fisher_diag_formula_posDef` (formerly `theorem5_ctmc_path_fisher_diagonal`,
+    deprecated alias retained): Positivity, `Matrix.PosDef`, and algebraic inverse-diagonal
+    identity for the postulated `2d × 2d` diagonal formula `ctmcPathFisherDiagFormula`
+    (`Matrix.diagonal (1/λ_i * occ_i, 1/μ_i * occ_i)`). Note: this lemma does NOT derive the
+    CTMC path-space log-likelihood Fisher matrix from stochastic trajectory measures or bridge
+    the finite-space `[Fintype Ω]` DPI (`theorem5_fisher_dpi_loewner`) to CTMC paths.
 13. `chebyshev_association_discrete` & `chebyshev_association_continuous`: General discrete
     weighted and continuous probability-density Chebyshev association inequalities.
 14. `f_divergence_dpi`: General convex `f`-divergence Data Processing Inequality
@@ -2125,9 +2127,12 @@ theorem theorem5_cramer_rao_loewner_and_dpi {d : ℕ} {Ω : Type*} [Fintype Ω]
   rw [hsum_eq]
   exact hcr.add hinv_le
 
-/-- Exact `2d × 2d` diagonal CTMC path-space Fisher information matrix for an arbitrary finite set
-of `d` repeat lengths `states : Fin d → ℕ` across `r` donor ages `(M_j, T_j)`.
-First `d` coordinates index `λ_{states i}`, next `d` coordinates index `μ_{states i}`. -/
+/-- **Postulated** `2d × 2d` diagonal formula `Matrix.diagonal (1/λ_i * occ_i, 1/μ_i * occ_i)`
+matching the standard CTMC path-space Fisher expression for `d` repeat lengths `states : Fin d → ℕ`
+across `r` donor ages `(M_j, T_j)`.
+**Audit scope note:** This definition hardcodes the diagonal expression directly via `Matrix.diagonal`
+rather than deriving it from a CTMC trajectory probability space or path log-likelihood; it is NOT
+bridged in Lean to the finite-space (`[Fintype Ω]`) `theorem5_fisher_dpi_loewner` above. -/
 noncomputable def ctmcPathFisherDiag {d r : ℕ} (m : HuntingtonCAG.Model) (k0 : ℕ)
     (states : Fin d → ℕ) (M T : Fin r → ℝ) :
     Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ :=
@@ -2137,15 +2142,18 @@ noncomputable def ctmcPathFisherDiag {d r : ℕ} (m : HuntingtonCAG.Model) (k0 :
     | Sum.inr i => (1 / m.mu (states i)) *
         ∑ j : Fin r, M j * ∫ t in (0 : ℝ)..(T j), HuntingtonCAG.q m k0 (states i) t
 
-/-- **Theorem 5(1)–(2) (CTMC Exact Diagonal Path Fisher Matrix & Relative-Variance Lower Bound)**:
-For ANY `m : Model`, ANY `d : ℕ`, ANY `r ≥ 1`, ANY states `states i ≥ k0` with `μ_{states i} > 0`,
-and ANY positive cohort sizes `M j > 0` and ages `T j > 0`:
-1. Every diagonal entry `I_path(λ_k)` and `I_path(μ_k)` is strictly positive,
-2. `ctmcPathFisherDiag` is strictly positive definite (`Matrix.PosDef`),
-3. Its exact inverse diagonal entries yield Theorem 5(2)'s universal relative-variance Cramér–Rao
-   bound: `1 / (θ_k² * I_path(θ_k)) = 1 / (θ_k * ∑_j M_j ∫_0^{T_j} q_{k₀,k}(t) dt)`
-   (requiring at least `ε⁻²` expected jumps/deaths in state `k` to reach relative SE `ε`)! -/
-theorem theorem5_ctmc_path_fisher_diagonal {d r : ℕ} (hr : 0 < r)
+/-- **Algebraic positivity and diagonal-inversion lemma for the postulated CTMC diagonal matrix
+`ctmcPathFisherDiag`** (renamed from the overstated `theorem5_ctmc_path_fisher_diagonal`):
+For ANY `m : Model`, `d : ℕ`, `r ≥ 1`, `states i ≥ k0` with `μ_{states i} > 0`, `M j > 0`, `T j > 0`:
+1. Every integrated occupancy `occ i = ∑_j M_j ∫_0^{T_j} q_{k₀, states i}(t) dt` is strictly positive,
+2. The postulated diagonal matrix `ctmcPathFisherDiag` is strictly positive definite (`Matrix.PosDef`),
+3. Its diagonal entries satisfy `((diag_ii)⁻¹) / θ_i² = 1 / (θ_i * occ i)`.
+
+**Explicit scope caveat:** This theorem proves positivity, `Matrix.PosDef`, and algebraic inverse
+identities for the *postulated* `Matrix.diagonal` expression `ctmcPathFisherDiag`. It does NOT
+formalize CTMC trajectory measures, path log-likelihood differentiation, or a formal bridge from
+`theorem5_cramer_rao_loewner_and_dpi` (`[Fintype Ω]`) to continuous-time Markov paths. -/
+theorem ctmc_path_fisher_diag_formula_posDef {d r : ℕ} (hr : 0 < r)
     (m : HuntingtonCAG.Model) (k0 : ℕ)
     (states : Fin d → ℕ) (hstates : ∀ i, k0 ≤ states i) (hmu : ∀ i, 0 < m.mu (states i))
     (M T : Fin r → ℝ) (hM : ∀ j, 0 < M j) (hT : ∀ j, 0 < T j) :
@@ -2216,6 +2224,25 @@ theorem theorem5_ctmc_path_fisher_diagonal {d r : ℕ} (hr : 0 < r)
   constructor
   · field_simp [hli, hoi]
   · field_simp [hmi, hoi]
+
+/-- Deprecated alias for `ctmc_path_fisher_diag_formula_posDef`. Retained solely for
+backwards name compatibility; see the scope caveat on `ctmc_path_fisher_diag_formula_posDef`
+(postulated diagonal formula only, not a derived CTMC path-space Fisher matrix). -/
+@[deprecated ctmc_path_fisher_diag_formula_posDef (since := "2026-12-30")]
+theorem theorem5_ctmc_path_fisher_diagonal {d r : ℕ} (hr : 0 < r)
+    (m : HuntingtonCAG.Model) (k0 : ℕ)
+    (states : Fin d → ℕ) (hstates : ∀ i, k0 ≤ states i) (hmu : ∀ i, 0 < m.mu (states i))
+    (M T : Fin r → ℝ) (hM : ∀ j, 0 < M j) (hT : ∀ j, 0 < T j) :
+    let occ : Fin d → ℝ := fun i =>
+      ∑ j : Fin r, M j * ∫ t in (0 : ℝ)..(T j), HuntingtonCAG.q m k0 (states i) t
+    (∀ i : Fin d, 0 < occ i) ∧
+    (ctmcPathFisherDiag m k0 states M T).PosDef ∧
+    (∀ i : Fin d,
+      ((ctmcPathFisherDiag m k0 states M T (Sum.inl i) (Sum.inl i))⁻¹) / (m.lam (states i)) ^ 2 =
+        1 / (m.lam (states i) * occ i) ∧
+      ((ctmcPathFisherDiag m k0 states M T (Sum.inr i) (Sum.inr i))⁻¹) / (m.mu (states i)) ^ 2 =
+        1 / (m.mu (states i) * occ i)) :=
+  ctmc_path_fisher_diag_formula_posDef hr m k0 states hstates hmu M T hM hT
 
 /-! ### Section 5: General Chebyshev Association Inequality & Convex `f`-Divergence DPI -/
 

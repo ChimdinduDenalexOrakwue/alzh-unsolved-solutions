@@ -42,10 +42,12 @@ with backward contraction transitions:
    exact Fano-factor contraction criterion `c > 0 ↔ D/v > 1`, and derivation of the exact
    conditioned mean (`μ₁' = b - c`) and variance (`V' = b + c`) ODEs on interior-supported
    solutions.
-9. `bdk_two_age_edge_flux_identifiable_iff` & `bdk_short_time_generator_identifiability`:
+9. `bdk_two_age_edge_flux_identifiable_iff` & `bdk_generator_matrix_determines_rates`
+   (formerly `bdk_short_time_generator_identifiability`, deprecated alias retained):
    Necessary and sufficient 2-age likelihood-ratio condition breaking edge-circulation
-   aliasing (`u₁(k+1)/u₁(k) ≠ u₂(k+1)/u₂(k)`), plus global generator identifiability from
-   short-time multi-allele slopes.
+   aliasing (`u₁(k+1)/u₁(k) ≠ u₂(k+1)/u₂(k)`), plus algebraic recovery of `(b, c, d)` from
+   equality of generator matrix actions `m₁.rhs (Pi.single i 1) = m₂.rhs (Pi.single i 1)`
+   (note: assumes `Q₁ = Q₂` directly without a time variable `t` or `q'(0⁺)` derivative).
 10. `bdk_two_state_explicit_solution`: Constructive exact closed-form solution of a
     general 2-state (`N = 1`) BDK chain with contractions, proving the master-equation
     theory is constructively inhabited.
@@ -1163,12 +1165,17 @@ theorem bdk_two_age_edge_flux_identifiable_iff {N : ℕ}
     have hc0 : c₁ - c₂ = 0 := (mul_eq_zero.mp hdc).resolve_right hdet
     exact ⟨by linarith, by linarith⟩
 
-/-- Multi-allele short-time generator identifiability:
-if two BDK models `m₁, m₂` have identical generator actions on every basis state `δ_i`
-(equivalently identical initial transition slopes `q'_i(0)` across all initial repeat lengths),
-then ALL forward expansion (`b`), backward contraction (`c`), and killing (`d`) rates are
-globally uniquely identified! -/
-theorem bdk_short_time_generator_identifiability {N : ℕ} (m₁ m₂ : BDKModel N)
+/-- **Algebraic recovery of `(b, c, d)` from generator matrix equality** (renamed from the
+overstated `bdk_short_time_generator_identifiability`):
+If two BDK models `m₁, m₂` have identical generator actions on every basis vector
+`m₁.rhs (Pi.single i 1) = m₂.rhs (Pi.single i 1)` (i.e., identical generator matrices `Q₁ = Q₂`),
+then their expansion (`b`), contraction (`c`), and killing (`d`) rate vectors coincide.
+
+**Explicit scope caveat:** The hypothesis `hgen` directly assumes equality of the generator
+matrices `Q₁ = Q₂` (`rhs` applied to every basis vector `Pi.single i 1`). This lemma is purely
+an algebraic entry-extraction fact and does NOT formalize a time variable `t`, a semigroup
+`exp(tQ)`, or short-time derivative recovery `q'(0⁺)`. -/
+theorem bdk_generator_matrix_determines_rates {N : ℕ} (m₁ m₂ : BDKModel N)
     (hgen : ∀ i : Fin (N + 1), m₁.rhs (Pi.single i 1) = m₂.rhs (Pi.single i 1)) :
     m₁.b = m₂.b ∧ m₁.c = m₂.c ∧ m₁.d = m₂.d := by
   have hmat : ∀ i j : Fin (N + 1), m₁.generator i j = m₂.generator i j := by
@@ -1206,6 +1213,15 @@ theorem bdk_short_time_generator_identifiability {N : ℕ} (m₁ m₂ : BDKModel
       Finset.sum_congr rfl fun j _ => hmat i j
     linarith
   exact ⟨hb, hc, hd⟩
+
+/-- Deprecated alias for `bdk_generator_matrix_determines_rates`. Retained solely for
+backwards name compatibility; see the scope caveat on `bdk_generator_matrix_determines_rates`
+(assumes generator equality `Q₁ = Q₂` directly with no time variable `t` or `q'(0⁺)`). -/
+@[deprecated bdk_generator_matrix_determines_rates (since := "2026-12-30")]
+theorem bdk_short_time_generator_identifiability {N : ℕ} (m₁ m₂ : BDKModel N)
+    (hgen : ∀ i : Fin (N + 1), m₁.rhs (Pi.single i 1) = m₂.rhs (Pi.single i 1)) :
+    m₁.b = m₂.b ∧ m₁.c = m₂.c ∧ m₁.d = m₂.d :=
+  bdk_generator_matrix_determines_rates m₁ m₂ hgen
 
 /-! ### Constructive 2-State (`N = 1`) Exact Closed-Form Master Solution -/
 

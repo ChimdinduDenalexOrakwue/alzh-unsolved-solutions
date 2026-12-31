@@ -152,19 +152,20 @@ export function QuickstartAndFooter() {
                   </div>
                 </div>
                 <div>
-                  <div className="glossary-term">Prediction Ranges &amp; Human Brain Validation</div>
+                  <div className="glossary-term">Prediction Ranges &amp; Human Brain Check</div>
                   <div className="glossary-def">
-                    Calibrated 90% prediction ranges cover{' '}
+                    Calibrated 90% ranges cover{' '}
                     {(DATA.conformal.levels['90pct'].adaptive_conformal_coverage * 100).toFixed(1)}% of unseen drugs
-                    (average width {DATA.conformal.levels['90pct'].adaptive_mean_width_log10.toFixed(2)} log units). On
-                    16 drugs with direct human brain measurements from the 2021 Sato study, the updated model improves
-                    error from {DATA.satoHumanMatched?.n16?.v2.rmse.toFixed(3) ?? '—'} to{' '}
-                    {DATA.satoHumanMatched?.n16?.v3.rmse.toFixed(3) ?? '—'} (R²{' '}
-                    {DATA.satoHumanMatched?.n16?.v2.r2.toFixed(3) ?? '—'} to{' '}
-                    {DATA.satoHumanMatched?.n16?.v3.r2.toFixed(3) ?? '—'}). On the 13 human drugs also measured in rats,
-                    our model&apos;s error ({DATA.satoHumanMatched?.n13?.v3.rmse.toFixed(3) ?? '—'}) even beats using
-                    wet-lab rat measurements directly (
-                    {DATA.satoHumanMatched?.n13?.wet_lab_rat_brain.rmse.toFixed(3) ?? '—'}).
+                    (width {DATA.conformal.levels['90pct'].adaptive_mean_width_log10.toFixed(2)} log units). Checks on
+                    the 16-drug Sato human study use direct rat-trained ML predictions. They are never routed through
+                    the 5-compartment brain ODE. On all 16 drugs, R² is{' '}
+                    {DATA.satoHumanMatched?.n16?.v3.r2.toFixed(4) ?? '0.3557'} (RMSE{' '}
+                    {DATA.satoHumanMatched?.n16?.v3.rmse.toFixed(3) ?? '0.487'}), but drops to R² = −0.3109 without
+                    Cefotaxime. On the 13 drugs with paired rat data, R² is{' '}
+                    {DATA.satoHumanMatched?.n13?.v3.r2.toFixed(4) ?? '−0.4973'}. Model RMSE (
+                    {DATA.satoHumanMatched?.n13?.v3.rmse.toFixed(3) ?? '0.514'}) edges out wet-lab rat (
+                    {DATA.satoHumanMatched?.n13?.wet_lab_rat_brain.rmse.toFixed(3) ?? '0.545'}), yet trails wet-lab rat
+                    on MAE, Pearson r, and rank correlation.
                   </div>
                 </div>
               </div>

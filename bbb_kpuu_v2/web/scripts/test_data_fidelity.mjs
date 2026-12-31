@@ -59,8 +59,29 @@ for (const pt of data.parityPoints) {
   );
 }
 
+// Retraction & honest disclosure checks across src/
+const retractedBbbPatterns = [/17\.78%/, /Martins Polar/i, /15\.72%/, /w\s*∝\s*σ/];
+function scanSrc(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) scanSrc(full);
+    else if (/\.(ts|tsx|css|json)$/.test(entry.name)) {
+      const txt = fs.readFileSync(full, 'utf8');
+      for (const re of retractedBbbPatterns) {
+        assert.ok(!re.test(txt), `Retracted pattern ${re} found in ${path.relative(WEB_ROOT, full)}`);
+      }
+    }
+  }
+}
+scanSrc(path.join(WEB_ROOT, 'src'));
+const qsSrc = fs.readFileSync(path.join(WEB_ROOT, 'src/components/QuickstartAndFooter.tsx'), 'utf8');
+assert.ok(
+  qsSrc.includes('never routed through') && qsSrc.includes('−0.3109') && qsSrc.includes('Cefotaxime'),
+  'QuickstartAndFooter.tsx must state direct rat-trained ML Sato scope and −0.3109 without Cefotaxime'
+);
+
 console.log(
   `[PASS] bbb_web v3 data fidelity verified (${data.meta.dataStatus}): ` +
     `N=${data.parityPoints.length} parity pts, ${data.drugCatalog.length} drugs, ` +
-    `V2 R2=${data.headline.v2.r2} -> V3 R2=${data.headline.v3.r2} (RMSE=${data.headline.v3.rmse}, rho=${data.headline.v3.spearman_rho}, 3x=${data.headline.v3.within_3fold_pct}%)`
+    `V2 R2=${data.headline.v2.r2} -> V3 R2=${data.headline.v3.r2} (RMSE=${data.headline.v3.rmse}, rho=${data.headline.v3.spearman_rho}, 3x=${data.headline.v3.within_3fold_pct}%), 0 retracted strings`
 );

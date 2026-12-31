@@ -43,9 +43,9 @@ const FOLD_COLORS = ['#16735B', '#2457C5', '#C84B31', '#B57B2A', '#6D4C91'];
 
 function plainModelLabel(id: string, fallback: string): string {
   const map: Record<string, string> = {
-    dmpnn_2d: '2D graph network',
-    rdkit_2d: '2D decision trees',
-    v1_cons: '2D 5-model blend',
+    dmpnn_2d: '2D graph net (prior V1 split)',
+    rdkit_2d: '2D trees (prior V1 split)',
+    v1_cons: '2D 5-model blend (prior V1)',
     leicns_eq_v2: '18-param physics formula',
     leicns_eq_v3: '21-param floor-adjusted formula',
     v2_grand6: '6-model physics baseline',
@@ -617,7 +617,16 @@ export function BenchmarkExplorerSection() {
                   <table className="data-table">
                     <thead>
                       <tr>
-                        <th>Model (N={nf.nWtRat})</th>
+                        <th>
+                          <span className="plate-title-with-tip">
+                            <span>Model (N={nf.nWtRat})</span>
+                            <InfoTooltip
+                              align="left"
+                              ariaLabel="Confidence intervals and historical V1 baseline notes"
+                              content="The full nested model (R² 0.5141, RMSE 0.4719) sits close to the earlier 6-model baseline (R² 0.5039, RMSE 0.4768). Paired-bootstrap 95% intervals cross zero: ΔR² [−0.0037, +0.0238] (p = 0.151) and ΔRMSE [−0.0117, +0.0017]. The two 2D rows (0.2507 and 0.3106) are historical V1 split references, not re-run on the current folds."
+                            />
+                          </span>
+                        </th>
                         <th className="num">R²</th>
                         <th className="num">RMSE</th>
                         <th className="num">3× %</th>
@@ -757,42 +766,6 @@ export function BenchmarkExplorerSection() {
                 )}
               </div>
             )}
-          </div>
-        </div>
-
-        {/* Uncertainty-Weighted Physics Blending on Unfamiliar Polar Drugs */}
-        <div className="plate" style={{ marginTop: '14px' }}>
-          <div className="controls-strip" style={{ marginBottom: '10px' }}>
-            <div className="plate-title-with-tip">
-              <h3 className="plate-title">Unfamiliar Polar Drugs: Uncertainty-Weighted Physics Blending</h3>
-              <InfoTooltip
-                align="right"
-                ariaLabel="About inverse-variance physics blending on the Martins polar holdout"
-                content="On unfamiliar polar molecules held out from training (Martins Polar split), a fixed mix of physics and machine learning drifts when ensemble disagreement spikes. Weighting membrane physics and ML per drug by inverse variance (w ∝ σ⁻²) shifts trust back toward physics and cuts prediction error by 17.78% versus fixed-weight blending—part of a +15.72% average reduction across five cross-domain holdouts."
-              />
-            </div>
-            <span className="mono muted-num">w ∝ σ⁻² · Martins Polar</span>
-          </div>
-
-          <div className="bar-list">
-            <div className="bar-row">
-              <div className="bar-row-head">
-                <span className="bar-label">Uncertainty-weighted physics + ML</span>
-                <span className="mono bar-val pine-val">−17.78% error vs. fixed blend</span>
-              </div>
-              <div className="bar-track">
-                <div className="bar-fill fill-pine" style={{ width: '82.2%' }} />
-              </div>
-            </div>
-            <div className="bar-row">
-              <div className="bar-row-head">
-                <span className="bar-label">Fixed-weight blend baseline</span>
-                <span className="mono bar-val">100% baseline error</span>
-              </div>
-              <div className="bar-track">
-                <div className="bar-fill" style={{ width: '100%', background: '#B8B5AA' }} />
-              </div>
-            </div>
           </div>
         </div>
       </div>

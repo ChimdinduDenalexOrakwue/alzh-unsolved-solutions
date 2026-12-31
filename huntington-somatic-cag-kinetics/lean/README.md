@@ -10,19 +10,26 @@
 
 In Huntington's disease, a short three-letter DNA repeat (`CAG`) grows inside brain cells over decades until cells die. Doctors can inspect human brain tissue only once at autopsy. That gives just one snapshot in time per person.
 
-This folder holds our **Lean 4** math proofs showing what snapshot data can and cannot separate. The code spans **11,037 lines** across **5 `.lean` files**. It proves **85 theorems** and **109 lemmas** (`194` checked facts) with **zero `sorry`**, **zero custom axioms**, and **zero warnings**.
+This folder holds our **Lean 4** math proofs showing what snapshot data can and cannot separate. The code spans **11,081 lines** across **5 `.lean` files**. It proves **85 active theorems** (**83** full + **2** scope-caveated v3 algebraic lemmas) and **109 lemmas**, plus **2** `@[deprecated]` name aliases kept for compatibility. Every file has **zero `sorry`**, **zero custom axioms**, and **zero `native_decide`**.
 
-- **Untouched v2 core ([`HuntingtonCAG.lean`](./HuntingtonCAG.lean)):** Holds `5,360` lines, `36` theorems, and `92` lemmas. It proves single-snapshot aliasing, the Cohort Paradox, exact 2-snapshot rules, and the `O(γ_k⁻²)` time drop.
-- **New v3 files ([`HuntingtonCAGV3.lean`](./HuntingtonCAGV3.lean)):** Adds `5,677` lines, `49` theorems, and `17` lemmas across three files. They cover repeat shrinkage (`Contractions.lean`), best study ages and budgets (`OptimalDesign.lean`), and Fisher data-loss bounds (`GeneralDimDPI.lean`).
+- **Untouched v2 core ([`HuntingtonCAG.lean`](./HuntingtonCAG.lean)):** Holds `5,360` lines, `36` full theorems, and `92` lemmas. It proves single-snapshot aliasing, the Cohort Paradox, exact 2-snapshot rules, and the `O(γ_k⁻²)` time drop.
+- **v3 extension files ([`HuntingtonCAGV3.lean`](./HuntingtonCAGV3.lean)):** Adds `5,721` lines, `49` active theorems (`47` full + `2` scope-caveated), and `17` lemmas across three files. They cover repeat shrinkage (`Contractions.lean`), best study ages and budgets (`OptimalDesign.lean`), and Fisher data-loss bounds (`GeneralDimDPI.lean`).
 
-| Module | Lines | `theorem` | `lemma` | Scope |
+### Scope Caveats on 2 Renamed v3 Lemmas (`@[deprecated]` Aliases Kept)
+
+After a code audit on December 30, 2026, two overstated v3 theorem names were renamed to match what they prove algebraically, while keeping `@[deprecated]` wrappers for old callers:
+
+1. **`bdk_generator_matrix_determines_rates`** (replaces `@[deprecated] bdk_short_time_generator_identifiability` in `Contractions.lean`): extracts rates algebraically from equal generator matrices (`Q₁ = Q₂`), without a time variable `t` or derivative `q'(0⁺)`.
+2. **`ctmc_path_fisher_diag_formula_posDef`** (replaces `@[deprecated] theorem5_ctmc_path_fisher_diagonal` in `GeneralDimDPI.lean`): proves positivity and `Matrix.PosDef` of a postulated diagonal formula (`ctmcPathFisherDiag`), not derived from CTMC trajectory measures or bridged to the `[Fintype Ω]` DPI.
+
+| Module | Lines | Active `theorem` | `lemma` | Scope |
 | :--- | ---: | ---: | ---: | :--- |
-| [`HuntingtonCAG.lean`](./HuntingtonCAG.lean) *(v2 baseline)* | 5,360 | 36 | 92 | Pure birth-with-killing CTMC identifiability (Lemmas 1–4, 6; Theorems 1–4; Cor. 3.1) |
-| [`HuntingtonCAG/Contractions.lean`](./HuntingtonCAG/Contractions.lean) *(v3)* | 1,313 | 16 | 4 | Birth-death-killing (BDK) chain with contractions (`k → k - 1`) and aliasing gauges |
-| [`HuntingtonCAG/OptimalDesign.lean`](./HuntingtonCAG/OptimalDesign.lean) *(v3)* | 1,938 | 17 | 5 | Optimal study design (`D-/c-/A-optimal` budgets, exact Laguerre ages, peak bracketing) |
-| [`HuntingtonCAG/GeneralDimDPI.lean`](./HuntingtonCAG/GeneralDimDPI.lean) *(v3)* | 2,402 | 16 | 8 | General-dimension Gap-`d` recovery (`Lemma 5`), Loewner Fisher DPI & Cramér–Rao (`Theorem 5`) |
-| [`HuntingtonCAGV3.lean`](./HuntingtonCAGV3.lean) *(v3 umbrella)* | 24 | 0 | 0 | Top-level import combining v2 and all three v3 modules |
-| **Total** | **11,037** | **85** | **109** | **Standard axioms only: `[propext, Classical.choice, Quot.sound]`** |
+| [`HuntingtonCAG.lean`](./HuntingtonCAG.lean) *(v2 baseline)* | 5,360 | 36 *(full)* | 92 | Pure birth-with-killing CTMC identifiability (Lemmas 1–4, 6; Theorems 1–4; Cor. 3.1) |
+| [`HuntingtonCAG/Contractions.lean`](./HuntingtonCAG/Contractions.lean) *(v3)* | 1,329 | 16 *(15 full + 1 scoped)* | 4 | Birth-death-killing (BDK) chain with contractions (`k → k - 1`) and aliasing gauges (+1 `@[deprecated]` alias) |
+| [`HuntingtonCAG/OptimalDesign.lean`](./HuntingtonCAG/OptimalDesign.lean) *(v3)* | 1,938 | 17 *(full)* | 5 | Optimal study design (`D-/c-/A-optimal` budgets, exact Laguerre ages, peak bracketing) |
+| [`HuntingtonCAG/GeneralDimDPI.lean`](./HuntingtonCAG/GeneralDimDPI.lean) *(v3)* | 2,429 | 16 *(15 full + 1 scoped)* | 8 | General-dimension Gap-`d` recovery (`Lemma 5`), Loewner Fisher DPI & Cramér–Rao (`Theorem 5`) (+1 `@[deprecated]` alias) |
+| [`HuntingtonCAGV3.lean`](./HuntingtonCAGV3.lean) *(v3 umbrella)* | 25 | 0 | 0 | Top-level import combining v2 and all three v3 modules |
+| **Total** | **11,081** | **85** *(83 full + 2 scoped)* | **109** | **Standard axioms only: `[propext, Classical.choice, Quot.sound]`** |
 
 ### Core Rate Law & Symbols
 
@@ -43,7 +50,7 @@ $$\frac{dq_{k_0, k_0}}{dt} = -\gamma_{k_0} q_{k_0, k_0}(t), \qquad \frac{dq_{k_0
 
 ---
 
-## Theorem Index (85 Checked Theorems)
+## Theorem Index (83 Full + 2 Scope-Caveated Theorems)
 
 <details>
 <summary><strong>v2 Core Theorem Index (36 Theorems in <code>HuntingtonCAG.lean</code>)</strong></summary>
@@ -70,9 +77,9 @@ $$\frac{dq_{k_0, k_0}}{dt} = -\gamma_{k_0} q_{k_0, k_0}(t), \qquad \frac{dq_{k_0
 
 | Module | Key Lean 4 Theorems | Lines |
 | :--- | :--- | :--- |
-| **`Contractions.lean`** (16) | `bdk_generator_tridiagonal`, `bdk_master_eq_continuity`, `bdk_contraction_breaks_pure_birth_support`, `bdk_uniform_killing_shift_gauge`, `bdk_diagonal_similarity_gauge`, `bdk_single_age_flux_aliasing`, `bdk_two_age_edge_flux_identifiable_iff`, `bdk_short_time_generator_identifiability`, `bdk_two_state_explicit_solution` | [L111–L1313](./HuntingtonCAG/Contractions.lean#L111-L1313) |
-| **`OptimalDesign.lean`** (17) | `oed_fim2_det_formula`, `oed_modelFIM2_posDef_iff`, `oed_D_optimal_allocation_half`, `oed_c_optimal_gamma_allocation`, `oed_A_optimal_allocation`, `laguerreDetKernel_global_max`, `oed_constant_rate_exact_global_opt`, `oed_general_model_existence`, `oed_general_model_peak_bracketing` | [L90–L1938](./HuntingtonCAG/OptimalDesign.lean#L90-L1938) |
-| **`GeneralDimDPI.lean`** (16) | `lemma5_1_ect_zero_bound`, `lemma5_1_ect_sign_matching`, `chapman_kolmogorov_gap_d`, `lemma5_2_general_gap_d_recovery`, `theorem5_fisher_dpi_loewner`, `loewner_inv_antitone`, `theorem5_cramer_rao_loewner_and_dpi`, `theorem5_ctmc_path_fisher_diagonal`, `chebyshev_association_discrete`, `f_divergence_dpi` | [L79–L2402](./HuntingtonCAG/GeneralDimDPI.lean#L79-L2402) |
+| **`Contractions.lean`** (15 full + 1 scoped) | `bdk_generator_tridiagonal`, `bdk_master_eq_continuity`, `bdk_contraction_breaks_pure_birth_support`, `bdk_uniform_killing_shift_gauge`, `bdk_diagonal_similarity_gauge`, `bdk_single_age_flux_aliasing`, `bdk_two_age_edge_flux_identifiable_iff`, `bdk_generator_matrix_determines_rates` *(scoped; `@[deprecated]` alias kept)*, `bdk_two_state_explicit_solution` | [L111–L1329](./HuntingtonCAG/Contractions.lean#L111-L1329) |
+| **`OptimalDesign.lean`** (17 full) | `oed_fim2_det_formula`, `oed_modelFIM2_posDef_iff`, `oed_D_optimal_allocation_half`, `oed_c_optimal_gamma_allocation`, `oed_A_optimal_allocation`, `laguerreDetKernel_global_max`, `oed_constant_rate_exact_global_opt`, `oed_general_model_existence`, `oed_general_model_peak_bracketing` | [L90–L1938](./HuntingtonCAG/OptimalDesign.lean#L90-L1938) |
+| **`GeneralDimDPI.lean`** (15 full + 1 scoped) | `lemma5_1_ect_zero_bound`, `lemma5_1_ect_sign_matching`, `chapman_kolmogorov_gap_d`, `lemma5_2_general_gap_d_recovery`, `theorem5_fisher_dpi_loewner`, `loewner_inv_antitone`, `theorem5_cramer_rao_loewner_and_dpi`, `ctmc_path_fisher_diag_formula_posDef` *(scoped; `@[deprecated]` alias kept)*, `chebyshev_association_discrete`, `f_divergence_dpi` | [L79–L2429](./HuntingtonCAG/GeneralDimDPI.lean#L79-L2429) |
 
 </details>
 
@@ -86,4 +93,4 @@ lake exe cache get
 LEAN_NUM_THREADS=2 lake build
 ```
 
-All **85 theorems** and **17 new helper lemmas** pass `#print axioms` with standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`). Zero `sorry`, zero `admit`, zero `native_decide`, and zero warnings exist.
+All **85 active theorems** (`83` full + `2` scope-caveated) and **109 lemmas** use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, zero `admit`, and zero `native_decide`.

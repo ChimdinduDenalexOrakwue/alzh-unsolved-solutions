@@ -28,16 +28,15 @@ All main runs test wild-type rat $\log_{10} K_{p,uu,\text{brain}}$ (`N = 663`) u
 
 | Benchmark / Model | Key Metric | Honest Scope / Comparison |
 |---|---:|---|
-| **V3 Strictly Nested CV** (`N = 663` WT rat) | **`R² = 0.5141`** (`RMSE = 0.4719`, `ρ = 0.6711`) | `+0.0102 R²` over v2 (`0.5039`); `71.79%` within 3×; `0.00e+00` label-leak drift. |
+| **V3 Strictly Nested CV** (`N = 663` WT rat) | **`R² = 0.5141`** (`RMSE = 0.4719`, `ρ = 0.6711`) | `+0.0102 R²` over v2 (`0.5039`, 95% CI `[-0.0037, +0.0238]`, `p = 0.151`); `71.79%` within 3×; `0.00e+00` leak drift. |
 | **21-Param Closed-Form LeiCNS-PK3.0 Law** | **`R² = 0.4684`** (`RMSE = 0.4936`, `ρ = 0.6514`) | Pure physics equation (`+0.0085` vs. v2 `0.4599`). |
-| **Bayesian $w \propto \sigma^{-2}$ OOD Fusion (Martins Polar OOD)** | **`+17.78%` OOD RMSE cut** (`0.5582 → 0.4589`) | Beats fixed blending (`0.5582`), physics prior (`0.5482`), and ML only (`0.5969`); reversion `+0.2993`. |
-| **Human Brain Transfer** (Sato 2021, `N = 16`) | **`R² = 0.3557`** (`RMSE = 0.4868`, `r = 0.6483`) | `75.0%` within 3× (up from v2 `R² = 0.3118`, `62.5%` within 3×). |
-| **Standalone Portable Deploy Bundle** (`1.70 MB`) | `R² = 0.3681` (`RMSE = 0.5381`, `90.5%` cov.) | Pure-NumPy wheel (no LightGBM needed); beats 2D LightGBM (`0.3106`) and D-MPNN (`0.2507`). |
+| **Direct Rat-ML Human Check** (Sato 2021, `N = 16`) | `R² = 0.3557` (`RMSE = 0.4868`, `r = 0.6483`) | Direct rat ML (not routed through CNS ODE); `75.0%` within 3×, but drops to `R² = -0.3109` removing Cefotaxime. |
+| **Standalone Portable Deploy Bundle** (`1.70 MB`) | `R² = 0.3681` (`RMSE = 0.5381`, `90.5%` cov.) | Pure-NumPy wheel (no LightGBM needed); historical V1 refs: 2D LightGBM (`0.3106`), D-MPNN (`0.2507`). |
 
 ### Honest Limits
 
-- **Why status stays `Partial`:** Hitting `RMSE <= 0.42` needs `R² >= 0.6151`. Rat lab noise alone sits near `σ = 0.318` (`R²_max ≈ 0.79`). Strong pump outliers (`< -1.5`) still pull RMSE up to `0.4719`.
-- **Paired rat-to-human subset (`N = 13`):** On the small `13`-drug wet-lab subset, even lab rat scores hit `R² = -0.6816` vs. human brain. Our v3 model hits `-0.4973` (`69.23%` within 3×).
+- **Why status stays `Partial`:** Hitting `RMSE <= 0.42` needs `R² >= 0.6151`. Rat lab noise alone sits near `σ = 0.318` (`R²_max ≈ 0.79`). Strong pump outliers (`< -1.5`) still pull RMSE up to `0.4719`. V3 vs. V2 paired-bootstrap CIs also cross zero (`R² [-0.0037, +0.0238]`, `RMSE [-0.0117, +0.0017]`).
+- **Human brain transfer limits (`N = 16` and `N = 13`):** The Sato 2021 `N = 16` check uses direct rat-trained ML predictions and never passes through the 5-compartment CNS ODE. Dropping one drug (Cefotaxime) collapses `R²` from `+0.3557` to `-0.3109`. On the paired wet-lab rat subset (`N = 13`), v3 hits `R² = -0.4973` (`69.23%` within 3×) and trails wet-lab rat on MAE and rank correlation.
 - **Fallback mode:** Passing `use_bundle=False` runs the pure physics law without error bars (`interval_calibrated=False`).
 
 ---
