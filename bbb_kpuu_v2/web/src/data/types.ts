@@ -1,4 +1,5 @@
 export const RESEARCH_HUB_URL = 'https://denalex-computational-science.pages.dev/';
+export const PAPER_DOI_URL = 'https://doi.org/10.5281/zenodo.25245313';
 export const PROBLEM_REF_URL = 'https://alzh.ai/unsolved/bbb-kpuu-efflux-scaffold';
 export const ORCID_URL = 'https://orcid.org/0009-0003-9851-042X';
 

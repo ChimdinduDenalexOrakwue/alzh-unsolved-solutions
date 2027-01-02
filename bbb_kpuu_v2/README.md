@@ -1,9 +1,10 @@
 # `bbb-kpuu` — Free Brain-Drug Entry & Physics Fusion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25245313.svg)](https://doi.org/10.5281/zenodo.25245313)
 [![Live Explorer](https://img.shields.io/badge/Live_Explorer-bbb--kpuu.pages.dev-16735B)](https://bbb-kpuu.pages.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Try it live in your browser:** **[bbb-kpuu.pages.dev](https://bbb-kpuu.pages.dev)**.
+> **Try it live in your browser:** **[bbb-kpuu.pages.dev](https://bbb-kpuu.pages.dev)** · **Preprint (Zenodo Concept DOI):** [`10.5281/zenodo.25245313`](https://doi.org/10.5281/zenodo.25245313).
 
 ## What `bbb-kpuu` Does
 
@@ -67,3 +68,9 @@ bbb-kpuu inspect
 ```
 
 See [`RESULTS.md`](RESULTS.md) and `outputs_v3/` for full data tables and test scripts.
+
+## Citation
+
+Preprint (Zenodo Concept DOI): [`10.5281/zenodo.25245313`](https://doi.org/10.5281/zenodo.25245313).
+
+> Chimdindu Denalex Orakwue (2026). *Mechanistic Blood–Brain Barrier Kp,uu,brain Prediction Under Strict Scaffold Isolation: Expanded Transporter Transfer, Micro-pKa Speciation, Tobit Left-Censored Calibration, and Inter-Laboratory Noise-Floor Decomposition*. Zenodo. https://doi.org/10.5281/zenodo.25245313

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import rawData from '../data/bbbData.json';
-import { ORCID_URL, PROBLEM_REF_URL, type BbbWebData } from '../data/types.ts';
+import { ORCID_URL, PAPER_DOI_URL, PROBLEM_REF_URL, type BbbWebData } from '../data/types.ts';
 import { CheckIcon, ClipboardIcon } from './Icons.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { FooterSuiteNav } from './ProjectSwitcher.tsx';
@@ -213,6 +213,16 @@ export function QuickstartAndFooter() {
           <FooterSuiteNav currentId="bbb" />
 
           <div className="footer-links">
+            <a
+              href={PAPER_DOI_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-link"
+              title="Zenodo Concept DOI 10.5281/zenodo.25245313"
+            >
+              Paper
+            </a>
+            <span className="footer-vrule" aria-hidden="true" />
             <a href={PROBLEM_REF_URL} target="_blank" rel="noreferrer" className="footer-link">
               Problem
             </a>

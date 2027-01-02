@@ -79,6 +79,13 @@ assert.ok(
   qsSrc.includes('never routed through') && qsSrc.includes('−0.3109') && qsSrc.includes('Cefotaxime'),
   'QuickstartAndFooter.tsx must state direct rat-trained ML Sato scope and −0.3109 without Cefotaxime'
 );
+const typesSrc = fs.readFileSync(path.join(WEB_ROOT, 'src/data/types.ts'), 'utf8');
+const indexSrc = fs.readFileSync(path.join(WEB_ROOT, 'index.html'), 'utf8');
+assert.ok(
+  typesSrc.includes('https://doi.org/10.5281/zenodo.25245313') &&
+    indexSrc.includes('https://doi.org/10.5281/zenodo.25245313'),
+  'bbb_web must wire live Concept DOI https://doi.org/10.5281/zenodo.25245313'
+);
 
 console.log(
   `[PASS] bbb_web v3 data fidelity verified (${data.meta.dataStatus}): ` +

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  PAPER_DOI_URL,
   PROBLEM_REF_URL,
   RESEARCH_HUB_URL,
   type LeiCnsPreset,
@@ -84,6 +85,15 @@ export function App() {
           <div className="header-right">
             <ProjectSwitcher currentId="bbb" />
             <span className="header-sep" aria-hidden="true" />
+            <a
+              href={PAPER_DOI_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="header-ext"
+              title="Zenodo Concept DOI 10.5281/zenodo.25245313"
+            >
+              <span>Paper</span>
+            </a>
             <a
               href={PROBLEM_REF_URL}
               target="_blank"
